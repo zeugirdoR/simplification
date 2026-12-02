@@ -1,0 +1,4011 @@
+{
+  "metadata": {
+    "target_repo": "/tmp/grh-lean (lsernau/grh-lean)",
+    "lean_pilot_toolchain": "Lean 4.36.0-nightly",
+    "combined_src_lean_files": 1597,
+    "combined_all_lean_files": 1601,
+    "total_xray_runtime_sec": 51.61
+  },
+  "part1_census": {
+    "grh": {
+      "edition": "grh",
+      "all_repo_lean_files": 805,
+      "all_repo_total_lines": 477151,
+      "all_repo_active_loc": 299919,
+      "src_files": 803,
+      "src_total_lines": 477124,
+      "src_active_loc": 299902,
+      "src_doc_comment_lines": 105188,
+      "src_regular_comment_lines": 27437,
+      "src_blank_lines": 44597,
+      "src_declarations": 23839,
+      "declarations_by_kind": {
+        "lemma": 16684,
+        "def": 3329,
+        "instance": 749,
+        "class": 85,
+        "abbrev": 1045,
+        "theorem": 1543,
+        "structure": 395,
+        "inductive": 9
+      },
+      "decl_active_loc_dist": {
+        "count": 23839,
+        "mean": 11.88,
+        "median": 7.0,
+        "p90": 29.0,
+        "p95": 42.0,
+        "p99": 66.0,
+        "max": 131
+      },
+      "decl_total_lines_dist": {
+        "count": 23839,
+        "mean": 13.4,
+        "median": 7.0,
+        "p90": 34.0,
+        "p95": 47.0,
+        "p99": 77.0,
+        "max": 156
+      },
+      "by_section": {
+        "Lib": {
+          "files": 495,
+          "total_lines": 285088,
+          "active_loc": 177492,
+          "doc_comment_lines": 59351,
+          "regular_comment_lines": 19734,
+          "blank_lines": 28511,
+          "declarations": 14649,
+          "decl_active_loc_dist": {
+            "count": 14649,
+            "mean": 11.36,
+            "median": 6.0,
+            "p90": 28.0,
+            "p95": 41.0,
+            "p99": 67.0,
+            "max": 131
+          }
+        },
+        "New": {
+          "files": 306,
+          "total_lines": 191998,
+          "active_loc": 122391,
+          "doc_comment_lines": 45828,
+          "regular_comment_lines": 7702,
+          "blank_lines": 16077,
+          "declarations": 9181,
+          "decl_active_loc_dist": {
+            "count": 9181,
+            "mean": 12.72,
+            "median": 7.0,
+            "p90": 31.0,
+            "p95": 43.0,
+            "p99": 65.0,
+            "max": 129
+          }
+        },
+        "Root": {
+          "files": 2,
+          "total_lines": 38,
+          "active_loc": 19,
+          "doc_comment_lines": 9,
+          "regular_comment_lines": 1,
+          "blank_lines": 9,
+          "declarations": 9,
+          "decl_active_loc_dist": {
+            "count": 9,
+            "mean": 1.89,
+            "median": 2.0,
+            "p90": 3.0,
+            "p95": 3.0,
+            "p99": 3.0,
+            "max": 3
+          }
+        }
+      },
+      "sorry_tokens_in_src": 0,
+      "published_lean4export_gb": 4.49,
+      "export_kb_per_active_loc": 14.97,
+      "export_kb_per_total_line": 9.41,
+      "set_option_count": 43,
+      "maxHeartbeats_set_option_count": 5,
+      "maxHeartbeats_set_options": [
+        "set_option synthInstance.maxHeartbeats 200000 in",
+        "set_option synthInstance.maxHeartbeats 200000 in",
+        "set_option synthInstance.maxHeartbeats 200000",
+        "set_option synthInstance.maxHeartbeats 200000",
+        "set_option synthInstance.maxHeartbeats 200000 in"
+      ],
+      "seal_command_count": 135
+    },
+    "grh_compact": {
+      "edition": "grh-compact",
+      "all_repo_lean_files": 796,
+      "all_repo_total_lines": 112854,
+      "all_repo_active_loc": 76166,
+      "src_files": 794,
+      "src_total_lines": 112827,
+      "src_active_loc": 76149,
+      "src_doc_comment_lines": 18613,
+      "src_regular_comment_lines": 268,
+      "src_blank_lines": 17797,
+      "src_declarations": 10958,
+      "declarations_by_kind": {
+        "lemma": 7086,
+        "def": 2128,
+        "instance": 701,
+        "class": 86,
+        "abbrev": 778,
+        "structure": 162,
+        "theorem": 14,
+        "inductive": 3
+      },
+      "decl_active_loc_dist": {
+        "count": 10958,
+        "mean": 6.18,
+        "median": 3.0,
+        "p90": 14.0,
+        "p95": 25.0,
+        "p99": 61.0,
+        "max": 155
+      },
+      "decl_total_lines_dist": {
+        "count": 10958,
+        "mean": 6.26,
+        "median": 3.0,
+        "p90": 14.0,
+        "p95": 26.0,
+        "p99": 61.0,
+        "max": 155
+      },
+      "by_section": {
+        "Lib": {
+          "files": 573,
+          "total_lines": 77850,
+          "active_loc": 51280,
+          "doc_comment_lines": 13046,
+          "regular_comment_lines": 81,
+          "blank_lines": 13443,
+          "declarations": 8336,
+          "decl_active_loc_dist": {
+            "count": 8336,
+            "mean": 5.39,
+            "median": 2.0,
+            "p90": 11.0,
+            "p95": 20.0,
+            "p99": 51.0,
+            "max": 141
+          }
+        },
+        "New": {
+          "files": 219,
+          "total_lines": 34948,
+          "active_loc": 24850,
+          "doc_comment_lines": 5567,
+          "regular_comment_lines": 186,
+          "blank_lines": 4345,
+          "declarations": 2613,
+          "decl_active_loc_dist": {
+            "count": 2613,
+            "mean": 8.71,
+            "median": 3.0,
+            "p90": 23.0,
+            "p95": 40.4,
+            "p99": 76.0,
+            "max": 155
+          }
+        },
+        "Root": {
+          "files": 2,
+          "total_lines": 29,
+          "active_loc": 19,
+          "doc_comment_lines": 0,
+          "regular_comment_lines": 1,
+          "blank_lines": 9,
+          "declarations": 9,
+          "decl_active_loc_dist": {
+            "count": 9,
+            "mean": 1.89,
+            "median": 2.0,
+            "p90": 3.0,
+            "p95": 3.0,
+            "p99": 3.0,
+            "max": 3
+          }
+        }
+      },
+      "sorry_tokens_in_src": 0,
+      "published_lean4export_gb": 5.17,
+      "export_kb_per_active_loc": 67.89,
+      "export_kb_per_total_line": 45.82,
+      "set_option_count": 39,
+      "maxHeartbeats_set_option_count": 6,
+      "maxHeartbeats_set_options": [
+        "set_option synthInstance.maxHeartbeats 200000 in",
+        "set_option synthInstance.maxHeartbeats 200000 in",
+        "set_option synthInstance.maxHeartbeats 200000 in",
+        "set_option synthInstance.maxHeartbeats 200000 in",
+        "set_option synthInstance.maxHeartbeats 200000 in",
+        "set_option synthInstance.maxHeartbeats 200000 in"
+      ],
+      "seal_command_count": 145
+    }
+  },
+  "part1_golf_vs_kernel_bloat_paradox": {
+    "total_lines_ratio_grh_over_compact": 4.229,
+    "active_loc_ratio_grh_over_compact": 3.938,
+    "lean4export_gb_grh": 4.49,
+    "lean4export_gb_compact": 5.17,
+    "lean4export_delta_mb": 680.0,
+    "lean4export_pct_increase": 15.14,
+    "export_kb_per_active_loc_grh": 14.97,
+    "export_kb_per_active_loc_compact": 67.89,
+    "export_kb_per_active_loc_multiplier": 4.54,
+    "dictionary_erosion": {
+      "grh_named_declarations": 23235,
+      "compact_named_declarations": 10393,
+      "deleted_helper_declarations": 12842,
+      "deleted_pct": 55.27,
+      "grh_New_declarations": 9068,
+      "compact_New_declarations": 2518,
+      "grh_total_reuse_events": 282649,
+      "compact_total_reuse_events": 96593
+    },
+    "autoparam_callsite_proof_duplication": {
+      "grh_autoparam_by_decls": 86,
+      "grh_autoparam_caller_decls": 4752,
+      "compact_autoparam_by_decls": 185,
+      "compact_autoparam_caller_decls": 3454
+    },
+    "grind_and_seal_infrastructure": {
+      "grh_grind_attr_blocks": 101,
+      "compact_grind_attr_blocks": 249,
+      "grh_seal_commands": 135,
+      "compact_seal_commands": 145,
+      "grh_maxHeartbeats_overrides": 5,
+      "compact_maxHeartbeats_overrides": 6,
+      "lakefile_maxHeartbeats_both": 4000000,
+      "lakefile_tstack_kb_both": 400000
+    },
+    "tactic_density_comparison": {
+      "aesop_tauto": {
+        "grh_count": 464,
+        "grh_per_1k_active_loc": 1.55,
+        "compact_count": 1942,
+        "compact_per_1k_active_loc": 25.5,
+        "density_multiplier_compact_over_grh": 16.45
+      },
+      "bound_positivity": {
+        "grh_count": 1191,
+        "grh_per_1k_active_loc": 3.97,
+        "compact_count": 758,
+        "compact_per_1k_active_loc": 9.95,
+        "density_multiplier_compact_over_grh": 2.51
+      },
+      "grind": {
+        "grh_count": 1779,
+        "grh_per_1k_active_loc": 5.93,
+        "compact_count": 2713,
+        "compact_per_1k_active_loc": 35.63,
+        "density_multiplier_compact_over_grh": 6.01
+      },
+      "grind_splits": {
+        "grh_count": 5,
+        "grh_per_1k_active_loc": 0.02,
+        "compact_count": 10,
+        "compact_per_1k_active_loc": 0.13,
+        "density_multiplier_compact_over_grh": 6.5
+      },
+      "grw_gcongr": {
+        "grh_count": 2074,
+        "grh_per_1k_active_loc": 6.92,
+        "compact_count": 1571,
+        "compact_per_1k_active_loc": 20.63,
+        "density_multiplier_compact_over_grh": 2.98
+      },
+      "linarith": {
+        "grh_count": 1147,
+        "grh_per_1k_active_loc": 3.82,
+        "compact_count": 212,
+        "compact_per_1k_active_loc": 2.78,
+        "density_multiplier_compact_over_grh": 0.73
+      },
+      "norm_num_cast": {
+        "grh_count": 512,
+        "grh_per_1k_active_loc": 1.71,
+        "compact_count": 184,
+        "compact_per_1k_active_loc": 2.42,
+        "density_multiplier_compact_over_grh": 1.42
+      },
+      "omega_lia": {
+        "grh_count": 1420,
+        "grh_per_1k_active_loc": 4.73,
+        "compact_count": 497,
+        "compact_per_1k_active_loc": 6.53,
+        "density_multiplier_compact_over_grh": 1.38
+      },
+      "repeat_all_goals": {
+        "grh_count": 91,
+        "grh_per_1k_active_loc": 0.3,
+        "compact_count": 343,
+        "compact_per_1k_active_loc": 4.5,
+        "density_multiplier_compact_over_grh": 15.0
+      },
+      "ring_field": {
+        "grh_count": 1942,
+        "grh_per_1k_active_loc": 6.48,
+        "compact_count": 1094,
+        "compact_per_1k_active_loc": 14.37,
+        "density_multiplier_compact_over_grh": 2.22
+      },
+      "seq_combinator": {
+        "grh_count": 1148,
+        "grh_per_1k_active_loc": 3.83,
+        "compact_count": 3187,
+        "compact_per_1k_active_loc": 41.85,
+        "density_multiplier_compact_over_grh": 10.93
+      },
+      "simp_all": {
+        "grh_count": 482,
+        "grh_per_1k_active_loc": 1.61,
+        "compact_count": 2042,
+        "compact_per_1k_active_loc": 26.82,
+        "density_multiplier_compact_over_grh": 16.66
+      },
+      "simp_family": {
+        "grh_count": 32675,
+        "grh_per_1k_active_loc": 108.95,
+        "compact_count": 19716,
+        "compact_per_1k_active_loc": 258.91,
+        "density_multiplier_compact_over_grh": 2.38
+      }
+    },
+    "local_step_comparison": {
+      "calc": {
+        "grh_count": 2550,
+        "grh_per_decl": 0.107,
+        "grh_per_1k_active_loc": 8.5,
+        "compact_count": 4,
+        "compact_per_decl": 0.0,
+        "compact_per_1k_active_loc": 0.05
+      },
+      "have": {
+        "grh_count": 35388,
+        "grh_per_decl": 1.484,
+        "grh_per_1k_active_loc": 118.0,
+        "compact_count": 4391,
+        "compact_per_decl": 0.401,
+        "compact_per_1k_active_loc": 57.66
+      },
+      "let": {
+        "grh_count": 8651,
+        "grh_per_decl": 0.363,
+        "grh_per_1k_active_loc": 28.85,
+        "compact_count": 2664,
+        "compact_per_decl": 0.243,
+        "compact_per_1k_active_loc": 34.98
+      },
+      "obtain_rcases": {
+        "grh_count": 12213,
+        "grh_per_decl": 0.512,
+        "grh_per_1k_active_loc": 40.72,
+        "compact_count": 1783,
+        "compact_per_decl": 0.163,
+        "compact_per_1k_active_loc": 23.41
+      },
+      "set": {
+        "grh_count": 1381,
+        "grh_per_decl": 0.058,
+        "grh_per_1k_active_loc": 4.6,
+        "compact_count": 190,
+        "compact_per_decl": 0.017,
+        "compact_per_1k_active_loc": 2.5
+      },
+      "suffices": {
+        "grh_count": 385,
+        "grh_per_decl": 0.016,
+        "grh_per_1k_active_loc": 1.28,
+        "compact_count": 32,
+        "compact_per_decl": 0.003,
+        "compact_per_1k_active_loc": 0.42
+      }
+    }
+  },
+  "part1_reachability_and_dead_code": {
+    "grh": {
+      "reachability": {
+        "total_src_modules": 803,
+        "reachable_src_modules": 803,
+        "unreachable_src_modules": 0,
+        "unreachable_src_module_list": [],
+        "root_theorems_found": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ],
+        "total_src_declarations": 23839,
+        "tier1_syntactic_reachable_decls": 22411,
+        "tier1_syntactic_unreachable_decls": 1428,
+        "tier1_unreachable_active_loc": 8569,
+        "tier1_unreachable_total_lines": 9360,
+        "tier2_conservative_reachable_decls": 23439,
+        "tier2_provably_dead_decls": 400,
+        "tier2_provably_dead_active_loc": 3807,
+        "tier2_provably_dead_total_lines": 4091,
+        "tier2_dead_by_section": {
+          "Lib": 218,
+          "New": 182
+        },
+        "tier2_dead_by_kind": {
+          "def": 23,
+          "abbrev": 6,
+          "lemma": 292,
+          "theorem": 79
+        },
+        "tier2_dead_sample_top_loc": [
+          {
+            "full_name": "New.Selmer.mem_map_tiedRows_iff",
+            "kind": "lemma",
+            "rel_path": "src/New/Congruences/FirstOrder/RibetMatrices.lean",
+            "active_loc": 55
+          },
+          {
+            "full_name": "New.Selmer.exists_eq_smul_of_conj_eq",
+            "kind": "theorem",
+            "rel_path": "src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean",
+            "active_loc": 52
+          },
+          {
+            "full_name": "New.Variety.bijective_pullₗ_toCrysBaseChange",
+            "kind": "lemma",
+            "rel_path": "src/Lib/PadicComparison/Crystalline/ComparisonMap.lean",
+            "active_loc": 51
+          },
+          {
+            "full_name": "New.Selmer.exists_relations_det_eq_pow_mul_det",
+            "kind": "lemma",
+            "rel_path": "src/New/Congruences/FirstOrder/FittingBlock.lean",
+            "active_loc": 50
+          },
+          {
+            "full_name": "New.SiegelWeil.vacuumCoeff_eq_spaceChar",
+            "kind": "lemma",
+            "rel_path": "src/Lib/SiegelWeil/RallisInner/SharpData.lean",
+            "active_loc": 49
+          },
+          {
+            "full_name": "New.Parameters.natCast_eq_neg_one_of_star_eq",
+            "kind": "lemma",
+            "rel_path": "src/New/Derivatives/Field/PrimeDecomposition.lean",
+            "active_loc": 42
+          },
+          {
+            "full_name": "New.Filling.exists_lift_mem_linkedX₀_iff_exists_orthogonal",
+            "kind": "theorem",
+            "rel_path": "src/New/Spanning/RemainingTerms/LinkVectors.lean",
+            "active_loc": 41
+          },
+          {
+            "full_name": "New.exists_toPoly_eq_sum_multinomialMonomial",
+            "kind": "lemma",
+            "rel_path": "src/Lib/GLn/SchurModule/GramMatrix.lean",
+            "active_loc": 39
+          },
+          {
+            "full_name": "New.Floors.FloorGroups.existsUnique_prod_of_mem_unipotentBelow",
+            "kind": "lemma",
+            "rel_path": "src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean",
+            "active_loc": 38
+          },
+          {
+            "full_name": "New.Filling.mem_reducedImage_iff_forall_place",
+            "kind": "theorem",
+            "rel_path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+            "active_loc": 38
+          },
+          {
+            "full_name": "New.Space.Splitting.exists_mem_maxCompact_actsOnFrame_and_eq_one",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Witt/IwasawaDecomposition.lean",
+            "active_loc": 37
+          },
+          {
+            "full_name": "New.Floors.IntegralPlace.one_add_enorm_measure_intVectors_sub_one_le",
+            "kind": "theorem",
+            "rel_path": "src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean",
+            "active_loc": 37
+          },
+          {
+            "full_name": "New.Space.exists_splitting_of_perp_eq",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Witt/IwasawaDecomposition.lean",
+            "active_loc": 35
+          },
+          {
+            "full_name": "New.Selmer.normalisedJumps_eq_range_add_map",
+            "kind": "theorem",
+            "rel_path": "src/New/Congruences/GaloisRepresentations/BaseLevelOfLabel.lean",
+            "active_loc": 35
+          },
+          {
+            "full_name": "New.Rows.stdClassSum_gramForm_eq_zero_of_mem_falseLiftsAt",
+            "kind": "theorem",
+            "rel_path": "src/New/OneLift/ComparisonOperator/GluingMaps.lean",
+            "active_loc": 35
+          }
+        ]
+      },
+      "dictionary_and_reuse": {
+        "named_declarations_count": 23235,
+        "named_declarations_Lib": 14158,
+        "named_declarations_New": 9068,
+        "dictionary_active_loc_L_D": 281090,
+        "total_cross_decl_edges": 305310,
+        "total_reuse_events_beyond_first": 282649,
+        "unfactored_inline_equivalent_loc": 1437802,
+        "two_part_mdl_reuse_ratio": 5.12,
+        "fanout_dist": {
+          "count": 23235,
+          "mean": 13.14,
+          "median": 2.0,
+          "p90": 16.0,
+          "p95": 35.0,
+          "p99": 166.66,
+          "max": 6347
+        },
+        "autoparam_by_decl_count": 86,
+        "autoparam_by_total_caller_decls": 4752,
+        "top_autoparam_by_decls": [
+          {
+            "full_name": "New.U.map",
+            "rel_path": "src/Lib/General/Groups/CongruenceSubgroups.lean",
+            "caller_decls": 2413
+          },
+          {
+            "full_name": "New.schwartzBruhat.comp",
+            "rel_path": "src/Lib/Adelic/Adeles/LocalFactors.lean",
+            "caller_decls": 720
+          },
+          {
+            "full_name": "DenseRange.eq",
+            "rel_path": "src/Lib/Adelic/Adeles/Basic.lean",
+            "caller_decls": 282
+          },
+          {
+            "full_name": "Subgroup.quotMeasure",
+            "rel_path": "src/Lib/Adelic/QuotientMeasure/Basic.lean",
+            "caller_decls": 257
+          },
+          {
+            "full_name": "New.Variety.IsSectionLift.comp",
+            "rel_path": "src/Lib/Shimura/ThetaGroup.lean",
+            "caller_decls": 173
+          },
+          {
+            "full_name": "New.Variety.EtaleChart.prod",
+            "rel_path": "src/Lib/General/Geometry/EtaleCharts.lean",
+            "caller_decls": 165
+          },
+          {
+            "full_name": "HasCompactSupport.integrable",
+            "rel_path": "src/Lib/General/Groups/CongruenceSubgroups.lean",
+            "caller_decls": 93
+          },
+          {
+            "full_name": "New.conjGal",
+            "rel_path": "src/Lib/GaloisRep/Main/SelmerModules.lean",
+            "caller_decls": 77
+          },
+          {
+            "full_name": "New.Floors.Size.HasMatrixSize.mono",
+            "rel_path": "src/New/Spanning/Frames/Lengths.lean",
+            "caller_decls": 43
+          },
+          {
+            "full_name": "New.Data.gradingY",
+            "rel_path": "src/New/UpperBound/Seesaw/EdgePairEvaluation.lean",
+            "caller_decls": 42
+          }
+        ]
+      }
+    },
+    "grh_compact": {
+      "reachability": {
+        "total_src_modules": 794,
+        "reachable_src_modules": 794,
+        "unreachable_src_modules": 0,
+        "unreachable_src_module_list": [],
+        "root_theorems_found": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ],
+        "total_src_declarations": 10958,
+        "tier1_syntactic_reachable_decls": 9885,
+        "tier1_syntactic_unreachable_decls": 1073,
+        "tier1_unreachable_active_loc": 2348,
+        "tier1_unreachable_total_lines": 2385,
+        "tier2_conservative_reachable_decls": 10902,
+        "tier2_provably_dead_decls": 56,
+        "tier2_provably_dead_active_loc": 127,
+        "tier2_provably_dead_total_lines": 127,
+        "tier2_dead_by_section": {
+          "Lib": 45,
+          "New": 11
+        },
+        "tier2_dead_by_kind": {
+          "def": 8,
+          "lemma": 41,
+          "abbrev": 5,
+          "structure": 1,
+          "class": 1
+        },
+        "tier2_dead_sample_top_loc": [
+          {
+            "full_name": "witt_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Witt/SpaceOperations.lean",
+            "active_loc": 18
+          },
+          {
+            "full_name": "ResiduePlace.ValuativeLift",
+            "kind": "structure",
+            "rel_path": "src/Lib/Cohomology/ProperBaseChange/ValuativeDensity.lean",
+            "active_loc": 6
+          },
+          {
+            "full_name": "exists_orthonormal_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Witt/SpaceOperations.lean",
+            "active_loc": 5
+          },
+          {
+            "full_name": "dense_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Adeles/AdeleTopology.lean",
+            "active_loc": 4
+          },
+          {
+            "full_name": "exists_norm_eq_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Witt/SpaceOperations.lean",
+            "active_loc": 4
+          },
+          {
+            "full_name": "H.dimension_shift_induction",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Cohomology/Etale/Functoriality.lean",
+            "active_loc": 4
+          },
+          {
+            "full_name": "isCompact_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Adeles/AdeleTopology.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "exists_forall_mul_mem_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Adeles/AdeleTopology.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "volÔ_eq",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Adeles/RationalPoints.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "bijective_quot_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Unitary/CongruenceLevel.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "map_under_Ô",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Adelic/Unitary/CongruenceLevel.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "Comparison.pullₗ",
+            "kind": "def",
+            "rel_path": "src/Lib/General/Algebra/TensorCohomology.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "firstCols_mul_invFirstRows",
+            "kind": "lemma",
+            "rel_path": "src/Lib/General/LinearAlgebra/PartnerAlgebra.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "Std.map_ϱ",
+            "kind": "lemma",
+            "rel_path": "src/Lib/Weil/MixedModel/NameWeilAction.lean",
+            "active_loc": 3
+          },
+          {
+            "full_name": "ratCoordMatrix_sum",
+            "kind": "lemma",
+            "rel_path": "src/New/Seesaw/EdgePair.lean",
+            "active_loc": 3
+          }
+        ]
+      },
+      "dictionary_and_reuse": {
+        "named_declarations_count": 10393,
+        "named_declarations_Lib": 7866,
+        "named_declarations_New": 2518,
+        "dictionary_active_loc_L_D": 66697,
+        "total_cross_decl_edges": 106524,
+        "total_reuse_events_beyond_first": 96593,
+        "unfactored_inline_equivalent_loc": 308589,
+        "two_part_mdl_reuse_ratio": 4.63,
+        "fanout_dist": {
+          "count": 10393,
+          "mean": 10.25,
+          "median": 3.0,
+          "p90": 17.0,
+          "p95": 31.0,
+          "p99": 129.08,
+          "max": 1716
+        },
+        "autoparam_by_decl_count": 185,
+        "autoparam_by_total_caller_decls": 3454,
+        "top_autoparam_by_decls": [
+          {
+            "full_name": "U.map",
+            "rel_path": "src/Lib/General/Groups/ValuationPair.lean",
+            "caller_decls": 898
+          },
+          {
+            "full_name": "IsBoundedMeasurable.comp",
+            "rel_path": "src/Lib/DiscreteSeries/CuspKernel/CircleMean.lean",
+            "caller_decls": 569
+          },
+          {
+            "full_name": "Comparison.IsBijective.trans",
+            "rel_path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+            "caller_decls": 247
+          },
+          {
+            "full_name": "schwartzBruhat.comp",
+            "rel_path": "src/Lib/General/Topology/LocalDefs.lean",
+            "caller_decls": 142
+          },
+          {
+            "full_name": "IsBoundedMeasurable.of",
+            "rel_path": "src/Lib/DiscreteSeries/CuspKernel/CircleMean.lean",
+            "caller_decls": 130
+          },
+          {
+            "full_name": "DenseRange.eq",
+            "rel_path": "src/Lib/Adelic/Adeles/CoprimeValuation.lean",
+            "caller_decls": 116
+          },
+          {
+            "full_name": "IsTraceNondeg.comp",
+            "rel_path": "src/Lib/GaloisRep/Pseudocharacter/SemisimpleReps.lean",
+            "caller_decls": 116
+          },
+          {
+            "full_name": "PolyRep.HasLeadingTerm.sum",
+            "rel_path": "src/Lib/GLn/SchurModule/Bordering.lean",
+            "caller_decls": 82
+          },
+          {
+            "full_name": "IsOpen.preimage_of_continuous",
+            "rel_path": "src/Lib/General/Groups/ValuationPair.lean",
+            "caller_decls": 52
+          },
+          {
+            "full_name": "HasDegreeGe.mul",
+            "rel_path": "src/Lib/Weil/Periods/DegreeAndUnipotent.lean",
+            "caller_decls": 52
+          }
+        ]
+      }
+    }
+  },
+  "part1_meta_simmy_concept_bottlenecks": {
+    "new_pillar_census": {
+      "Appendix": {
+        "files": 9,
+        "active_loc": 3328,
+        "declarations": 264
+      },
+      "Congruences": {
+        "files": 53,
+        "active_loc": 22283,
+        "declarations": 1435
+      },
+      "Derivatives": {
+        "files": 23,
+        "active_loc": 7669,
+        "declarations": 700
+      },
+      "Determinant": {
+        "files": 33,
+        "active_loc": 13759,
+        "declarations": 941
+      },
+      "Main": {
+        "files": 1,
+        "active_loc": 32,
+        "declarations": 2
+      },
+      "OneLift": {
+        "files": 24,
+        "active_loc": 10681,
+        "declarations": 725
+      },
+      "Reduction": {
+        "files": 17,
+        "active_loc": 3527,
+        "declarations": 449
+      },
+      "Spanning": {
+        "files": 91,
+        "active_loc": 39368,
+        "declarations": 2800
+      },
+      "UpperBound": {
+        "files": 55,
+        "active_loc": 21744,
+        "declarations": 1865
+      }
+    },
+    "total_new_declarations": 9181,
+    "spine_new_declarations": 8746,
+    "total_leaf_to_main_paths_log10": 10.56,
+    "top_20_spine_cut_theorems": [
+      {
+        "full_name": "New.grh",
+        "short_name": "grh",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/OneSidedBound.lean",
+        "decl_active_loc": 23,
+        "anc_new_decls": 8743,
+        "anc_new_loc": 113390,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 0,
+        "desc_spine_decls": 0,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 4,
+        "spine_path_share": 1.0,
+        "mdl_bottleneck_score": 57.929,
+        "interface_leverage": 340170.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 312956.4
+      },
+      {
+        "full_name": "New.eventually_primeRemainder_le_rpow",
+        "short_name": "eventually_primeRemainder_le_rpow",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/OneSidedBound.lean",
+        "decl_active_loc": 35,
+        "anc_new_decls": 8737,
+        "anc_new_loc": 113241,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 1,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 6,
+        "spine_path_share": 0.999998,
+        "mdl_bottleneck_score": 91.805,
+        "interface_leverage": 452964.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 312544.62
+      },
+      {
+        "full_name": "New.eventually_primeRemainder_natCast_le",
+        "short_name": "eventually_primeRemainder_natCast_le",
+        "kind": "lemma",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/OneSidedBound.lean",
+        "decl_active_loc": 29,
+        "anc_new_decls": 8733,
+        "anc_new_loc": 113174,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 2,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 1,
+        "spine_path_share": 0.999875,
+        "mdl_bottleneck_score": 115.839,
+        "interface_leverage": 169761.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 312326.29
+      },
+      {
+        "full_name": "New.Data.primeRemainder_le",
+        "short_name": "primeRemainder_le",
+        "kind": "lemma",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/OneSidedBound.lean",
+        "decl_active_loc": 33,
+        "anc_new_decls": 8667,
+        "anc_new_loc": 112147,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 3,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 1,
+        "spine_path_share": 0.99987,
+        "mdl_bottleneck_score": 134.379,
+        "interface_leverage": 168220.5,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 309490.73
+      },
+      {
+        "full_name": "New.star_inequality",
+        "short_name": "star_inequality",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/MainInequality.lean",
+        "decl_active_loc": 60,
+        "anc_new_decls": 8651,
+        "anc_new_loc": 111993,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 4,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 22,
+        "spine_path_share": 0.999868,
+        "mdl_bottleneck_score": 149.584,
+        "interface_leverage": 1343916.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 309065.2
+      },
+      {
+        "full_name": "New.Data.integral_forms_long",
+        "short_name": "integral_forms_long",
+        "kind": "theorem",
+        "pillar": "Determinant",
+        "rel_path": "src/New/Determinant/Twist/LongForms.lean",
+        "decl_active_loc": 32,
+        "anc_new_decls": 6845,
+        "anc_new_loc": 88540,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 27,
+        "spine_path_share": 0.722351,
+        "mdl_bottleneck_score": 189.159,
+        "interface_leverage": 1372370.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 247161.46
+      },
+      {
+        "full_name": "New.Data.exists_hasSmallRatios_heightLe_liftDeterminant_div",
+        "short_name": "exists_hasSmallRatios_heightLe_liftDeterminant_div",
+        "kind": "theorem",
+        "pillar": "Determinant",
+        "rel_path": "src/New/Determinant/Twist/LongForms.lean",
+        "decl_active_loc": 12,
+        "anc_new_decls": 6035,
+        "anc_new_loc": 78934,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 6,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 13,
+        "spine_path_share": 0.678954,
+        "mdl_bottleneck_score": 168.378,
+        "interface_leverage": 592005.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 157038.37
+      },
+      {
+        "full_name": "New.Data.heightLe_liftDeterminant_ratio",
+        "short_name": "heightLe_liftDeterminant_ratio",
+        "kind": "lemma",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/LiftVolumeHeight.lean",
+        "decl_active_loc": 48,
+        "anc_new_decls": 4569,
+        "anc_new_loc": 57277,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 7,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 33,
+        "spine_path_share": 0.675175,
+        "mdl_bottleneck_score": 205.422,
+        "interface_leverage": 1059624.5,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 151243.36
+      },
+      {
+        "full_name": "New.Data.isComparisonOperator_comparisonOp",
+        "short_name": "isComparisonOperator_comparisonOp",
+        "kind": "theorem",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/LiftVolumeHeight.lean",
+        "decl_active_loc": 21,
+        "anc_new_decls": 4005,
+        "anc_new_loc": 50450,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 8,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 5,
+        "spine_path_share": 0.668801,
+        "mdl_bottleneck_score": 160.881,
+        "interface_leverage": 151350.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 90878.72
+      },
+      {
+        "full_name": "New.Rows.twistFactor_ne_zero",
+        "short_name": "twistFactor_ne_zero",
+        "kind": "theorem",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/ComparisonOperator/GluingMaps.lean",
+        "decl_active_loc": 5,
+        "anc_new_decls": 3800,
+        "anc_new_loc": 47740,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 3,
+        "desc_spine_decls": 13,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.419299,
+        "mdl_bottleneck_score": 188.246,
+        "interface_leverage": 102300.0,
+        "rissanen_direct_loc_saved": 10,
+        "theorem_cut_score": 59792.34
+      },
+      {
+        "full_name": "New.Data.adjoint_glue_goodLift",
+        "short_name": "adjoint_glue_goodLift",
+        "kind": "lemma",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/LiftVolumeHeight.lean",
+        "decl_active_loc": 4,
+        "anc_new_decls": 3801,
+        "anc_new_loc": 47744,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 2,
+        "desc_spine_decls": 11,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 5,
+        "spine_path_share": 0.3376,
+        "mdl_bottleneck_score": 178.3,
+        "interface_leverage": 143232.0,
+        "rissanen_direct_loc_saved": 4,
+        "theorem_cut_score": 51215.94
+      },
+      {
+        "full_name": "New.Data.isOrthogonalToFalseLifts_comparisonOp",
+        "short_name": "isOrthogonalToFalseLifts_comparisonOp",
+        "kind": "lemma",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/LiftVolumeHeight.lean",
+        "decl_active_loc": 12,
+        "anc_new_decls": 3954,
+        "anc_new_loc": 49772,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 9,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 9,
+        "spine_path_share": 0.213107,
+        "mdl_bottleneck_score": 167.331,
+        "interface_leverage": 234639.4,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 39759.64
+      },
+      {
+        "full_name": "New.Data.inner_goodLift_comparisonOp",
+        "short_name": "inner_goodLift_comparisonOp",
+        "kind": "lemma",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/LiftVolumeHeight.lean",
+        "decl_active_loc": 15,
+        "anc_new_decls": 3804,
+        "anc_new_loc": 47764,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 9,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 9,
+        "spine_path_share": 0.17835,
+        "mdl_bottleneck_score": 166.694,
+        "interface_leverage": 225173.1,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 34503.28
+      },
+      {
+        "full_name": "New.Data.enough_forms",
+        "short_name": "enough_forms",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 6,
+        "anc_new_decls": 4977,
+        "anc_new_loc": 60834,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.076143,
+        "mdl_bottleneck_score": 138.31,
+        "interface_leverage": 130358.6,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 30265.8
+      },
+      {
+        "full_name": "New.Data.exists_le_finrank_iSup_range_normalizedPoincare",
+        "short_name": "exists_le_finrank_iSup_range_normalizedPoincare",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 29,
+        "anc_new_decls": 4976,
+        "anc_new_loc": 60828,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 6,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 14,
+        "spine_path_share": 0.059364,
+        "mdl_bottleneck_score": 147.8,
+        "interface_leverage": 417106.3,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 28017.43
+      },
+      {
+        "full_name": "New.Data.heckeValueProd_div_eq",
+        "short_name": "heckeValueProd_div_eq",
+        "kind": "lemma",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/LiftVolumeHeight.lean",
+        "decl_active_loc": 7,
+        "anc_new_decls": 3802,
+        "anc_new_loc": 47750,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 9,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 2,
+        "spine_path_share": 0.115625,
+        "mdl_bottleneck_score": 166.689,
+        "interface_leverage": 81857.1,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 27903.91
+      },
+      {
+        "full_name": "New.Data.isSpread_goodPoincare",
+        "short_name": "isSpread_goodPoincare",
+        "kind": "theorem",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "decl_active_loc": 24,
+        "anc_new_decls": 3218,
+        "anc_new_loc": 40999,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 7,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 13,
+        "spine_path_share": 0.021036,
+        "mdl_bottleneck_score": 182.152,
+        "interface_leverage": 298707.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 21036.91
+      },
+      {
+        "full_name": "New.Data.indexLe_normalizedPoincare",
+        "short_name": "indexLe_normalizedPoincare",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 6,
+        "anc_new_decls": 3332,
+        "anc_new_loc": 37195,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.106607,
+        "mdl_bottleneck_score": 132.133,
+        "interface_leverage": 79703.6,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 20997.89
+      },
+      {
+        "full_name": "New.Data.indexLe_of_mem_image_normalizedPoincare",
+        "short_name": "indexLe_of_mem_image_normalizedPoincare",
+        "kind": "lemma",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 23,
+        "anc_new_decls": 3327,
+        "anc_new_loc": 37140,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 6,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 8,
+        "spine_path_share": 0.096205,
+        "mdl_bottleneck_score": 141.181,
+        "interface_leverage": 159171.4,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 20116.92
+      },
+      {
+        "full_name": "New.Data.span_short_integralRamified_eq_top",
+        "short_name": "span_short_integralRamified_eq_top",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 28,
+        "anc_new_decls": 3438,
+        "anc_new_loc": 38667,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 16,
+        "spine_path_share": 0.08351,
+        "mdl_bottleneck_score": 132.621,
+        "interface_leverage": 298288.3,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 19864.09
+      }
+    ],
+    "pillar_gateway_theorems": {
+      "Reduction": [
+        {
+          "full_name": "New.grh",
+          "short_name": "grh",
+          "kind": "theorem",
+          "pillar": "Reduction",
+          "rel_path": "src/New/Reduction/OneSidedBound.lean",
+          "decl_active_loc": 23,
+          "anc_new_decls": 8743,
+          "anc_new_loc": 113390,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 0,
+          "desc_spine_decls": 0,
+          "cross_pillar_callers": 0,
+          "cross_pillar_callees": 4,
+          "spine_path_share": 1.0,
+          "mdl_bottleneck_score": 57.929,
+          "interface_leverage": 340170.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 312956.4
+        },
+        {
+          "full_name": "New.eventually_primeRemainder_le_rpow",
+          "short_name": "eventually_primeRemainder_le_rpow",
+          "kind": "theorem",
+          "pillar": "Reduction",
+          "rel_path": "src/New/Reduction/OneSidedBound.lean",
+          "decl_active_loc": 35,
+          "anc_new_decls": 8737,
+          "anc_new_loc": 113241,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 1,
+          "cross_pillar_callers": 0,
+          "cross_pillar_callees": 6,
+          "spine_path_share": 0.999998,
+          "mdl_bottleneck_score": 91.805,
+          "interface_leverage": 452964.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 312544.62
+        },
+        {
+          "full_name": "New.eventually_primeRemainder_natCast_le",
+          "short_name": "eventually_primeRemainder_natCast_le",
+          "kind": "lemma",
+          "pillar": "Reduction",
+          "rel_path": "src/New/Reduction/OneSidedBound.lean",
+          "decl_active_loc": 29,
+          "anc_new_decls": 8733,
+          "anc_new_loc": 113174,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 2,
+          "cross_pillar_callers": 0,
+          "cross_pillar_callees": 1,
+          "spine_path_share": 0.999875,
+          "mdl_bottleneck_score": 115.839,
+          "interface_leverage": 169761.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 312326.29
+        },
+        {
+          "full_name": "New.Data.primeRemainder_le",
+          "short_name": "primeRemainder_le",
+          "kind": "lemma",
+          "pillar": "Reduction",
+          "rel_path": "src/New/Reduction/OneSidedBound.lean",
+          "decl_active_loc": 33,
+          "anc_new_decls": 8667,
+          "anc_new_loc": 112147,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 3,
+          "cross_pillar_callers": 0,
+          "cross_pillar_callees": 1,
+          "spine_path_share": 0.99987,
+          "mdl_bottleneck_score": 134.379,
+          "interface_leverage": 168220.5,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 309490.73
+        },
+        {
+          "full_name": "New.star_inequality",
+          "short_name": "star_inequality",
+          "kind": "theorem",
+          "pillar": "Reduction",
+          "rel_path": "src/New/Reduction/MainInequality.lean",
+          "decl_active_loc": 60,
+          "anc_new_decls": 8651,
+          "anc_new_loc": 111993,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 4,
+          "cross_pillar_callers": 0,
+          "cross_pillar_callees": 22,
+          "spine_path_share": 0.999868,
+          "mdl_bottleneck_score": 149.584,
+          "interface_leverage": 1343916.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 309065.2
+        }
+      ],
+      "UpperBound": [
+        {
+          "full_name": "New.Data.exists_err_gaugeLe_compositeLift",
+          "short_name": "exists_err_gaugeLe_compositeLift",
+          "kind": "theorem",
+          "pillar": "UpperBound",
+          "rel_path": "src/New/UpperBound/Divisibility/LocalDivisibility.lean",
+          "decl_active_loc": 28,
+          "anc_new_decls": 1542,
+          "anc_new_loc": 15483,
+          "anc_pillars_count": 3,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives"
+          ],
+          "direct_callers_new": 5,
+          "desc_spine_decls": 24,
+          "cross_pillar_callers": 5,
+          "cross_pillar_callees": 9,
+          "spine_path_share": 0.086082,
+          "mdl_bottleneck_score": 176.642,
+          "interface_leverage": 69673.5,
+          "rissanen_direct_loc_saved": 112,
+          "theorem_cut_score": 8772.62
+        },
+        {
+          "full_name": "New.Data.seesaw_identity",
+          "short_name": "seesaw_identity",
+          "kind": "theorem",
+          "pillar": "UpperBound",
+          "rel_path": "src/New/UpperBound/Seesaw/SeesawIdentity.lean",
+          "decl_active_loc": 32,
+          "anc_new_decls": 1011,
+          "anc_new_loc": 8987,
+          "anc_pillars_count": 5,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "OneLift"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 18,
+          "cross_pillar_callers": 2,
+          "cross_pillar_callees": 14,
+          "spine_path_share": 0.106901,
+          "mdl_bottleneck_score": 192.995,
+          "interface_leverage": 64192.9,
+          "rissanen_direct_loc_saved": 32,
+          "theorem_cut_score": 6464.55
+        },
+        {
+          "full_name": "New.Data.weylNormSq_compositeLift_le",
+          "short_name": "weylNormSq_compositeLift_le",
+          "kind": "theorem",
+          "pillar": "UpperBound",
+          "rel_path": "src/New/UpperBound/Size/ArchimedeanSize.lean",
+          "decl_active_loc": 12,
+          "anc_new_decls": 610,
+          "anc_new_loc": 4434,
+          "anc_pillars_count": 4,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 6,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 9,
+          "spine_path_share": 0.000482,
+          "mdl_bottleneck_score": 110.85,
+          "interface_leverage": 16469.1,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 1734.82
+        },
+        {
+          "full_name": "New.Data.normSqAt_goodProjTranslate_le",
+          "short_name": "normSqAt_goodProjTranslate_le",
+          "kind": "lemma",
+          "pillar": "UpperBound",
+          "rel_path": "src/New/UpperBound/Size/ArchimedeanSize.lean",
+          "decl_active_loc": 31,
+          "anc_new_decls": 504,
+          "anc_new_loc": 3468,
+          "anc_pillars_count": 4,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 8,
+          "cross_pillar_callers": 2,
+          "cross_pillar_callees": 13,
+          "spine_path_share": 0.001639,
+          "mdl_bottleneck_score": 119.154,
+          "interface_leverage": 18826.3,
+          "rissanen_direct_loc_saved": 31,
+          "theorem_cut_score": 1367.3
+        },
+        {
+          "full_name": "New.Rows.exists_ne_zero_isModKernelScale",
+          "short_name": "exists_ne_zero_isModKernelScale",
+          "kind": "lemma",
+          "pillar": "UpperBound",
+          "rel_path": "src/New/UpperBound/Kernels/DefiniteKernelSize.lean",
+          "decl_active_loc": 5,
+          "anc_new_decls": 365,
+          "anc_new_loc": 3273,
+          "anc_pillars_count": 3,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 59,
+          "cross_pillar_callers": 2,
+          "cross_pillar_callees": 2,
+          "spine_path_share": 0.010119,
+          "mdl_bottleneck_score": 186.981,
+          "interface_leverage": 5610.9,
+          "rissanen_direct_loc_saved": 5,
+          "theorem_cut_score": 1257.77
+        }
+      ],
+      "Derivatives": [
+        {
+          "full_name": "New.Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff",
+          "short_name": "exists_rpow_neg_localPrimeSumTotal_le_norm_coeff",
+          "kind": "theorem",
+          "pillar": "Derivatives",
+          "rel_path": "src/New/Derivatives/Sharpness/BoundAttained.lean",
+          "decl_active_loc": 59,
+          "anc_new_decls": 564,
+          "anc_new_loc": 5115,
+          "anc_pillars_count": 3,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 11,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 15,
+          "spine_path_share": 6.3e-05,
+          "mdl_bottleneck_score": 123.099,
+          "interface_leverage": 20825.4,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 1842.17
+        },
+        {
+          "full_name": "New.Parameters.norm_schurJet_jetSeries_le_of_charges",
+          "short_name": "norm_schurJet_jetSeries_le_of_charges",
+          "kind": "theorem",
+          "pillar": "Derivatives",
+          "rel_path": "src/New/Derivatives/Vacuum/Divisibility.lean",
+          "decl_active_loc": 25,
+          "anc_new_decls": 390,
+          "anc_new_loc": 3920,
+          "anc_pillars_count": 3,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 31,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 7,
+          "spine_path_share": 9.9e-05,
+          "mdl_bottleneck_score": 162.58,
+          "interface_leverage": 9240.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 1412.13
+        },
+        {
+          "full_name": "New.Parameters.norm_jet_minorProd_jetSeries_le",
+          "short_name": "norm_jet_minorProd_jetSeries_le",
+          "kind": "theorem",
+          "pillar": "Derivatives",
+          "rel_path": "src/New/Derivatives/Vacuum/Divisibility.lean",
+          "decl_active_loc": 12,
+          "anc_new_decls": 390,
+          "anc_new_loc": 3846,
+          "anc_pillars_count": 3,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 31,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 8,
+          "spine_path_share": 0.000198,
+          "mdl_bottleneck_score": 162.206,
+          "interface_leverage": 9889.7,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 1386.39
+        },
+        {
+          "full_name": "New.Parameters.norm_jet_jetSeries_le_pow",
+          "short_name": "norm_jet_jetSeries_le_pow",
+          "kind": "theorem",
+          "pillar": "Derivatives",
+          "rel_path": "src/New/Derivatives/Vacuum/Divisibility.lean",
+          "decl_active_loc": 13,
+          "anc_new_decls": 248,
+          "anc_new_loc": 2016,
+          "anc_pillars_count": 3,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 61,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 7,
+          "spine_path_share": 0.00021,
+          "mdl_bottleneck_score": 177.17,
+          "interface_leverage": 4752.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 726.78
+        },
+        {
+          "full_name": "New.Parameters.norm_jet_jetSeries_le_one",
+          "short_name": "norm_jet_jetSeries_le_one",
+          "kind": "lemma",
+          "pillar": "Derivatives",
+          "rel_path": "src/New/Derivatives/Vacuum/Divisibility.lean",
+          "decl_active_loc": 30,
+          "anc_new_decls": 246,
+          "anc_new_loc": 1992,
+          "anc_pillars_count": 3,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 108,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 9,
+          "spine_path_share": 0.002852,
+          "mdl_bottleneck_score": 200.687,
+          "interface_leverage": 5549.1,
+          "rissanen_direct_loc_saved": 30,
+          "theorem_cut_score": 730.75
+        }
+      ],
+      "Spanning": [
+        {
+          "full_name": "New.Data.isSpread_goodPoincare",
+          "short_name": "isSpread_goodPoincare",
+          "kind": "theorem",
+          "pillar": "Spanning",
+          "rel_path": "src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+          "decl_active_loc": 24,
+          "anc_new_decls": 3218,
+          "anc_new_loc": 40999,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 7,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 13,
+          "spine_path_share": 0.021036,
+          "mdl_bottleneck_score": 182.152,
+          "interface_leverage": 298707.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 21036.91
+        },
+        {
+          "full_name": "New.Data.finrank_targetForms_ne_zero",
+          "short_name": "finrank_targetForms_ne_zero",
+          "kind": "lemma",
+          "pillar": "Spanning",
+          "rel_path": "src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+          "decl_active_loc": 2,
+          "anc_new_decls": 2795,
+          "anc_new_loc": 34221,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 17,
+          "cross_pillar_callers": 2,
+          "cross_pillar_callees": 2,
+          "spine_path_share": 0.039813,
+          "mdl_bottleneck_score": 239.944,
+          "interface_leverage": 117329.1,
+          "rissanen_direct_loc_saved": 2,
+          "theorem_cut_score": 19486.77
+        },
+        {
+          "full_name": "New.Data.det_rallisOnGood_eq",
+          "short_name": "det_rallisOnGood_eq",
+          "kind": "theorem",
+          "pillar": "Spanning",
+          "rel_path": "src/New/Spanning/Multiplicities/EqualMultiplicities.lean",
+          "decl_active_loc": 10,
+          "anc_new_decls": 349,
+          "anc_new_loc": 2314,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 12,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 10,
+          "spine_path_share": 0.000824,
+          "mdl_bottleneck_score": 159.578,
+          "interface_leverage": 13884.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 1047.02
+        },
+        {
+          "full_name": "New.Data.targetDim_eq_finrank_goodForms_spaceW",
+          "short_name": "targetDim_eq_finrank_goodForms_spaceW",
+          "kind": "theorem",
+          "pillar": "Spanning",
+          "rel_path": "src/New/Spanning/Multiplicities/EqualMultiplicities.lean",
+          "decl_active_loc": 3,
+          "anc_new_decls": 289,
+          "anc_new_loc": 1766,
+          "anc_pillars_count": 5,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "OneLift"
+          ],
+          "direct_callers_new": 4,
+          "desc_spine_decls": 25,
+          "cross_pillar_callers": 3,
+          "cross_pillar_callees": 5,
+          "spine_path_share": 0.000169,
+          "mdl_bottleneck_score": 174.391,
+          "interface_leverage": 8199.3,
+          "rissanen_direct_loc_saved": 9,
+          "theorem_cut_score": 742.56
+        },
+        {
+          "full_name": "New.Data.goodForms_inf_eigenPart_eq_bot_of_eq_bot",
+          "short_name": "goodForms_inf_eigenPart_eq_bot_of_eq_bot",
+          "kind": "lemma",
+          "pillar": "Spanning",
+          "rel_path": "src/New/Spanning/Multiplicities/EqualMultiplicities.lean",
+          "decl_active_loc": 5,
+          "anc_new_decls": 249,
+          "anc_new_loc": 1536,
+          "anc_pillars_count": 5,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "OneLift"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 11,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 7,
+          "spine_path_share": 0.000146,
+          "mdl_bottleneck_score": 133.186,
+          "interface_leverage": 6034.3,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 645.75
+        }
+      ],
+      "Determinant": [
+        {
+          "full_name": "New.Data.integral_forms_long",
+          "short_name": "integral_forms_long",
+          "kind": "theorem",
+          "pillar": "Determinant",
+          "rel_path": "src/New/Determinant/Twist/LongForms.lean",
+          "decl_active_loc": 32,
+          "anc_new_decls": 6845,
+          "anc_new_loc": 88540,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 5,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 27,
+          "spine_path_share": 0.722351,
+          "mdl_bottleneck_score": 189.159,
+          "interface_leverage": 1372370.0,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 247161.46
+        },
+        {
+          "full_name": "New.Data.lowerChainAtLevel_injective",
+          "short_name": "lowerChainAtLevel_injective",
+          "kind": "lemma",
+          "pillar": "Determinant",
+          "rel_path": "src/New/Determinant/Chain/ChainNorms.lean",
+          "decl_active_loc": 9,
+          "anc_new_decls": 892,
+          "anc_new_loc": 9595,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 3,
+          "desc_spine_decls": 14,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 4,
+          "spine_path_share": 0.00465,
+          "mdl_bottleneck_score": 198.423,
+          "interface_leverage": 32897.1,
+          "rissanen_direct_loc_saved": 18,
+          "theorem_cut_score": 4451.6
+        },
+        {
+          "full_name": "New.Rows.exists_mul_stdClassSum_eq_integral_modKernel",
+          "short_name": "exists_mul_stdClassSum_eq_integral_modKernel",
+          "kind": "lemma",
+          "pillar": "Determinant",
+          "rel_path": "src/New/Determinant/Exchange/ExplicitMatching.lean",
+          "decl_active_loc": 58,
+          "anc_new_decls": 283,
+          "anc_new_loc": 4914,
+          "anc_pillars_count": 5,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 3,
+          "desc_spine_decls": 44,
+          "cross_pillar_callers": 3,
+          "cross_pillar_callees": 12,
+          "spine_path_share": 0.000109,
+          "mdl_bottleneck_score": 230.3,
+          "interface_leverage": 35100.0,
+          "rissanen_direct_loc_saved": 116,
+          "theorem_cut_score": 2065.38
+        },
+        {
+          "full_name": "New.Data.singleLift_injective",
+          "short_name": "singleLift_injective",
+          "kind": "theorem",
+          "pillar": "Determinant",
+          "rel_path": "src/New/Determinant/Norms/AdjointThetaLift.lean",
+          "decl_active_loc": 17,
+          "anc_new_decls": 384,
+          "anc_new_loc": 2667,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 4,
+          "desc_spine_decls": 26,
+          "cross_pillar_callers": 3,
+          "cross_pillar_callees": 22,
+          "spine_path_share": 0.002723,
+          "mdl_bottleneck_score": 205.182,
+          "interface_leverage": 34290.0,
+          "rissanen_direct_loc_saved": 51,
+          "theorem_cut_score": 1221.94
+        },
+        {
+          "full_name": "New.Data.range_goodLift_le",
+          "short_name": "range_goodLift_le",
+          "kind": "lemma",
+          "pillar": "Determinant",
+          "rel_path": "src/New/Determinant/Chain/NormOfChain.lean",
+          "decl_active_loc": 20,
+          "anc_new_decls": 395,
+          "anc_new_loc": 2636,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 15,
+          "cross_pillar_callers": 2,
+          "cross_pillar_callees": 19,
+          "spine_path_share": 0.000881,
+          "mdl_bottleneck_score": 174.198,
+          "interface_leverage": 28242.9,
+          "rissanen_direct_loc_saved": 20,
+          "theorem_cut_score": 1193.17
+        }
+      ],
+      "OneLift": [
+        {
+          "full_name": "New.Data.heightLe_liftDeterminant_ratio",
+          "short_name": "heightLe_liftDeterminant_ratio",
+          "kind": "lemma",
+          "pillar": "OneLift",
+          "rel_path": "src/New/OneLift/LiftVolumeHeight.lean",
+          "decl_active_loc": 48,
+          "anc_new_decls": 4569,
+          "anc_new_loc": 57277,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 7,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 33,
+          "spine_path_share": 0.675175,
+          "mdl_bottleneck_score": 205.422,
+          "interface_leverage": 1059624.5,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 151243.36
+        },
+        {
+          "full_name": "New.Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one",
+          "short_name": "exists_mul_stdClassSum_modKernelStdSpace_eq_one",
+          "kind": "lemma",
+          "pillar": "OneLift",
+          "rel_path": "src/New/OneLift/ComparisonOperator/ThreeExchanges.lean",
+          "decl_active_loc": 25,
+          "anc_new_decls": 294,
+          "anc_new_loc": 5046,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 43,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 8,
+          "spine_path_share": 4.8e-05,
+          "mdl_bottleneck_score": 253.337,
+          "interface_leverage": 25950.9,
+          "rissanen_direct_loc_saved": 25,
+          "theorem_cut_score": 2271.43
+        },
+        {
+          "full_name": "New.Data.CriticalPair.isIntegralMeasure_integralAlgebraicPart",
+          "short_name": "isIntegralMeasure_integralAlgebraicPart",
+          "kind": "lemma",
+          "pillar": "OneLift",
+          "rel_path": "src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean",
+          "decl_active_loc": 18,
+          "anc_new_decls": 476,
+          "anc_new_loc": 3532,
+          "anc_pillars_count": 5,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "OneLift"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 15,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 11,
+          "spine_path_share": 0.000197,
+          "mdl_bottleneck_score": 163.804,
+          "interface_leverage": 18921.4,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 1485.39
+        },
+        {
+          "full_name": "New.Data.CriticalPair.ratio_eq_integralAlgebraicPart_div",
+          "short_name": "ratio_eq_integralAlgebraicPart_div",
+          "kind": "lemma",
+          "pillar": "OneLift",
+          "rel_path": "src/New/OneLift/HeckeValues/TwistedRatio.lean",
+          "decl_active_loc": 4,
+          "anc_new_decls": 455,
+          "anc_new_loc": 3265,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 2,
+          "desc_spine_decls": 19,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 4,
+          "spine_path_share": 0.000909,
+          "mdl_bottleneck_score": 192.273,
+          "interface_leverage": 11194.3,
+          "rissanen_direct_loc_saved": 4,
+          "theorem_cut_score": 1478.15
+        },
+        {
+          "full_name": "New.Data.CriticalPair.integralAlgebraicPart_ne_zero",
+          "short_name": "integralAlgebraicPart_ne_zero",
+          "kind": "lemma",
+          "pillar": "OneLift",
+          "rel_path": "src/New/OneLift/HeckeValues/TwistedRatio.lean",
+          "decl_active_loc": 6,
+          "anc_new_decls": 446,
+          "anc_new_loc": 3211,
+          "anc_pillars_count": 6,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 15,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 2,
+          "spine_path_share": 0.000227,
+          "mdl_bottleneck_score": 178.56,
+          "interface_leverage": 8256.9,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 1447.14
+        }
+      ],
+      "Congruences": [
+        {
+          "full_name": "New.exists_isRegularFamily",
+          "short_name": "exists_isRegularFamily",
+          "kind": "lemma",
+          "pillar": "Congruences",
+          "rel_path": "src/New/Congruences/FitTwistsExist.lean",
+          "decl_active_loc": 18,
+          "anc_new_decls": 2723,
+          "anc_new_loc": 34655,
+          "anc_pillars_count": 7,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Spanning",
+            "Determinant",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 1,
+          "desc_spine_decls": 7,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 21,
+          "spine_path_share": 0.003718,
+          "mdl_bottleneck_score": 196.001,
+          "interface_leverage": 433187.5,
+          "rissanen_direct_loc_saved": 0,
+          "theorem_cut_score": 17046.71
+        },
+        {
+          "full_name": "New.Selmer.IsLiftGenerator.mono",
+          "short_name": "mono",
+          "kind": "lemma",
+          "pillar": "Congruences",
+          "rel_path": "src/New/Congruences/FirstOrder/DenominatorBound.lean",
+          "decl_active_loc": 7,
+          "anc_new_decls": 233,
+          "anc_new_loc": 1434,
+          "anc_pillars_count": 5,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "OneLift",
+            "Congruences"
+          ],
+          "direct_callers_new": 3,
+          "desc_spine_decls": 15,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 10,
+          "spine_path_share": 3e-06,
+          "mdl_bottleneck_score": 145.739,
+          "interface_leverage": 7170.0,
+          "rissanen_direct_loc_saved": 14,
+          "theorem_cut_score": 602.29
+        },
+        {
+          "full_name": "New.Data.isChosen_levelPlaces_chosenPlace",
+          "short_name": "isChosen_levelPlaces_chosenPlace",
+          "kind": "lemma",
+          "pillar": "Congruences",
+          "rel_path": "src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+          "decl_active_loc": 4,
+          "anc_new_decls": 159,
+          "anc_new_loc": 1103,
+          "anc_pillars_count": 4,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Congruences"
+          ],
+          "direct_callers_new": 5,
+          "desc_spine_decls": 41,
+          "cross_pillar_callers": 2,
+          "cross_pillar_callees": 7,
+          "spine_path_share": 2.6e-05,
+          "mdl_bottleneck_score": 167.297,
+          "interface_leverage": 4096.9,
+          "rissanen_direct_loc_saved": 16,
+          "theorem_cut_score": 430.24
+        },
+        {
+          "full_name": "New.Data.TameChar.tamePart_eq_one_of_isChosen",
+          "short_name": "tamePart_eq_one_of_isChosen",
+          "kind": "lemma",
+          "pillar": "Congruences",
+          "rel_path": "src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+          "decl_active_loc": 5,
+          "anc_new_decls": 119,
+          "anc_new_loc": 878,
+          "anc_pillars_count": 4,
+          "anc_pillars": [
+            "Reduction",
+            "UpperBound",
+            "Derivatives",
+            "Congruences"
+          ],
+          "direct_callers_new": 5,
+          "desc_spine_decls": 41,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 7,
+          "spine_path_share": 1.2e-05,
+          "mdl_bottleneck_score": 161.855,
+          "interface_leverage": 2759.4,
+          "rissanen_direct_loc_saved": 20,
+          "theorem_cut_score": 342.45
+        },
+        {
+          "full_name": "New.Selmer.IsSmallTwist.mono",
+          "short_name": "mono",
+          "kind": "lemma",
+          "pillar": "Congruences",
+          "rel_path": "src/New/Congruences/Selmer/GeneralTheorem.lean",
+          "decl_active_loc": 7,
+          "anc_new_decls": 29,
+          "anc_new_loc": 137,
+          "anc_pillars_count": 1,
+          "anc_pillars": [
+            "Congruences"
+          ],
+          "direct_callers_new": 7,
+          "desc_spine_decls": 19,
+          "cross_pillar_callers": 1,
+          "cross_pillar_callees": 0,
+          "spine_path_share": 0.0,
+          "mdl_bottleneck_score": 62.446,
+          "interface_leverage": 39.1,
+          "rissanen_direct_loc_saved": 42,
+          "theorem_cut_score": 41.1
+        }
+      ]
+    },
+    "top_15_mdl_concept_definitions": [
+      {
+        "full_name": "New.Data.levelPlaces",
+        "short_name": "levelPlaces",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 13,
+        "anc_new_decls": 157,
+        "anc_new_loc": 1098,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 55,
+        "desc_spine_decls": 771,
+        "cross_pillar_callers": 34,
+        "cross_pillar_callees": 5,
+        "spine_path_share": 0.04447,
+        "mdl_bottleneck_score": 261.688,
+        "interface_leverage": 17646.4,
+        "rissanen_direct_loc_saved": 702
+      },
+      {
+        "full_name": "New.Data.sourceFormCoords",
+        "short_name": "sourceFormCoords",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/FillingAdmissible.lean",
+        "decl_active_loc": 4,
+        "anc_new_decls": 1178,
+        "anc_new_loc": 13637,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 9,
+        "desc_spine_decls": 44,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.062146,
+        "mdl_bottleneck_score": 257.951,
+        "interface_leverage": 34092.5,
+        "rissanen_direct_loc_saved": 32
+      },
+      {
+        "full_name": "New.Data.basisNumber",
+        "short_name": "basisNumber",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/LabelsAndIndexTypes.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 133,
+        "anc_new_loc": 908,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 14,
+        "desc_spine_decls": 839,
+        "cross_pillar_callers": 5,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.203425,
+        "mdl_bottleneck_score": 257.822,
+        "interface_leverage": 2334.9,
+        "rissanen_direct_loc_saved": 13
+      },
+      {
+        "full_name": "New.Data.besselForm",
+        "short_name": "besselForm",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/SeriesPeriod.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 1501,
+        "anc_new_loc": 16886,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 3,
+        "desc_spine_decls": 39,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.043053,
+        "mdl_bottleneck_score": 255.814,
+        "interface_leverage": 54276.4,
+        "rissanen_direct_loc_saved": 4
+      },
+      {
+        "full_name": "New.Data.besselPoint",
+        "short_name": "besselPoint",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/SeriesPeriod.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 1501,
+        "anc_new_loc": 16885,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 3,
+        "desc_spine_decls": 39,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.043069,
+        "mdl_bottleneck_score": 255.813,
+        "interface_leverage": 54273.2,
+        "rissanen_direct_loc_saved": 2
+      },
+      {
+        "full_name": "New.Data.poincare",
+        "short_name": "poincare",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/SeriesPeriod.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 1503,
+        "anc_new_loc": 16889,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 8,
+        "desc_spine_decls": 36,
+        "cross_pillar_callers": 3,
+        "cross_pillar_callees": 4,
+        "spine_path_share": 0.063677,
+        "mdl_bottleneck_score": 250.584,
+        "interface_leverage": 72381.4,
+        "rissanen_direct_loc_saved": 14
+      },
+      {
+        "full_name": "New.Data",
+        "short_name": "Data",
+        "kind": "structure",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/AdmissibleData.lean",
+        "decl_active_loc": 45,
+        "anc_new_decls": 110,
+        "anc_new_loc": 844,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 365,
+        "desc_spine_decls": 1758,
+        "cross_pillar_callers": 352,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.814361,
+        "mdl_bottleneck_score": 246.339,
+        "interface_leverage": 85123.4,
+        "rissanen_direct_loc_saved": 16380
+      },
+      {
+        "full_name": "New.Data.twistModulus",
+        "short_name": "twistModulus",
+        "kind": "abbrev",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 159,
+        "anc_new_loc": 1100,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 63,
+        "desc_spine_decls": 520,
+        "cross_pillar_callers": 54,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.019812,
+        "mdl_bottleneck_score": 246.303,
+        "interface_leverage": 26635.7,
+        "rissanen_direct_loc_saved": 62
+      },
+      {
+        "full_name": "New.Parameters.constantBound",
+        "short_name": "constantBound",
+        "kind": "def",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/AdmissibleData.lean",
+        "decl_active_loc": 3,
+        "anc_new_decls": 104,
+        "anc_new_loc": 786,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 16,
+        "desc_spine_decls": 1772,
+        "cross_pillar_callers": 12,
+        "cross_pillar_callees": 1,
+        "spine_path_share": 0.801832,
+        "mdl_bottleneck_score": 243.998,
+        "interface_leverage": 3031.7,
+        "rissanen_direct_loc_saved": 45
+      },
+      {
+        "full_name": "New.Parameters.vacuumBoundConst",
+        "short_name": "vacuumBoundConst",
+        "kind": "def",
+        "pillar": "Derivatives",
+        "rel_path": "src/New/Derivatives/Vacuum/IntegralVacuum.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 103,
+        "anc_new_loc": 783,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 6,
+        "desc_spine_decls": 1779,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 1,
+        "spine_path_share": 0.801969,
+        "mdl_bottleneck_score": 243.987,
+        "interface_leverage": 783.0,
+        "rissanen_direct_loc_saved": 5
+      },
+      {
+        "full_name": "New.Data.descentPair",
+        "short_name": "descentPair",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 17,
+        "anc_new_decls": 227,
+        "anc_new_loc": 1360,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 166,
+        "desc_spine_decls": 388,
+        "cross_pillar_callers": 159,
+        "cross_pillar_callees": 11,
+        "spine_path_share": 0.575263,
+        "mdl_bottleneck_score": 241.937,
+        "interface_leverage": 96462.9,
+        "rissanen_direct_loc_saved": 2805
+      },
+      {
+        "full_name": "New.Data.spaceY",
+        "short_name": "spaceY",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 236,
+        "anc_new_loc": 1533,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 94,
+        "desc_spine_decls": 342,
+        "cross_pillar_callers": 35,
+        "cross_pillar_callees": 2,
+        "spine_path_share": 0.091035,
+        "mdl_bottleneck_score": 240.775,
+        "interface_leverage": 24309.0,
+        "rissanen_direct_loc_saved": 186
+      },
+      {
+        "full_name": "New.Data.HasLogBound",
+        "short_name": "HasLogBound",
+        "kind": "class",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/Magnitudes.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 111,
+        "anc_new_loc": 846,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 31,
+        "desc_spine_decls": 1365,
+        "cross_pillar_callers": 18,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.746271,
+        "mdl_bottleneck_score": 238.093,
+        "interface_leverage": 4592.6,
+        "rissanen_direct_loc_saved": 60
+      },
+      {
+        "full_name": "New.Data.HasLogLower",
+        "short_name": "HasLogLower",
+        "kind": "abbrev",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/Magnitudes.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 112,
+        "anc_new_loc": 847,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 4,
+        "desc_spine_decls": 1358,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.442286,
+        "mdl_bottleneck_score": 237.965,
+        "interface_leverage": 484.0,
+        "rissanen_direct_loc_saved": 3
+      },
+      {
+        "full_name": "New.Data.gridNumber",
+        "short_name": "gridNumber",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Parameters.lean",
+        "decl_active_loc": 3,
+        "anc_new_decls": 134,
+        "anc_new_loc": 911,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 2,
+        "desc_spine_decls": 488,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.132461,
+        "mdl_bottleneck_score": 237.257,
+        "interface_leverage": 780.9,
+        "rissanen_direct_loc_saved": 3
+      }
+    ],
+    "top_20_overall_mdl_leverage": [
+      {
+        "full_name": "New.Data.levelPlaces",
+        "short_name": "levelPlaces",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 13,
+        "anc_new_decls": 157,
+        "anc_new_loc": 1098,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 55,
+        "desc_spine_decls": 771,
+        "cross_pillar_callers": 34,
+        "cross_pillar_callees": 5,
+        "spine_path_share": 0.04447,
+        "mdl_bottleneck_score": 261.688,
+        "interface_leverage": 17646.4,
+        "rissanen_direct_loc_saved": 702
+      },
+      {
+        "full_name": "New.Data.card_rowIndex",
+        "short_name": "card_rowIndex",
+        "kind": "lemma",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/LabelsAndIndexTypes.lean",
+        "decl_active_loc": 3,
+        "anc_new_decls": 132,
+        "anc_new_loc": 907,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 38,
+        "desc_spine_decls": 858,
+        "cross_pillar_callers": 32,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.215096,
+        "mdl_bottleneck_score": 258.636,
+        "interface_leverage": 13410.6,
+        "rissanen_direct_loc_saved": 111,
+        "theorem_cut_score": 794.74
+      },
+      {
+        "full_name": "New.Data.sourceFormCoords",
+        "short_name": "sourceFormCoords",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/FillingAdmissible.lean",
+        "decl_active_loc": 4,
+        "anc_new_decls": 1178,
+        "anc_new_loc": 13637,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 9,
+        "desc_spine_decls": 44,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.062146,
+        "mdl_bottleneck_score": 257.951,
+        "interface_leverage": 34092.5,
+        "rissanen_direct_loc_saved": 32
+      },
+      {
+        "full_name": "New.Data.basisNumber",
+        "short_name": "basisNumber",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/LabelsAndIndexTypes.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 133,
+        "anc_new_loc": 908,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 14,
+        "desc_spine_decls": 839,
+        "cross_pillar_callers": 5,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.203425,
+        "mdl_bottleneck_score": 257.822,
+        "interface_leverage": 2334.9,
+        "rissanen_direct_loc_saved": 13
+      },
+      {
+        "full_name": "New.Data.besselForm",
+        "short_name": "besselForm",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/SeriesPeriod.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 1501,
+        "anc_new_loc": 16886,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 3,
+        "desc_spine_decls": 39,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.043053,
+        "mdl_bottleneck_score": 255.814,
+        "interface_leverage": 54276.4,
+        "rissanen_direct_loc_saved": 4
+      },
+      {
+        "full_name": "New.Data.besselPoint",
+        "short_name": "besselPoint",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/SeriesPeriod.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 1501,
+        "anc_new_loc": 16885,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 3,
+        "desc_spine_decls": 39,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.043069,
+        "mdl_bottleneck_score": 255.813,
+        "interface_leverage": 54273.2,
+        "rissanen_direct_loc_saved": 2
+      },
+      {
+        "full_name": "New.Data.normQ_mem_and_notMem_of_mem_Q",
+        "short_name": "normQ_mem_and_notMem_of_mem_Q",
+        "kind": "lemma",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 11,
+        "anc_new_decls": 117,
+        "anc_new_loc": 872,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 17,
+        "desc_spine_decls": 811,
+        "cross_pillar_callers": 10,
+        "cross_pillar_callees": 5,
+        "spine_path_share": 0.020592,
+        "mdl_bottleneck_score": 255.005,
+        "interface_leverage": 5045.1,
+        "rissanen_direct_loc_saved": 176,
+        "theorem_cut_score": 357.01
+      },
+      {
+        "full_name": "New.Rows.exists_mul_stdClassSum_modKernelStdSpace_eq_one",
+        "short_name": "exists_mul_stdClassSum_modKernelStdSpace_eq_one",
+        "kind": "lemma",
+        "pillar": "OneLift",
+        "rel_path": "src/New/OneLift/ComparisonOperator/ThreeExchanges.lean",
+        "decl_active_loc": 25,
+        "anc_new_decls": 294,
+        "anc_new_loc": 5046,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 2,
+        "desc_spine_decls": 43,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 8,
+        "spine_path_share": 4.8e-05,
+        "mdl_bottleneck_score": 253.337,
+        "interface_leverage": 25950.9,
+        "rissanen_direct_loc_saved": 25,
+        "theorem_cut_score": 2271.43
+      },
+      {
+        "full_name": "New.Data.poincare",
+        "short_name": "poincare",
+        "kind": "def",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Unfolding/SeriesPeriod.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 1503,
+        "anc_new_loc": 16889,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant"
+        ],
+        "direct_callers_new": 8,
+        "desc_spine_decls": 36,
+        "cross_pillar_callers": 3,
+        "cross_pillar_callees": 4,
+        "spine_path_share": 0.063677,
+        "mdl_bottleneck_score": 250.584,
+        "interface_leverage": 72381.4,
+        "rissanen_direct_loc_saved": 14
+      },
+      {
+        "full_name": "New.Data.IsSplitOffLevel.star",
+        "short_name": "star",
+        "kind": "lemma",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/Multiplicities/HeckeEigensystems.lean",
+        "decl_active_loc": 5,
+        "anc_new_decls": 117,
+        "anc_new_loc": 858,
+        "anc_pillars_count": 4,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning"
+        ],
+        "direct_callers_new": 88,
+        "desc_spine_decls": 311,
+        "cross_pillar_callers": 86,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.000621,
+        "mdl_bottleneck_score": 246.436,
+        "interface_leverage": 43390.3,
+        "rissanen_direct_loc_saved": 435,
+        "theorem_cut_score": 336.01
+      },
+      {
+        "full_name": "New.Data",
+        "short_name": "Data",
+        "kind": "structure",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/AdmissibleData.lean",
+        "decl_active_loc": 45,
+        "anc_new_decls": 110,
+        "anc_new_loc": 844,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 365,
+        "desc_spine_decls": 1758,
+        "cross_pillar_callers": 352,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.814361,
+        "mdl_bottleneck_score": 246.339,
+        "interface_leverage": 85123.4,
+        "rissanen_direct_loc_saved": 16380
+      },
+      {
+        "full_name": "New.Data.twistModulus",
+        "short_name": "twistModulus",
+        "kind": "abbrev",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 159,
+        "anc_new_loc": 1100,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 63,
+        "desc_spine_decls": 520,
+        "cross_pillar_callers": 54,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.019812,
+        "mdl_bottleneck_score": 246.303,
+        "interface_leverage": 26635.7,
+        "rissanen_direct_loc_saved": 62
+      },
+      {
+        "full_name": "New.Parameters.constantBound",
+        "short_name": "constantBound",
+        "kind": "def",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/AdmissibleData.lean",
+        "decl_active_loc": 3,
+        "anc_new_decls": 104,
+        "anc_new_loc": 786,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 16,
+        "desc_spine_decls": 1772,
+        "cross_pillar_callers": 12,
+        "cross_pillar_callees": 1,
+        "spine_path_share": 0.801832,
+        "mdl_bottleneck_score": 243.998,
+        "interface_leverage": 3031.7,
+        "rissanen_direct_loc_saved": 45
+      },
+      {
+        "full_name": "New.Parameters.vacuumBoundConst",
+        "short_name": "vacuumBoundConst",
+        "kind": "def",
+        "pillar": "Derivatives",
+        "rel_path": "src/New/Derivatives/Vacuum/IntegralVacuum.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 103,
+        "anc_new_loc": 783,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 6,
+        "desc_spine_decls": 1779,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 1,
+        "spine_path_share": 0.801969,
+        "mdl_bottleneck_score": 243.987,
+        "interface_leverage": 783.0,
+        "rissanen_direct_loc_saved": 5
+      },
+      {
+        "full_name": "New.Data.descentPair",
+        "short_name": "descentPair",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 17,
+        "anc_new_decls": 227,
+        "anc_new_loc": 1360,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 166,
+        "desc_spine_decls": 388,
+        "cross_pillar_callers": 159,
+        "cross_pillar_callees": 11,
+        "spine_path_share": 0.575263,
+        "mdl_bottleneck_score": 241.937,
+        "interface_leverage": 96462.9,
+        "rissanen_direct_loc_saved": 2805
+      },
+      {
+        "full_name": "New.Data.spaceY",
+        "short_name": "spaceY",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Rows.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 236,
+        "anc_new_loc": 1533,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 94,
+        "desc_spine_decls": 342,
+        "cross_pillar_callers": 35,
+        "cross_pillar_callees": 2,
+        "spine_path_share": 0.091035,
+        "mdl_bottleneck_score": 240.775,
+        "interface_leverage": 24309.0,
+        "rissanen_direct_loc_saved": 186
+      },
+      {
+        "full_name": "New.Data.finrank_targetForms_ne_zero",
+        "short_name": "finrank_targetForms_ne_zero",
+        "kind": "lemma",
+        "pillar": "Spanning",
+        "rel_path": "src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 2795,
+        "anc_new_loc": 34221,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 2,
+        "desc_spine_decls": 17,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 2,
+        "spine_path_share": 0.039813,
+        "mdl_bottleneck_score": 239.944,
+        "interface_leverage": 117329.1,
+        "rissanen_direct_loc_saved": 2,
+        "theorem_cut_score": 19486.77
+      },
+      {
+        "full_name": "New.Data.HasLogBound",
+        "short_name": "HasLogBound",
+        "kind": "class",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/Magnitudes.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 111,
+        "anc_new_loc": 846,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 31,
+        "desc_spine_decls": 1365,
+        "cross_pillar_callers": 18,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.746271,
+        "mdl_bottleneck_score": 238.093,
+        "interface_leverage": 4592.6,
+        "rissanen_direct_loc_saved": 60
+      },
+      {
+        "full_name": "New.Data.HasLogLower",
+        "short_name": "HasLogLower",
+        "kind": "abbrev",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/Magnitudes.lean",
+        "decl_active_loc": 1,
+        "anc_new_decls": 112,
+        "anc_new_loc": 847,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 4,
+        "desc_spine_decls": 1358,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.442286,
+        "mdl_bottleneck_score": 237.965,
+        "interface_leverage": 484.0,
+        "rissanen_direct_loc_saved": 3
+      },
+      {
+        "full_name": "New.Data.gridNumber",
+        "short_name": "gridNumber",
+        "kind": "def",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Objects/Parameters.lean",
+        "decl_active_loc": 3,
+        "anc_new_decls": 134,
+        "anc_new_loc": 911,
+        "anc_pillars_count": 3,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives"
+        ],
+        "direct_callers_new": 2,
+        "desc_spine_decls": 488,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.132461,
+        "mdl_bottleneck_score": 237.257,
+        "interface_leverage": 780.9,
+        "rissanen_direct_loc_saved": 3
+      }
+    ],
+    "key_architectural_landmarks": [
+      {
+        "full_name": "New.grh",
+        "short_name": "grh",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/OneSidedBound.lean",
+        "decl_active_loc": 23,
+        "anc_new_decls": 8743,
+        "anc_new_loc": 113390,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 0,
+        "desc_spine_decls": 0,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 4,
+        "spine_path_share": 1.0,
+        "mdl_bottleneck_score": 57.929,
+        "interface_leverage": 340170.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 312956.4
+      },
+      {
+        "full_name": "New.eventually_primeRemainder_le_rpow",
+        "short_name": "eventually_primeRemainder_le_rpow",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/OneSidedBound.lean",
+        "decl_active_loc": 35,
+        "anc_new_decls": 8737,
+        "anc_new_loc": 113241,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 1,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 6,
+        "spine_path_share": 0.999998,
+        "mdl_bottleneck_score": 91.805,
+        "interface_leverage": 452964.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 312544.62
+      },
+      {
+        "full_name": "New.star_inequality",
+        "short_name": "star_inequality",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/MainInequality.lean",
+        "decl_active_loc": 60,
+        "anc_new_decls": 8651,
+        "anc_new_loc": 111993,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 4,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 22,
+        "spine_path_share": 0.999868,
+        "mdl_bottleneck_score": 149.584,
+        "interface_leverage": 1343916.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 309065.2
+      },
+      {
+        "full_name": "New.Data.integral_forms_long",
+        "short_name": "integral_forms_long",
+        "kind": "theorem",
+        "pillar": "Determinant",
+        "rel_path": "src/New/Determinant/Twist/LongForms.lean",
+        "decl_active_loc": 32,
+        "anc_new_decls": 6845,
+        "anc_new_loc": 88540,
+        "anc_pillars_count": 7,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift",
+          "Congruences"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 27,
+        "spine_path_share": 0.722351,
+        "mdl_bottleneck_score": 189.159,
+        "interface_leverage": 1372370.0,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 247161.46
+      },
+      {
+        "full_name": "New.Data.enough_forms",
+        "short_name": "enough_forms",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 6,
+        "anc_new_decls": 4977,
+        "anc_new_loc": 60834,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.076143,
+        "mdl_bottleneck_score": 138.31,
+        "interface_leverage": 130358.6,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 30265.8
+      },
+      {
+        "full_name": "New.Data.span_short_integralRamified_eq_top",
+        "short_name": "span_short_integralRamified_eq_top",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 28,
+        "anc_new_decls": 3438,
+        "anc_new_loc": 38667,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 16,
+        "spine_path_share": 0.08351,
+        "mdl_bottleneck_score": 132.621,
+        "interface_leverage": 298288.3,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 19864.09
+      },
+      {
+        "full_name": "New.Data.indexLe_normalizedPoincare",
+        "short_name": "indexLe_normalizedPoincare",
+        "kind": "theorem",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/ShortAndEnough.lean",
+        "decl_active_loc": 6,
+        "anc_new_decls": 3332,
+        "anc_new_loc": 37195,
+        "anc_pillars_count": 6,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "Determinant",
+          "OneLift"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 5,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 3,
+        "spine_path_share": 0.106607,
+        "mdl_bottleneck_score": 132.133,
+        "interface_leverage": 79703.6,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 20997.89
+      },
+      {
+        "full_name": "New.Data.seesaw_identity",
+        "short_name": "seesaw_identity",
+        "kind": "theorem",
+        "pillar": "UpperBound",
+        "rel_path": "src/New/UpperBound/Seesaw/SeesawIdentity.lean",
+        "decl_active_loc": 32,
+        "anc_new_decls": 1011,
+        "anc_new_loc": 8987,
+        "anc_pillars_count": 5,
+        "anc_pillars": [
+          "Reduction",
+          "UpperBound",
+          "Derivatives",
+          "Spanning",
+          "OneLift"
+        ],
+        "direct_callers_new": 2,
+        "desc_spine_decls": 18,
+        "cross_pillar_callers": 2,
+        "cross_pillar_callees": 14,
+        "spine_path_share": 0.106901,
+        "mdl_bottleneck_score": 192.995,
+        "interface_leverage": 64192.9,
+        "rissanen_direct_loc_saved": 32,
+        "theorem_cut_score": 6464.55
+      },
+      {
+        "full_name": "New.Exchange.exchange_identity",
+        "short_name": "exchange_identity",
+        "kind": "theorem",
+        "pillar": "Determinant",
+        "rel_path": "src/New/Determinant/Exchange/TheoremForPartners.lean",
+        "decl_active_loc": 49,
+        "anc_new_decls": 203,
+        "anc_new_loc": 4212,
+        "anc_pillars_count": 1,
+        "anc_pillars": [
+          "Determinant"
+        ],
+        "direct_callers_new": 2,
+        "desc_spine_decls": 82,
+        "cross_pillar_callers": 0,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 5e-05,
+        "mdl_bottleneck_score": 103.906,
+        "interface_leverage": 601.7,
+        "rissanen_direct_loc_saved": 49,
+        "theorem_cut_score": 758.41
+      },
+      {
+        "full_name": "New.Data.HasLogBound",
+        "short_name": "HasLogBound",
+        "kind": "class",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/Magnitudes.lean",
+        "decl_active_loc": 2,
+        "anc_new_decls": 111,
+        "anc_new_loc": 846,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 31,
+        "desc_spine_decls": 1365,
+        "cross_pillar_callers": 18,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.746271,
+        "mdl_bottleneck_score": 238.093,
+        "interface_leverage": 4592.6,
+        "rissanen_direct_loc_saved": 60
+      },
+      {
+        "full_name": "New.Data",
+        "short_name": "Data",
+        "kind": "structure",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/AdmissibleData.lean",
+        "decl_active_loc": 45,
+        "anc_new_decls": 110,
+        "anc_new_loc": 844,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 365,
+        "desc_spine_decls": 1758,
+        "cross_pillar_callers": 352,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.814361,
+        "mdl_bottleneck_score": 246.339,
+        "interface_leverage": 85123.4,
+        "rissanen_direct_loc_saved": 16380
+      },
+      {
+        "full_name": "New.Data.scale_inequalities",
+        "short_name": "scale_inequalities",
+        "kind": "lemma",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/Magnitudes.lean",
+        "decl_active_loc": 8,
+        "anc_new_decls": 105,
+        "anc_new_loc": 794,
+        "anc_pillars_count": 2,
+        "anc_pillars": [
+          "Reduction",
+          "Derivatives"
+        ],
+        "direct_callers_new": 1,
+        "desc_spine_decls": 26,
+        "cross_pillar_callers": 1,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 3e-06,
+        "mdl_bottleneck_score": 108.847,
+        "interface_leverage": 453.7,
+        "rissanen_direct_loc_saved": 0,
+        "theorem_cut_score": 262.03
+      },
+      {
+        "full_name": "New.Parameters",
+        "short_name": "Parameters",
+        "kind": "structure",
+        "pillar": "Reduction",
+        "rel_path": "src/New/Reduction/Data/FieldsAndPlaces.lean",
+        "decl_active_loc": 7,
+        "anc_new_decls": 0,
+        "anc_new_loc": 7,
+        "anc_pillars_count": 1,
+        "anc_pillars": [
+          "Reduction"
+        ],
+        "direct_callers_new": 358,
+        "desc_spine_decls": 2379,
+        "cross_pillar_callers": 324,
+        "cross_pillar_callees": 0,
+        "spine_path_share": 0.100738,
+        "mdl_bottleneck_score": 67.304,
+        "interface_leverage": 325.0,
+        "rissanen_direct_loc_saved": 2499
+      }
+    ]
+  },
+  "part2a_sim_rs_symbolic_cancellation": {
+    "cases": [
+      {
+        "id": "star_inequality_readable_gap",
+        "source_ref": "grh/src/New/Reduction/MainInequality.lean:87-157",
+        "description": "Readable edition (⋆) covolume upper-minus-lower gap per row dimension: n good forms at (mainAmount - m*rem + f*a*logB^4), (dim - n) completion forms at (mainAmount + f*a*logB^4), index 2*dim*(10*log1p2b2*f*a*logB^3), minus lower bound dim*(mainAmount - 3*f*a*logB^4), divided by dim.",
+        "input_expr": "((n * (mainAmount - m * rem + f * a * logB^4) + (dim - n) * (mainAmount + f * a * logB^4) + 2 * dim * (10 * log1p2b2 * f * a * logB^3)) - dim * (mainAmount - 3 * f * a * logB^4)) / dim",
+        "input_chars": 184,
+        "standard_sim": {
+          "plain": "f*a*4*logB^3*(logB + log1p2b2*5) - n*m*rem/dim",
+          "latex": "4 f a logB^{3} \\left(logB + 5 log1p2b2\\right) - \\frac{n m rem}{dim}",
+          "output_chars": 46,
+          "initial_energy": 58.0,
+          "final_energy": 19.0,
+          "energy_reduction_ratio": 3.05
+        },
+        "two_part_mdl_sim": {
+          "plain": "f*a*4*logB^3*(logB + log1p2b2*5) - n*m*rem/dim",
+          "latex": "4 f a logB^{3} \\left(logB + 5 log1p2b2\\right) - \\frac{n m rem}{dim}",
+          "output_chars": 46,
+          "dictionary": [],
+          "initial_energy": 58.0,
+          "final_energy": 19.0,
+          "energy_reduction_ratio": 3.05
+        },
+        "elapsed_ms": 23.4
+      },
+      {
+        "id": "star_inequality_compact_gap",
+        "source_ref": "grh-compact/src/New/Main.lean:121-145",
+        "description": "Compact edition (⋆) covolume upper-minus-lower gap per row dimension: d*(mainHeight - m*rem + logB*f*a*logB^3) + (4 / b^2 * d)*(b^2 * x^99) + 2*(5*d*log1pb2*f*a*logB^3) - d*(mainHeight - 3*logB*f*a*logB^3), divided by d.",
+        "input_expr": "(d * (mainHeight - m * rem + logB * f * a * logB^3) + (4 / b^2 * d) * (b^2 * x^99) + 2 * (5 * d * log1pb2 * f * a * logB^3) - d * (mainHeight - 3 * logB * f * a * logB^3)) / d",
+        "input_chars": 175,
+        "standard_sim": {
+          "plain": "-m*rem + 4*x^99 + 2*f*a*logB^3*(2*logB + 5*log1pb2)",
+          "latex": "4 x^{99} - m rem + 2 f a logB^{3} \\left(2 logB + 5 log1pb2\\right)",
+          "output_chars": 51,
+          "initial_energy": 49.0,
+          "final_energy": 23.0,
+          "energy_reduction_ratio": 2.13
+        },
+        "two_part_mdl_sim": {
+          "plain": "-m*rem + 4*x^99 + 2*f*a*logB^3*(2*logB + 5*log1pb2)",
+          "latex": "4 x^{99} - m rem + 2 f a logB^{3} \\left(2 logB + 5 log1pb2\\right)",
+          "output_chars": 51,
+          "dictionary": [],
+          "initial_energy": 49.0,
+          "final_energy": 23.0,
+          "energy_reduction_ratio": 2.13
+        },
+        "elapsed_ms": 22.95
+      },
+      {
+        "id": "one_sided_window_cancellation",
+        "source_ref": "grh-compact/src/New/Main.lean:161-165 & grh/src/New/Reduction/OneSidedBound.lean:191-208",
+        "description": "One-sided bound identity isolating R_N0(x) by cancelling m, a, #thick, and the x1 window error (R_N0(x1) - (#tops/#thick)*R_1(x1)) against m*remainder/(m*a*#thick).",
+        "input_expr": "(m * (a * thick * R_N0_x - (a * thick * R_N0_x1 - a * tops * R_1_x1))) / m / a / thick + (R_N0_x1 - (tops / thick) * R_1_x1)",
+        "input_chars": 124,
+        "standard_sim": {
+          "plain": "R_N0_x",
+          "latex": "R_N0_x",
+          "output_chars": 6,
+          "initial_energy": 25.0,
+          "final_energy": 1.0,
+          "energy_reduction_ratio": 25.0
+        },
+        "two_part_mdl_sim": {
+          "plain": "R_N0_x",
+          "latex": "R_N0_x",
+          "output_chars": 6,
+          "dictionary": [],
+          "initial_energy": 25.0,
+          "final_energy": 1.0,
+          "energy_reduction_ratio": 25.0
+        },
+        "elapsed_ms": 0.29
+      },
+      {
+        "id": "coupled_error_budget_dictionary",
+        "source_ref": "grh/src/New/Reduction/MainInequality.lean & grh-compact/src/New/Main.lean (Data.budget = f*a*logB^3)",
+        "description": "Multi-term height/index/window functional across Theorem A, Theorem C, and OneSidedBound where the fundamental error unit B = f * a * logB^3 recurs across four non-linear terms, testing autonomous Two-Part MDL concept invention (`two_part_mdl=True`).",
+        "input_expr": "log(1 + f * a * logB^3) + exp(-m * rem / (1 + f * a * logB^3)) + sqrt(4 + (f * a * logB^3)^2) + 10 * log1pb2 * (f * a * logB^3) / (2 + f * a * logB^3)",
+        "input_chars": 150,
+        "standard_sim": {
+          "plain": "log(1 + f*a*logB^3) + exp(-m*rem/(1 + f*a*logB^3)) + sqrt(4 + f^2*a^2*logB^6) + 10*log1pb2/(1 + 2*logB^(-3)/(f*a))",
+          "latex": "\\log\\left(1 + f a logB^{3}\\right) + \\exp\\left(-\\frac{m rem}{1 + f a logB^{3}}\\right) + \\sqrt{4 + f^{2} a^{2} logB^{6}} + \\frac{10 log1pb2}{1 + \\frac{2}{f a logB^{3}}}",
+          "output_chars": 114,
+          "initial_energy": 56.0,
+          "final_energy": 53.0,
+          "energy_reduction_ratio": 1.06
+        },
+        "two_part_mdl_sim": {
+          "plain": "sqrt(4 + f^2*a^2*logB^6) + 10*log1pb2/(1 + 2*logB^(-3)/(f*a)) + log(a1) + exp(-m*rem/a1)",
+          "latex": "\\sqrt{4 + f^{2} a^{2} logB^{6}} + \\frac{10 log1pb2}{1 + \\frac{2}{f a logB^{3}}} + \\log\\left(a_{1}\\right) + \\exp\\left(-\\frac{m rem}{a_{1}}\\right)",
+          "output_chars": 88,
+          "dictionary": {
+            "a1": "1 + f*a*logB^3"
+          },
+          "initial_energy": 56.0,
+          "final_energy": 49.5,
+          "energy_reduction_ratio": 1.13
+        },
+        "elapsed_ms": 44.17
+      }
+    ]
+  },
+  "part2b_lean4_kernel_pilot": {
+    "zero_sorry_verified": true,
+    "identical_target_types_verified": true,
+    "target_theorem_count": 10,
+    "compact_golf_suite": {
+      "explicit_decl_count": 11,
+      "hidden_aux_constant_count": 43,
+      "unfolded_sum_tree_nodes": 350676,
+      "sum_per_decl_dag_nodes": 16472,
+      "full_export_shared_dag_nodes": 10423,
+      "declarations": [
+        {
+          "name": "CompactGolf.le_of_hasLogBound",
+          "tree": 17,
+          "dag": 14,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm1_scale_logB_logX",
+          "tree": 10509,
+          "dag": 795,
+          "aux_constants": 3,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm2_scale_logX1_logBigB",
+          "tree": 16153,
+          "dag": 1194,
+          "aux_constants": 3,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm3_scale_linear_window",
+          "tree": 13040,
+          "dag": 872,
+          "aux_constants": 2,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm4_error_budget_dom",
+          "tree": 24225,
+          "dag": 1732,
+          "aux_constants": 5,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm5_star_inequality",
+          "tree": 55274,
+          "dag": 3084,
+          "aux_constants": 8,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm6_star_shifted_window",
+          "tree": 59576,
+          "dag": 3193,
+          "aux_constants": 8,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm7_primeRemainder_scaled_le",
+          "tree": 20124,
+          "dag": 1219,
+          "aux_constants": 2,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm8_zeros_on_line",
+          "tree": 3568,
+          "dag": 422,
+          "aux_constants": 2,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm9_zeta_zeros_on_line",
+          "tree": 19006,
+          "dag": 1598,
+          "aux_constants": 4,
+          "sorry": false
+        },
+        {
+          "name": "CompactGolf.thm10_primitive_pair_on_line",
+          "tree": 129184,
+          "dag": 2349,
+          "aux_constants": 5,
+          "sorry": false
+        }
+      ],
+      "active_loc": 83,
+      "active_chars": 4695
+    },
+    "simmy_mdl_suite": {
+      "explicit_decl_count": 14,
+      "dictionary_lemma_count": 4,
+      "hidden_aux_constant_count": 7,
+      "unfolded_sum_tree_nodes": 85246,
+      "sum_per_decl_dag_nodes": 6266,
+      "full_export_shared_dag_nodes": 4778,
+      "declarations": [
+        {
+          "name": "SimmyMDL.mdl_le_of_mul_le_mul_left",
+          "tree": 2712,
+          "dag": 321,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.mdl_covolume_step",
+          "tree": 22420,
+          "dag": 945,
+          "aux_constants": 1,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.mdl_error_dom",
+          "tree": 13076,
+          "dag": 754,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.mdl_nontrivial_zero_eq_one",
+          "tree": 4007,
+          "dag": 543,
+          "aux_constants": 2,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm1_scale_logB_logX",
+          "tree": 5397,
+          "dag": 545,
+          "aux_constants": 1,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm2_scale_logX1_logBigB",
+          "tree": 10719,
+          "dag": 862,
+          "aux_constants": 1,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm3_scale_linear_window",
+          "tree": 10084,
+          "dag": 824,
+          "aux_constants": 1,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm4_error_budget_dom",
+          "tree": 5,
+          "dag": 5,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm5_star_inequality",
+          "tree": 221,
+          "dag": 74,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm6_star_shifted_window",
+          "tree": 91,
+          "dag": 51,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm7_primeRemainder_scaled_le",
+          "tree": 15633,
+          "dag": 1053,
+          "aux_constants": 1,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm8_zeros_on_line",
+          "tree": 255,
+          "dag": 106,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm9_zeta_zeros_on_line",
+          "tree": 65,
+          "dag": 46,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "SimmyMDL.thm10_primitive_pair_on_line",
+          "tree": 561,
+          "dag": 137,
+          "aux_constants": 0,
+          "sorry": false
+        }
+      ],
+      "active_loc": 136,
+      "active_chars": 6811
+    },
+    "discrete_ports_suite": {
+      "explicit_decl_count": 11,
+      "hidden_aux_constant_count": 37,
+      "unfolded_sum_tree_nodes": 2686852,
+      "sum_per_decl_dag_nodes": 20179,
+      "full_export_shared_dag_nodes": 15948,
+      "declarations": [
+        {
+          "name": "GRHDiscretePorts.dvd_two_mul_succ_and_not_dvd_succ",
+          "tree": 413506,
+          "dag": 3226,
+          "aux_constants": 5,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.parameters_mod_eight_and_gt_64",
+          "tree": 747513,
+          "dag": 5568,
+          "aux_constants": 13,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.natLog3",
+          "tree": 28977,
+          "dag": 859,
+          "aux_constants": 2,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.natLog3_spec",
+          "tree": 1101531,
+          "dag": 3874,
+          "aux_constants": 7,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.l₀",
+          "tree": 59,
+          "dag": 42,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.towerDeg",
+          "tree": 105,
+          "dag": 59,
+          "aux_constants": 0,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.mul_lt_l₀",
+          "tree": 51632,
+          "dag": 1292,
+          "aux_constants": 2,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.l₀_le_mul",
+          "tree": 24978,
+          "dag": 864,
+          "aux_constants": 1,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.towerDeg_eq",
+          "tree": 16443,
+          "dag": 652,
+          "aux_constants": 1,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.m_pow_le_two_pow_l₀",
+          "tree": 15605,
+          "dag": 680,
+          "aux_constants": 2,
+          "sorry": false
+        },
+        {
+          "name": "GRHDiscretePorts.q₁_mul_d_dvd_q₂",
+          "tree": 286503,
+          "dag": 3063,
+          "aux_constants": 6,
+          "sorry": false
+        }
+      ]
+    },
+    "elapsed_sec": 35.975,
+    "comparison_ratios": {
+      "source_active_loc_simmy_over_golf": 1.64,
+      "hidden_aux_constants_golf_over_simmy": 6.14,
+      "unfolded_tree_golf_over_simmy": 4.11,
+      "per_decl_dag_golf_over_simmy": 2.63,
+      "full_export_shared_dag_golf_over_simmy": 2.18,
+      "shared_dag_bloat_pct_from_golfing": 118.1
+    }
+  }
+}

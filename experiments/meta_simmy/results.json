@@ -1,0 +1,282 @@
+{
+  "experiment": "Meta-Simmy: Climbing the 4-Rung Abstraction Sequence",
+  "rust_engine": {
+    "total_rust_runtime_ms": 22278.904,
+    "climb1_infogeo": {
+      "runtime_ms": 4339.248,
+      "training_dimensions": [
+        1,
+        2,
+        3
+      ],
+      "pt_evaluations": 1280,
+      "replica_swaps_accepted": 431,
+      "discovered_chart": "PrecisionNaturalSkew(w_i=1/p1_i, r_i=p2_i/p1_i^2, t_i=p3_i/p1_i^3)",
+      "det_formula_raw": "((w0 - Sum(w))) / (w0*Prod(w))",
+      "det_formula_factored": "(w0 - Sum(w)) / (w0*Prod(w))",
+      "curv_formula_raw": "((2*Sum(w*r^2) + w0*Sum(r^2) - 2*r0*Sum(w*r) - Sum(w)*Sum(r^2) - 2*Sum(r)*Sum(w*r) - w0*Sum(r)^2 + 2*r0*Sum(w)*Sum(r) + Sum(w)*Sum(r)^2)) / (4*((w0 - Sum(w)))^2)",
+      "curv_formula_factored": "(Delta*(Sum(r^2) - Sum(r)^2) + 2*(-Sum(w*r)*(r0 + Sum(r)) + Sum(w*r^2) + r0*Sum(w)*Sum(r))) / (4*(Delta)^2)",
+      "shared_definitions": [
+        {
+          "symbol": "Delta",
+          "definition": "w0 - Sum(w)"
+        }
+      ],
+      "rung0_det_chars": [
+        49,
+        241,
+        1369
+      ],
+      "rung0_curv_chars": [
+        6280,
+        152361,
+        1895493
+      ],
+      "rung1_det_chars": [
+        29,
+        57,
+        86
+      ],
+      "rung1_curv_chars": [
+        87,
+        270,
+        625
+      ],
+      "rung0_total_mdl_bits": 3622418.0,
+      "rung1_total_mdl_bits": 1100.6,
+      "rung2_total_mdl_bits": 408.77,
+      "rung3_joint_mdl_bits": 363.91,
+      "level3_idempotent_fixed_point": true
+    },
+    "climb2_transforms": {
+      "runtime_ms": 1.603,
+      "pt_evaluations": 486,
+      "rung0_total_adds": 210,
+      "rung0_total_muls": 72,
+      "rung0_mdl_bits": 2644.54,
+      "rung1_total_butterflies": 51,
+      "rung1_unified_butterfly_matches": 51,
+      "rung1_total_adds": 102,
+      "rung1_total_muls": 12,
+      "rung1_mdl_bits": 995.98,
+      "dft_schema": "Radix2(split=EvenOdd, sub_omega=w^2, twiddle(k)=w^(1*k), out=SplitHalves)",
+      "wht_schema": "Radix2(split=HalfHalf, sub_omega=w^2, twiddle(k)=w^(1*k), out=SplitHalves)",
+      "ntt_schema": "Radix2(split=EvenOdd, sub_omega=w^2, twiddle(k)=w^(1*k), out=SplitHalves)",
+      "rung2_mdl_bits": 324.81,
+      "rung3_polymorphic_law": "Butterfly<R: CommRing>(w, u, v) := (u + w*v, u - w*v); FastTransform<R: CommRing>(2n, w, split, x) := let U = FastTransform(n, w^2, split, lo(split, x)); let V = FastTransform(n, w^2, split, hi(split, x)); Combine_{k=0..n-1} Butterfly(w^k, U[k], V[k])",
+      "rung3_mdl_bits": 145.91,
+      "oos_n16_entries_checked": 768,
+      "oos_n16_mismatches": 0,
+      "oos_n16_naive_adds_per_ring": 240,
+      "oos_n16_fast_adds_per_ring": 64
+    },
+    "climb3_axioms": {
+      "runtime_ms": 17937.331,
+      "group_32": {
+        "train_count": 32,
+        "heldout_count": 10,
+        "candidate_pool_size": 116,
+        "rejected_unsound_count": 46894,
+        "memorized_t0_axioms": 32,
+        "memorized_t0_ast_nodes": 368,
+        "memorized_t0_energy": 768.0,
+        "discovered_axioms": [
+          "x = e * x",
+          "e = x^-1 * x",
+          "(x * y)^-1 = y^-1 * x^-1",
+          "x * (y * z) = (x * y) * z"
+        ],
+        "discovered_ast_nodes": 32,
+        "discovered_energy": 96.0,
+        "train_proved": 32,
+        "heldout_proved": 10,
+        "level3_idempotent_fixed_point": true,
+        "level3_axioms_after_reapply": [
+          "x = e * x",
+          "e = x^-1 * x",
+          "(x * y)^-1 = y^-1 * x^-1",
+          "x * (y * z) = (x * y) * z"
+        ],
+        "level3_delta_energy": 0.0
+      },
+      "boolean_24": {
+        "train_count": 24,
+        "heldout_count": 8,
+        "candidate_pool_size": 160,
+        "rejected_unsound_count": 2372022,
+        "memorized_t0_axioms": 24,
+        "memorized_t0_ast_nodes": 176,
+        "memorized_t0_energy": 376.0,
+        "discovered_axioms": [
+          "x = ~~x",
+          "x = x | x",
+          "x = x | 0",
+          "0 = ~(x | 1)",
+          "x | y = y | x",
+          "~x | y = ~(x & ~y)"
+        ],
+        "discovered_ast_nodes": 38,
+        "discovered_energy": 380.0,
+        "train_proved": 13,
+        "heldout_proved": 4,
+        "level3_idempotent_fixed_point": true,
+        "level3_axioms_after_reapply": [
+          "x = ~~x",
+          "x = x | x",
+          "x = x | 0",
+          "0 = ~(x | 1)",
+          "x | y = y | x",
+          "~x | y = ~(x & ~y)"
+        ],
+        "level3_delta_energy": 0.0
+      },
+      "toi_droplet_vs_gibbs": [
+        {
+          "law": "Gibbs(nu->0)",
+          "trials": 12,
+          "exact_global_min_hits": 0,
+          "mean_best_energy": 198.8333,
+          "mean_hot_replica_axioms": 29.0979,
+          "max_hot_replica_ast_nodes": 408,
+          "swap_accept_rate": 0.3512,
+          "mean_sweeps_to_global_min": 80.0
+        },
+        {
+          "law": "DropletStatic(nu=0.50)",
+          "trials": 12,
+          "exact_global_min_hits": 0,
+          "mean_best_energy": 169.0,
+          "mean_hot_replica_axioms": 22.1411,
+          "max_hot_replica_ast_nodes": 336,
+          "swap_accept_rate": 0.0018,
+          "mean_sweeps_to_global_min": 80.0
+        },
+        {
+          "law": "DropletRatchet(nu=0.50)",
+          "trials": 12,
+          "exact_global_min_hits": 0,
+          "mean_best_energy": 213.5,
+          "mean_hot_replica_axioms": 25.2167,
+          "max_hot_replica_ast_nodes": 358,
+          "swap_accept_rate": 0.0205,
+          "mean_sweeps_to_global_min": 80.0
+        },
+        {
+          "law": "DropletRatchet(nu=1.00)",
+          "trials": 12,
+          "exact_global_min_hits": 0,
+          "mean_best_energy": 183.6667,
+          "mean_hot_replica_axioms": 20.3495,
+          "max_hot_replica_ast_nodes": 354,
+          "swap_accept_rate": 0.0131,
+          "mean_sweeps_to_global_min": 80.0
+        }
+      ]
+    }
+  },
+  "mpmath_50digit_verification": {
+    "verified_50_digit": true,
+    "max_rel_err_det_all_d": 1.824650429238166e-65,
+    "max_rel_err_R_all_d": 8.344063746120784e-65,
+    "dimension_ladder": [
+      {
+        "d": 1,
+        "manifold_name": "Beta",
+        "num_parameters_K": 2,
+        "split": "in_sample_train",
+        "points_verified": 8,
+        "estimated_raw_cramer_chars": 6280,
+        "universal_law_chars": 107,
+        "max_rel_err_det_g": 7.147573047182192e-66,
+        "max_rel_err_R_Dir": 8.344063746120784e-65,
+        "avg_riemann_contraction_ms": 3.955756121285958,
+        "avg_universal_law_ms": 6.676462497125613,
+        "eval_speedup_x": 0.5924928243046392
+      },
+      {
+        "d": 2,
+        "manifold_name": "Dirichlet-3",
+        "num_parameters_K": 3,
+        "split": "in_sample_train",
+        "points_verified": 8,
+        "estimated_raw_cramer_chars": 152361,
+        "universal_law_chars": 107,
+        "max_rel_err_det_g": 1.6508226342737598e-65,
+        "max_rel_err_R_Dir": 2.248363362707123e-65,
+        "avg_riemann_contraction_ms": 5.904898120206781,
+        "avg_universal_law_ms": 9.030069508298766,
+        "eval_speedup_x": 0.6539150241069677
+      },
+      {
+        "d": 3,
+        "manifold_name": "Dirichlet-4",
+        "num_parameters_K": 4,
+        "split": "in_sample_train",
+        "points_verified": 8,
+        "estimated_raw_cramer_chars": 1895493,
+        "universal_law_chars": 107,
+        "max_rel_err_det_g": 1.4413235663215063e-65,
+        "max_rel_err_R_Dir": 2.3004650881274633e-65,
+        "avg_riemann_contraction_ms": 9.90248149537365,
+        "avg_universal_law_ms": 11.149537753226468,
+        "eval_speedup_x": 0.8881517525251714
+      },
+      {
+        "d": 4,
+        "manifold_name": "Dirichlet-5",
+        "num_parameters_K": 5,
+        "split": "out_of_sample_unseen",
+        "points_verified": 6,
+        "estimated_raw_cramer_chars": 71335673,
+        "universal_law_chars": 107,
+        "max_rel_err_det_g": 1.824650429238166e-65,
+        "max_rel_err_R_Dir": 1.1937197228776087e-65,
+        "avg_riemann_contraction_ms": 17.81015400774777,
+        "avg_universal_law_ms": 13.406705504166894,
+        "eval_speedup_x": 1.3284511994547992
+      },
+      {
+        "d": 5,
+        "manifold_name": "Dirichlet-6",
+        "num_parameters_K": 6,
+        "split": "out_of_sample_unseen",
+        "points_verified": 6,
+        "estimated_raw_cramer_chars": 2759798071,
+        "universal_law_chars": 107,
+        "max_rel_err_det_g": 1.7902807513284848e-65,
+        "max_rel_err_R_Dir": 1.0959409378911698e-65,
+        "avg_riemann_contraction_ms": 32.79644417246649,
+        "avg_universal_law_ms": 15.576356837603575,
+        "eval_speedup_x": 2.1055272753697536
+      },
+      {
+        "d": 8,
+        "manifold_name": "Dirichlet-9",
+        "num_parameters_K": 9,
+        "split": "out_of_sample_unseen",
+        "points_verified": 4,
+        "estimated_raw_cramer_chars": 240287338559411,
+        "universal_law_chars": 107,
+        "max_rel_err_det_g": 1.099768880020286e-65,
+        "max_rel_err_R_Dir": 1.4344688513670051e-65,
+        "avg_riemann_contraction_ms": 173.2349982485175,
+        "avg_universal_law_ms": 22.63774099992588,
+        "eval_speedup_x": 7.652486096076667
+      }
+    ]
+  },
+  "transform_verification": {
+    "dft_max_rel_err_up_to_N32": 1.906134352197677e-65,
+    "wht_exact_up_to_N32": true,
+    "ntt_mod17_exact_up_to_N16": true
+  },
+  "lean4_kernel_verification": {
+    "verified": true,
+    "returncode": 0,
+    "forbidden_tokens_found": [],
+    "theorem_count": 113,
+    "lean_check_seconds": 0.509,
+    "stdout": "",
+    "stderr": ""
+  }
+}

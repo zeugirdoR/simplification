@@ -1,0 +1,224 @@
+{
+  "sha": "2e9036e118464aa96a8bebaf9f5b9d091aa3585c",
+  "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/trees/2e9036e118464aa96a8bebaf9f5b9d091aa3585c",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcf76b375836ff44d879161ce55d6f96463e3952",
+      "size": 67,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/bcf76b375836ff44d879161ce55d6f96463e3952"
+    },
+    {
+      "path": ".gitmodules",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "944a7df48f1ee713e926171b67291ef02f508a48",
+      "size": 90,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/944a7df48f1ee713e926171b67291ef02f508a48"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff5df7754ad8404a2c97b8a5f230f3b17ada05bf",
+      "size": 10131,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/ff5df7754ad8404a2c97b8a5f230f3b17ada05bf"
+    },
+    {
+      "path": "assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5f8a1c4b8fba426ee29338d09bb258dc5d14c027",
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/trees/5f8a1c4b8fba426ee29338d09bb258dc5d14c027"
+    },
+    {
+      "path": "assets/LEAN_prover_v2.ipynb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b842340e567f87ff1efe5bf99f603b4f3f8c0943",
+      "size": 1206396,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/b842340e567f87ff1efe5bf99f603b4f3f8c0943"
+    },
+    {
+      "path": "assets/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17a80e29cad3fbcfd91b0dde486c3d01cd6a9a40",
+      "size": 30,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/17a80e29cad3fbcfd91b0dde486c3d01cd6a9a40"
+    },
+    {
+      "path": "assets/combined_performance_plots_varied_width.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb01d04baa08fd6fc90a9bea256c698eb4aa2692",
+      "size": 564702,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/fb01d04baa08fd6fc90a9bea256c698eb4aa2692"
+    },
+    {
+      "path": "assets/fomobench_bar_plot_modified.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6354e4e45081800a11bdd5552dc2204fefb8f5a",
+      "size": 184010,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/a6354e4e45081800a11bdd5552dc2204fefb8f5a"
+    },
+    {
+      "path": "assets/inference_scale_performance.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7f5608b61e347afe11d4630b900638d92a82280",
+      "size": 303810,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/e7f5608b61e347afe11d4630b900638d92a82280"
+    },
+    {
+      "path": "assets/inference_scale_performance_compute_adjusted.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d812707b5a262640da57064f73a2cb5a08de14eb",
+      "size": 276788,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/d812707b5a262640da57064f73a2cb5a08de14eb"
+    },
+    {
+      "path": "assets/minif2f_bar_plot_modified.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48008b968ad2e59c163cfd81e313ae43bd699326",
+      "size": 215021,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/48008b968ad2e59c163cfd81e313ae43bd699326"
+    },
+    {
+      "path": "assets/minif2f_bar_plot_rgb.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e4201fa31360176247c874c6a8c0004b39d1382",
+      "size": 269156,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/6e4201fa31360176247c874c6a8c0004b39d1382"
+    },
+    {
+      "path": "assets/putnam_bar_plot_modified.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52874896d3a33ca8ff2524ab199519fa0fbbf399",
+      "size": 223079,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/52874896d3a33ca8ff2524ab199519fa0fbbf399"
+    },
+    {
+      "path": "dataset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a66f33cac3bcf6810d3c5d2f4f2ac5039d7a0301",
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/trees/a66f33cac3bcf6810d3c5d2f4f2ac5039d7a0301"
+    },
+    {
+      "path": "dataset/MOBench.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25c8ad2ddb088cedb7eb4a82b91e5aac10b4f448",
+      "size": 650884,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/25c8ad2ddb088cedb7eb4a82b91e5aac10b4f448"
+    },
+    {
+      "path": "dataset/minif2f.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "415d1fa09952685126cdcebd9878565a68997a52",
+      "size": 307060,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/415d1fa09952685126cdcebd9878565a68997a52"
+    },
+    {
+      "path": "dataset/test.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77ce048deef5a44c1e77c982f9e3f994d93b25ec",
+      "size": 10485,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/77ce048deef5a44c1e77c982f9e3f994d93b25ec"
+    },
+    {
+      "path": "goedelv2.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a53e0532bb148a0f3135a06da5ea87c22688f248",
+      "size": 6617,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/a53e0532bb148a0f3135a06da5ea87c22688f248"
+    },
+    {
+      "path": "lean_compiler",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2afd4a2101d1f809492945c57424baf2a4e81bab",
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/trees/2afd4a2101d1f809492945c57424baf2a4e81bab"
+    },
+    {
+      "path": "lean_compiler/repl_scheduler.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "4d8fde6c652302b4ffd1d911692ae146a5e27bf3",
+      "size": 15276,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/4d8fde6c652302b4ffd1d911692ae146a5e27bf3"
+    },
+    {
+      "path": "mathlib4",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "2f65ba7f1a9144b20c8e7358513548e317d26de1"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "59bda7ee31e1dbecfbc64cccb5500b94559bd7b5",
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/trees/59bda7ee31e1dbecfbc64cccb5500b94559bd7b5"
+    },
+    {
+      "path": "scripts/pipeline.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50c704de2f902fbaf8cc58ad5d401d4134886597",
+      "size": 6279,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/50c704de2f902fbaf8cc58ad5d401d4134886597"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c198b616ef1e0f081d452ca3aff233acc242f37e",
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/trees/c198b616ef1e0f081d452ca3aff233acc242f37e"
+    },
+    {
+      "path": "src/compile.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3ecb2b32a0d0ede03b90ebd9c56f974d85fb5dc",
+      "size": 1911,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/c3ecb2b32a0d0ede03b90ebd9c56f974d85fb5dc"
+    },
+    {
+      "path": "src/inference.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "074a855c5594e49ae424fba3db47bfe3be518018",
+      "size": 9129,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/074a855c5594e49ae424fba3db47bfe3be518018"
+    },
+    {
+      "path": "src/summarize.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0155b2749aff44da1965bd09bb2d28e609a8d8b0",
+      "size": 2988,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/0155b2749aff44da1965bd09bb2d28e609a8d8b0"
+    },
+    {
+      "path": "src/utils.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "b5e803db0ef4367bf31e623e387a16e8184f3114",
+      "size": 21675,
+      "url": "https://api.github.com/repos/Goedel-LM/Goedel-Prover-V2/git/blobs/b5e803db0ef4367bf31e623e387a16e8184f3114"
+    }
+  ],
+  "truncated": false
+}

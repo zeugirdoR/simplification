@@ -1,0 +1,11 @@
+[package]
+name = "sim-ffi"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sim-core = { path = "../sim-core" }
+sim-domains = { path = "../sim-domains" }

@@ -1,0 +1,17 @@
+# Local toolchains & compiled build artifacts
+/.toolchain/
+/target/
+**/target/
+*.olean
+
+# Python / OS / temporary files
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Raw downloaded archives (keep verified results & source scripts)
+experiments/lean_llm/minif2f-solutions.zip
+experiments/**/_chk*.lean
+experiments/**/_test*.lean
+experiments/**/_debug*.lean

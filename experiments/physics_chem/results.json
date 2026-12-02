@@ -1,0 +1,1945 @@
+{
+  "total_rust_runtime_sec": 17.4569,
+  "timings_sec": {
+    "gr_tensors": 0.071,
+    "gr_kerr": 0.3337,
+    "spinor_helicity": 0.1854,
+    "qm_weyl": 10.3941,
+    "qm_circuits": 0.0627,
+    "qchem_ccsd": 6.4099
+  },
+  "gr_tensors": [
+    {
+      "name": "gr_1a1_quadratic_cyclic",
+      "description": "Scrambled 5-term quadratic Riemann contraction -> 1/2 R_{abcd} R^{abcd} via First Bianchi",
+      "raw_term_count": 5,
+      "butler_portugal_terms": 2,
+      "butler_portugal_energy": 56.585,
+      "greedy_terms": 1,
+      "greedy_energy": 24.5,
+      "sim_terms": 1,
+      "sim_energy": 24.5,
+      "max_barrier_crossed": 0.0,
+      "butler_portugal_expr": "(3/2) R_{abcd} R_{abcd} - 2 R_{abcd} R_{acbd}",
+      "greedy_expr": "(1/2) R_{abcd} R_{abcd}",
+      "sim_expr": "(1/2) R_{abcd} R_{abcd}",
+      "raw_einsum_terms": [
+        {
+          "num": 3,
+          "den": 2,
+          "einsum": "abcd,abcd"
+        },
+        {
+          "num": 2,
+          "den": 1,
+          "einsum": "bacd,acbd"
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abac,dbdc"
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "baca,dcbd"
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abcc,abdd"
+        }
+      ],
+      "sim_einsum_terms": [
+        {
+          "num": 1,
+          "den": 2,
+          "einsum": "abcd,abcd"
+        }
+      ]
+    },
+    {
+      "name": "gr_1a2_4d_lovelock_bianchi_barrier",
+      "description": "Scrambled 4D cubic Riemann-Ricci Lovelock + cyclic Bianchi contraction -> R * R_{cdef} R^{cdef}",
+      "raw_term_count": 8,
+      "butler_portugal_terms": 8,
+      "butler_portugal_energy": 273.1699,
+      "greedy_terms": 1,
+      "greedy_energy": 30.0,
+      "sim_terms": 1,
+      "sim_energy": 30.0,
+      "max_barrier_crossed": 52.4919,
+      "butler_portugal_expr": "-R_{abab} R_{cdcd} R_{efef} + 6 R_{abab} R_{cdce} R_{dfef} + R_{abab} R_{cdef} R_{cdef} + 4 R_{abac} R_{bdde} R_{cfef} - 6 R_{abac} R_{bdef} R_{cdef} + R_{abcd} R_{abef} R_{cdef} + 4 R_{abcd} R_{acef} R_{bedf} - 4 R_{abcd} R_{aecf} R_{bedf}",
+      "greedy_expr": "R_{abab} R_{cdef} R_{cdef}",
+      "sim_expr": "R_{abab} R_{cdef} R_{cdef}",
+      "raw_einsum_terms": [
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "abab,cdcd,efef"
+        },
+        {
+          "num": 6,
+          "den": 1,
+          "einsum": "abab,cdce,dfef"
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abab,cdef,cdef"
+        },
+        {
+          "num": 4,
+          "den": 1,
+          "einsum": "abac,bdde,cfef"
+        },
+        {
+          "num": -6,
+          "den": 1,
+          "einsum": "abac,bdef,cdef"
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abcd,abef,cdef"
+        },
+        {
+          "num": 4,
+          "den": 1,
+          "einsum": "abcd,acef,bedf"
+        },
+        {
+          "num": -4,
+          "den": 1,
+          "einsum": "abcd,aecf,bedf"
+        }
+      ],
+      "sim_einsum_terms": [
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abab,cdef,cdef"
+        }
+      ]
+    },
+    {
+      "name": "gr_1a3_4d_cubic_zero_syzygy",
+      "description": "Entangled 4D cubic Gauss-Bonnet/Lovelock + double cyclic Bianchi syzygy -> exact 0",
+      "raw_term_count": 8,
+      "butler_portugal_terms": 8,
+      "butler_portugal_energy": 281.0,
+      "greedy_terms": 6,
+      "greedy_energy": 206.1699,
+      "sim_terms": 0,
+      "sim_energy": 1.0,
+      "max_barrier_crossed": 79.9919,
+      "butler_portugal_expr": "R_{abab} R_{cdcd} R_{efef} - 4 R_{abab} R_{cdce} R_{dfef} - R_{abab} R_{cdef} R_{cdef} - 8 R_{abac} R_{bdce} R_{dfef} + 16 R_{abac} R_{bdef} R_{cdef} - 2 R_{abcd} R_{abef} R_{cdef} - 8 R_{abcd} R_{acef} R_{bedf} + 8 R_{abcd} R_{aecf} R_{bedf}",
+      "greedy_expr": "R_{abab} R_{cdcd} R_{efef} - 6 R_{abab} R_{cdce} R_{dfef} - 4 R_{abac} R_{bdde} R_{cfef} + 6 R_{abac} R_{bdef} R_{cdef} - R_{abcd} R_{abef} R_{cdef} + 4 R_{abcd} R_{aecf} R_{bfde}",
+      "sim_expr": "0",
+      "raw_einsum_terms": [
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abab,cdcd,efef"
+        },
+        {
+          "num": -4,
+          "den": 1,
+          "einsum": "abab,cdce,dfef"
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "abab,cdef,cdef"
+        },
+        {
+          "num": -8,
+          "den": 1,
+          "einsum": "abac,bdce,dfef"
+        },
+        {
+          "num": 16,
+          "den": 1,
+          "einsum": "abac,bdef,cdef"
+        },
+        {
+          "num": -2,
+          "den": 1,
+          "einsum": "abcd,abef,cdef"
+        },
+        {
+          "num": -8,
+          "den": 1,
+          "einsum": "abcd,acef,bedf"
+        },
+        {
+          "num": 8,
+          "den": 1,
+          "einsum": "abcd,aecf,bedf"
+        }
+      ],
+      "sim_einsum_terms": []
+    }
+  ],
+  "gr_kerr": {
+    "schwarzschild_raw_energy": 792.0,
+    "schwarzschild_raw_nodes": 93,
+    "schwarzschild_sim_energy": 9.0,
+    "schwarzschild_sim_plain": "r^(-6)*48*M^2",
+    "schwarzschild_sim_latex": "\\frac{48 M^{2}}{r^{6}}",
+    "kerr_raw_k_nodes": 421,
+    "kerr_raw_p_nodes": 391,
+    "kerr_raw_joint_energy": 54713.0,
+    "kerr_sin_basis_joint_energy": 54988.0,
+    "kerr_single_part_joint_energy": 133.0,
+    "kerr_two_part_joint_energy": 87.0,
+    "kerr_k_plain": "48*(r^6 - a1^6 + r^2*15*a1^4 + r^4*-15*a1^2)*a2",
+    "kerr_p_plain": "r*-96*a1*(3*r^4 + 3*a1^4 + r^2*-10*a1^2)*a2",
+    "kerr_k_latex": "48 \\left(r^{6} - a_{1}^{6} + 15 r^{2} a_{1}^{4} - 15 r^{4} a_{1}^{2}\\right) a_{2}",
+    "kerr_p_latex": "-96 r a_{1} \\left(3 r^{4} + 3 a_{1}^{4} - 10 r^{2} a_{1}^{2}\\right) a_{2}",
+    "invented_dictionary": [
+      {
+        "var": "a1",
+        "def": "a*cos(theta)"
+      },
+      {
+        "var": "a2",
+        "def": "M^2*(r^2 + a1^2)^(-6)"
+      }
+    ],
+    "raw_r0101_plain": "(((r^2 + a^2)*(r*(r^2 + a^2 + r*M*-2) - (r^2 + a^2 - a^2*sin(theta)^2)*(r - M)) + a*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2))^2 - (r^2 + a^2 - a^2*sin(theta)^2)*((r^2 + a^2 + r*M*-2)*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r*(r*(r^2 + a^2 + r*M*-2) - (r^2 + a^2 - a^2*sin(theta)^2)*(r - M)) - (r^2 + a^2)*(2*r*M - a^2*sin(theta)^2 - r*(2*r + M*-2) + 2*r*(r - M)) + a*(a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2) - a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)) + (r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2)*(-1/2)*((r^2 + a^2)*(r*(r^2 + a^2 + r*M*-2) - (r^2 + a^2 - a^2*sin(theta)^2)*(r - M)) + a*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)) + r*(r^2 + a^2 + r*M*-2)*((r^2 + a^2)*(r*(r^2 + a^2 + r*M*-2) - (r^2 + a^2 - a^2*sin(theta)^2)*(r - M)) + a*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2))*-5) - a^2*(r^2 + a^2 + r*M*-2)*cos(theta)*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2)*(a^2*cos(theta)*(r^2 + a^2)*sin(theta) - a*(cos(theta)*a^3*sin(theta)^3 + 2*a*cos(theta)*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2))) - (r^2 + a^2 + r*M*-2)*((1/2)*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)/sin(theta) + a*sin(theta)*(-1/2)*((r^2 + a^2 - a^2*sin(theta)^2)*(r - M) - r*(r^2 + a^2 + r*M*-2)) + (1/2)*r*a*(r^2 + a^2)*sin(theta) + a*(-1/2)*(r*(r^2 + a^2)*sin(theta) + r*-2*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2)))*((1/2)*r*a*(r^2 + a^2)*sin(theta) + a*(-1/2)*(r*(r^2 + a^2)*sin(theta) + r*-2*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2)) + (-1/2)*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)/sin(theta) + (1/2)*a*sin(theta)*((r^2 + a^2 - a^2*sin(theta)^2)*(r - M) - r*(r^2 + a^2 + r*M*-2))) - (r^2 + a^2 + r*M*-2)*(r*a*(r^2 + a^2)*sin(theta) - a*(r*(r^2 + a^2)*sin(theta) + r*-2*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2)))*((1/2)*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)/sin(theta) + a*sin(theta)*(-1/2)*((r^2 + a^2 - a^2*sin(theta)^2)*(r - M) - r*(r^2 + a^2 + r*M*-2)) + (1/2)*r*a*(r^2 + a^2)*sin(theta) + a*(-1/2)*(r*(r^2 + a^2)*sin(theta) + r*-2*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2))))*(r^2 + a^2*cos(theta)^2)^(-5)/(r^2 + a^2 + r*M*-2)",
+    "raw_r0123_plain": "(r^2 + a^2*cos(theta)^2)^(-5)*(((r^2 + a^2)*(r*(r^2 + a^2 + r*M*-2) - (r^2 + a^2 - a^2*sin(theta)^2)*(r - M)) + a*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2))*(cos(theta)*sin(theta)^2*a^3 - (cos(theta)*a^3*sin(theta)^3 + 2*a*cos(theta)*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2))/sin(theta)) + (r^2 + a^2 - a^2*sin(theta)^2)*(a^2*cos(theta)*sin(theta)*((1/2)*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)/sin(theta) + a*sin(theta)*(-1/2)*((r^2 + a^2 - a^2*sin(theta)^2)*(r - M) - r*(r^2 + a^2 + r*M*-2)) + (1/2)*r*a*(r^2 + a^2)*sin(theta) + a*(-1/2)*(r*(r^2 + a^2)*sin(theta) + r*-2*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2)))*5 - (r^2 + a^2 - a^2*sin(theta)^2)*((1/2)*cos(theta)*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)*sin(theta)^(-2) + (-1/2)*(a*cos(theta)*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - cos(theta)*(2*r + M*-2)*a^3*sin(theta)^3 + r*a*-2*(r^2 + a^2 + r*M*-2)*cos(theta)*sin(theta))/sin(theta) + (1/2)*a*cos(theta)*((r^2 + a^2 - a^2*sin(theta)^2)*(r - M) - r*(r^2 + a^2 + r*M*-2)) - cos(theta)*sin(theta)^2*(r - M)*a^3 + r*a*cos(theta)*(r^2 + a^2)*(-1/2) + (1/2)*a*(r*cos(theta)*(r^2 + a^2) + r*-2*cos(theta)*(r^2 + a^2 - a^2*sin(theta)^2) + r*a^2*cos(theta)*sin(theta)^2*4))) - r*(r^2 + a^2 - a^2*sin(theta)^2)*((1/2)*a*(a^2*cos(theta)*(r^2 + a^2)*sin(theta)^2 + cos(theta)*(r^2 + a^2)*(r^2 + a^2 - a^2*sin(theta)^2)) + (r^2 + a^2)*(-1/2)*(cos(theta)*sin(theta)^2*a^3 + a*cos(theta)*(r^2 + a^2 - a^2*sin(theta)^2)) + (1/2)*(r^2 + a^2 + r*M*-2)*((cos(theta)*a^3*sin(theta)^3 + 2*a*cos(theta)*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2))/sin(theta) - cos(theta)*sin(theta)^2*a^3)) + (r*a^2*sin(theta)^2 - (r*(r^2 + a^2)*sin(theta) + r*-2*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2))/sin(theta))*((1/2)*a*(a^2*cos(theta)*(r^2 + a^2)*sin(theta)^2 + cos(theta)*(r^2 + a^2)*(r^2 + a^2 - a^2*sin(theta)^2)) + (r^2 + a^2)*(-1/2)*(cos(theta)*sin(theta)^2*a^3 + a*cos(theta)*(r^2 + a^2 - a^2*sin(theta)^2)) + (1/2)*(r^2 + a^2 + r*M*-2)*(cos(theta)*sin(theta)^2*a^3 - (cos(theta)*a^3*sin(theta)^3 + 2*a*cos(theta)*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2))/sin(theta))) - (a*sin(theta)*(cos(theta)*sin(theta)^2*a^3 + a*cos(theta)*(r^2 + a^2 - a^2*sin(theta)^2)) - (a^2*cos(theta)*(r^2 + a^2)*sin(theta)^2 + cos(theta)*(r^2 + a^2)*(r^2 + a^2 - a^2*sin(theta)^2))/sin(theta))*((1/2)*((1/2)*a*sin(theta)^2*(r^2 + a^2 - a^2*sin(theta)^2)*(2*r + M*-2) - r*a*(r^2 + a^2 + r*M*-2)*sin(theta)^2)/sin(theta) + a*sin(theta)*(-1/2)*((r^2 + a^2 - a^2*sin(theta)^2)*(r - M) - r*(r^2 + a^2 + r*M*-2)) + (1/2)*r*a*(r^2 + a^2)*sin(theta) + a*(-1/2)*(r*(r^2 + a^2)*sin(theta) + r*-2*sin(theta)*(r^2 + a^2 - a^2*sin(theta)^2))))"
+  },
+  "spinor_helicity": [
+    {
+      "name": "mhv_4gluon_bcfw_channels",
+      "provenance": "bcfw_eikonal_channels",
+      "n_gluons": 4,
+      "raw_channels": 3,
+      "raw_num_terms": 3,
+      "raw_den_brackets": 7,
+      "raw_energy": 101.5,
+      "greedy_num_terms": 1,
+      "greedy_den_brackets": 3,
+      "greedy_energy": 23.5,
+      "sim_num_terms": 1,
+      "sim_den_brackets": 3,
+      "sim_energy": 23.5,
+      "max_barrier_crossed": 0.0,
+      "raw_spinor_str": "(-<12>^3<14>^2<23>^2 - <12>^4<14><23><34> - <12>^4<13><24><34>) / (<13>^2<14><23><24>^2<34>)",
+      "greedy_spinor_str": "-<12>^3 / (<14><23><34>)",
+      "sim_spinor_str": "-<12>^3 / (<14><23><34>)",
+      "raw_sympy_str": "((-s_12**3*s_14**2*s_23**2 - s_12**4*s_14*s_23*s_34 - s_12**4*s_13*s_24*s_34))/(s_13**2*s_14*s_23*s_24**2*s_34)",
+      "sim_sympy_str": "((-s_12**3))/(s_14*s_23*s_34)"
+    },
+    {
+      "name": "mhv_5gluon_bcfw_channels",
+      "provenance": "bcfw_eikonal_channels",
+      "n_gluons": 5,
+      "raw_channels": 5,
+      "raw_num_terms": 5,
+      "raw_den_brackets": 9,
+      "raw_energy": 173.5,
+      "greedy_num_terms": 1,
+      "greedy_den_brackets": 4,
+      "greedy_energy": 28.0,
+      "sim_num_terms": 1,
+      "sim_den_brackets": 4,
+      "sim_energy": 28.0,
+      "max_barrier_crossed": 79.0,
+      "raw_spinor_str": "(-<12>^3<15>^2<23><24><34> - <12>^3<13><15><23><24><45> - <12>^4<15><24><34><35> - <12>^4<14><23><35><45> - <12>^5<34><35><45>) / (<13><14><15><23><24><25><34><35><45>)",
+      "greedy_spinor_str": "-<12>^3 / (<15><23><34><45>)",
+      "sim_spinor_str": "-<12>^3 / (<15><23><34><45>)",
+      "raw_sympy_str": "((-s_12**3*s_15**2*s_23*s_24*s_34 - s_12**3*s_13*s_15*s_23*s_24*s_45 - s_12**4*s_15*s_24*s_34*s_35 - s_12**4*s_14*s_23*s_35*s_45 - s_12**5*s_34*s_35*s_45))/(s_13*s_14*s_15*s_23*s_24*s_25*s_34*s_35*s_45)",
+      "sim_sympy_str": "((-s_12**3))/(s_15*s_23*s_34*s_45)"
+    },
+    {
+      "name": "mhv_6gluon_bcfw_channels",
+      "provenance": "bcfw_eikonal_channels",
+      "n_gluons": 6,
+      "raw_channels": 6,
+      "raw_num_terms": 7,
+      "raw_den_brackets": 11,
+      "raw_energy": 256.5,
+      "greedy_num_terms": 1,
+      "greedy_den_brackets": 5,
+      "greedy_energy": 32.5,
+      "sim_num_terms": 1,
+      "sim_den_brackets": 5,
+      "sim_energy": 32.5,
+      "max_barrier_crossed": 41.0,
+      "raw_spinor_str": "(<12>^3<15><16><23><26><34><45> - <12>^3<14><16><23><26><35><45> - <12>^3<14><15><23><24><36><56> - <12>^3<13><16><25><26><34><45> - <12>^3<13><14><23><26><45><56> - <12>^4<15><24><34><36><56> - <12>^4<13><26><34><45><56>) / (<13><15><16><23><24><25><34><36><45><46><56>)",
+      "greedy_spinor_str": "-<12>^3 / (<16><23><34><45><56>)",
+      "sim_spinor_str": "-<12>^3 / (<16><23><34><45><56>)",
+      "raw_sympy_str": "((s_12**3*s_15*s_16*s_23*s_26*s_34*s_45 - s_12**3*s_14*s_16*s_23*s_26*s_35*s_45 - s_12**3*s_14*s_15*s_23*s_24*s_36*s_56 - s_12**3*s_13*s_16*s_25*s_26*s_34*s_45 - s_12**3*s_13*s_14*s_23*s_26*s_45*s_56 - s_12**4*s_15*s_24*s_34*s_36*s_56 - s_12**4*s_13*s_26*s_34*s_45*s_56))/(s_13*s_15*s_16*s_23*s_24*s_25*s_34*s_36*s_45*s_46*s_56)",
+      "sim_sympy_str": "((-s_12**3))/(s_16*s_23*s_34*s_45*s_56)"
+    },
+    {
+      "name": "mhv_6gluon_schouten_scrambled",
+      "provenance": "bcfw_plus_14_deterministic_schouten_splits",
+      "n_gluons": 6,
+      "raw_channels": 6,
+      "raw_num_terms": 14,
+      "raw_den_brackets": 11,
+      "raw_energy": 459.5,
+      "greedy_num_terms": 1,
+      "greedy_den_brackets": 5,
+      "greedy_energy": 32.5,
+      "sim_num_terms": 1,
+      "sim_den_brackets": 5,
+      "sim_energy": 32.5,
+      "max_barrier_crossed": 66.0,
+      "raw_spinor_str": "(<12>^2<13><14><16><23><25><26><45> + <12>^2<13><14><16><23><24><25><56> - <12>^2<13><14><15><23><26>^2<45> - <12>^2<13>^2<14><24><25><26><56> + <12>^3<15><16><23><26><34><45> + <12>^3<15><16><23><24><36><45> - <12>^3<15>^2<23><24><36><46> - <12>^3<14><16><23><26><35><45> - <12>^3<13><16><25><26><34><45> + <12>^3<13><15><24>^2<36><56> + <12>^4<16><26><34><35><45> - <12>^4<15><25><34><36><46> + <12>^4<13><26><34><45><56> + <12>^4<13><23><45><46><56>) / (<13><15><16><23><24><25><34><36><45><46><56>)",
+      "greedy_spinor_str": "-<12>^3 / (<16><23><34><45><56>)",
+      "sim_spinor_str": "-<12>^3 / (<16><23><34><45><56>)",
+      "raw_sympy_str": "((s_12**2*s_13*s_14*s_16*s_23*s_25*s_26*s_45 + s_12**2*s_13*s_14*s_16*s_23*s_24*s_25*s_56 - s_12**2*s_13*s_14*s_15*s_23*s_26**2*s_45 - s_12**2*s_13**2*s_14*s_24*s_25*s_26*s_56 + s_12**3*s_15*s_16*s_23*s_26*s_34*s_45 + s_12**3*s_15*s_16*s_23*s_24*s_36*s_45 - s_12**3*s_15**2*s_23*s_24*s_36*s_46 - s_12**3*s_14*s_16*s_23*s_26*s_35*s_45 - s_12**3*s_13*s_16*s_25*s_26*s_34*s_45 + s_12**3*s_13*s_15*s_24**2*s_36*s_56 + s_12**4*s_16*s_26*s_34*s_35*s_45 - s_12**4*s_15*s_25*s_34*s_36*s_46 + s_12**4*s_13*s_26*s_34*s_45*s_56 + s_12**4*s_13*s_23*s_45*s_46*s_56))/(s_13*s_15*s_16*s_23*s_24*s_25*s_34*s_36*s_45*s_46*s_56)",
+      "sim_sympy_str": "((-s_12**3))/(s_16*s_23*s_34*s_45*s_56)"
+    }
+  ],
+  "qm_weyl": [
+    {
+      "name": "qm_3a1_displaced_kerr_cubic",
+      "description": "Normal-ordered 28-term cubic displaced Kerr oscillator ((a^dag + 3)(a + 3))^3 -> (d1^dag d1)^3",
+      "normal_ordered_terms": 16,
+      "normal_ordered_energy": 244.898,
+      "greedy_terms": 3,
+      "greedy_energy": 43.3399,
+      "sim_terms": 1,
+      "sim_two_part_energy": 20.1699,
+      "max_barrier_crossed": 12.2451,
+      "normal_ordered_expr": "ad^3*a^3 + 9*ad^3*a^2 + 9*ad^2*a^3 + 27*ad^3*a + 84*ad^2*a^2 + 27*ad*a^3 + 27*ad^3 + 261*ad^2*a + 261*ad*a^2 + 27*a^3 + 270*ad^2 + 838*ad*a + 270*a^2 + 894*ad + 894*a + 981",
+      "greedy_expr": "d1d*d1 + 3*d1d^2*d1^2 + d1d^3*d1^3  [where d1 := a + 3]",
+      "sim_expr": "(d1d*d1)^3  [where d1 := a + 3]",
+      "raw_python_fock_expr": "mpf(981)*I + mpf(894)*a + mpf(270)*(a**2) + mpf(27)*(a**3) + mpf(894)*ad + mpf(838)*ad*a + mpf(261)*ad*(a**2) + mpf(27)*ad*(a**3) + mpf(270)*(ad**2) + mpf(261)*(ad**2)*a + mpf(84)*(ad**2)*(a**2) + mpf(9)*(ad**2)*(a**3) + mpf(27)*(ad**3) + mpf(27)*(ad**3)*a + mpf(9)*(ad**3)*(a**2) + mpf(1)*(ad**3)*(a**3)",
+      "sim_python_fock_expr": "mpf(1)*(((mpf(1)*ad + mpf(0)*a + mpf(3)*I)*(mpf(1)*a + mpf(0)*ad + mpf(3)*I))**3)"
+    },
+    {
+      "name": "qm_3a2_bogoliubov_pairing_quadratic",
+      "description": "Squeezed + displaced bosonic pairing Hamiltonian -> d1^dag d1 + E_0 via Bogoliubov mode invention",
+      "normal_ordered_terms": 6,
+      "normal_ordered_energy": 61.3943,
+      "greedy_terms": 6,
+      "greedy_energy": 60.3943,
+      "sim_terms": 2,
+      "sim_two_part_energy": 34.7142,
+      "max_barrier_crossed": 79.2258,
+      "normal_ordered_expr": "12*ad^2 + 25*ad*a + 12*a^2 + 35*ad + 35*a + 20",
+      "greedy_expr": "-5 + 35*a + 12*a^2 + 35*ad + 12*ad^2 + 25*a*ad",
+      "sim_expr": "-14 + d1d*d1  [where d1 := 4*a + 3*ad + 5]",
+      "raw_python_fock_expr": "mpf(20)*I + mpf(35)*a + mpf(12)*(a**2) + mpf(35)*ad + mpf(25)*ad*a + mpf(12)*(ad**2)",
+      "sim_python_fock_expr": "mpf(-14)*I + mpf(1)*(mpf(4)*ad + mpf(3)*a + mpf(5)*I)*(mpf(4)*a + mpf(3)*ad + mpf(5)*I)"
+    },
+    {
+      "name": "qm_3a3_interacting_squeezed_quartic",
+      "description": "15-term normal-ordered quartic interacting Bogoliubov Hamiltonian -> (d1^dag d1)^2 - 48",
+      "normal_ordered_terms": 15,
+      "normal_ordered_energy": 280.7155,
+      "greedy_terms": 15,
+      "greedy_energy": 278.3826,
+      "sim_terms": 2,
+      "sim_two_part_energy": 38.4919,
+      "max_barrier_crossed": 136.0368,
+      "normal_ordered_expr": "225*ad^4 + 1020*ad^3*a + 1606*ad^2*a^2 + 1020*ad*a^3 + 225*a^4 + 960*ad^3 + 3136*ad^2*a + 3136*ad*a^2 + 960*a^3 + 2794*ad^2 + 5804*ad*a + 2794*a^2 + 3648*ad + 3648*a + 2051",
+      "greedy_expr": "2051 + 512*a + 2794*a^2 + 960*a^3 + 225*a^4 + 3648*ad + 5804*ad*a + 1020*ad*a^3 + 2794*ad^2 + 3136*ad^2*a + 1606*ad^2*a^2 + 960*ad^3 + 1020*ad^3*a + 225*ad^4 + 3136*a*ad*a",
+      "sim_expr": "-48 + (d1d*d1)^2  [where d1 := 5*a + 3*ad + 4]",
+      "raw_python_fock_expr": "mpf(2051)*I + mpf(3648)*a + mpf(2794)*(a**2) + mpf(960)*(a**3) + mpf(225)*(a**4) + mpf(3648)*ad + mpf(5804)*ad*a + mpf(3136)*ad*(a**2) + mpf(1020)*ad*(a**3) + mpf(2794)*(ad**2) + mpf(3136)*(ad**2)*a + mpf(1606)*(ad**2)*(a**2) + mpf(960)*(ad**3) + mpf(1020)*(ad**3)*a + mpf(225)*(ad**4)",
+      "sim_python_fock_expr": "mpf(-48)*I + mpf(1)*(((mpf(5)*ad + mpf(3)*a + mpf(4)*I)*(mpf(5)*a + mpf(3)*ad + mpf(4)*I))**2)"
+    }
+  ],
+  "qm_circuits": [
+    {
+      "name": "qc_3b1_3q_bridge_cz_gadget",
+      "n_qubits": 3,
+      "raw_t_count": 4,
+      "raw_cnot_count": 14,
+      "raw_energy": 56.0,
+      "greedy_t_count": 4,
+      "greedy_cnot_count": 10,
+      "greedy_energy": 52.0,
+      "sim_t_count": 2,
+      "sim_cnot_count": 4,
+      "sim_energy": 25.0,
+      "max_barrier_crossed": 7.0,
+      "raw_circuit_str": "CNOT(0,1) \u00b7 T(1) \u00b7 CNOT(0,2) \u00b7 CNOT(2,1) \u00b7 CNOT(1,2) \u00b7 CNOT(0,1) \u00b7 H(1) \u00b7 CNOT(2,1) \u00b7 H(1) \u00b7 T(0) \u00b7 CNOT(1,0) \u00b7 Tdg(0) \u00b7 CNOT(1,0) \u00b7 H(0) \u00b7 CNOT(2,0) \u00b7 H(0) \u00b7 CNOT(0,2) \u00b7 CNOT(2,1) \u00b7 CNOT(0,1) \u00b7 CNOT(2,1) \u00b7 CNOT(0,2) \u00b7 Tdg(0)",
+      "greedy_circuit_str": "CNOT(0,1) \u00b7 T(1) \u00b7 CNOT(0,2) \u00b7 CNOT(2,1) \u00b7 CNOT(1,2) \u00b7 CNOT(0,1) \u00b7 H(1) \u00b7 CNOT(2,1) \u00b7 H(1) \u00b7 T(0) \u00b7 CNOT(1,0) \u00b7 Tdg(0) \u00b7 CNOT(1,0) \u00b7 H(0) \u00b7 CNOT(2,0) \u00b7 H(0) \u00b7 CNOT(0,1) \u00b7 Tdg(0)",
+      "sim_circuit_str": "CNOT(2,1) \u00b7 CNOT(0,2) \u00b7 CNOT(1,2) \u00b7 T(2) \u00b7 Tdg(1) \u00b7 H(1) \u00b7 CNOT(2,1) \u00b7 H(1)",
+      "raw_gates": [
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 1,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 0
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 7
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 0
+        },
+        {
+          "op": "H",
+          "q": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 0
+        },
+        {
+          "op": "H",
+          "q": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 2
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 7
+        }
+      ],
+      "sim_gates": [
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 2
+        },
+        {
+          "op": "Rz8",
+          "q": 2,
+          "k": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 1,
+          "k": 7
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        }
+      ]
+    },
+    {
+      "name": "qc_3b2_4q_ising_gadget_staircase",
+      "n_qubits": 4,
+      "raw_t_count": 8,
+      "raw_cnot_count": 16,
+      "raw_energy": 99.0,
+      "greedy_t_count": 2,
+      "greedy_cnot_count": 10,
+      "greedy_energy": 33.5,
+      "sim_t_count": 2,
+      "sim_cnot_count": 4,
+      "sim_energy": 25.5,
+      "max_barrier_crossed": 4.0,
+      "raw_circuit_str": "CNOT(0,1) \u00b7 T(1) \u00b7 H(0) \u00b7 CNOT(2,0) \u00b7 H(0) \u00b7 CNOT(0,1) \u00b7 CNOT(1,0) \u00b7 T(0) \u00b7 CNOT(1,0) \u00b7 CNOT(2,3) \u00b7 T(3) \u00b7 H(2) \u00b7 CNOT(0,2) \u00b7 H(2) \u00b7 CNOT(2,3) \u00b7 CNOT(3,2) \u00b7 Tdg(2) \u00b7 CNOT(3,2) \u00b7 CNOT(1,2) \u00b7 Tdg(2) \u00b7 H(1) \u00b7 CNOT(3,1) \u00b7 H(1) \u00b7 CNOT(1,2) \u00b7 CNOT(2,1) \u00b7 T(1) \u00b7 CNOT(2,1) \u00b7 T(0) \u00b7 CNOT(0,3) \u00b7 T(3)",
+      "greedy_circuit_str": "CNOT(0,1) \u00b7 S(1) \u00b7 H(0) \u00b7 CNOT(2,0) \u00b7 H(0) \u00b7 CNOT(0,1) \u00b7 CNOT(2,3) \u00b7 H(2) \u00b7 CNOT(0,2) \u00b7 H(2) \u00b7 CNOT(2,3) \u00b7 CNOT(1,2) \u00b7 H(1) \u00b7 CNOT(3,1) \u00b7 H(1) \u00b7 CNOT(1,2) \u00b7 T(0) \u00b7 CNOT(0,3) \u00b7 T(3)",
+      "sim_circuit_str": "H(3) \u00b7 CNOT(1,3) \u00b7 H(3) \u00b7 CNOT(1,0) \u00b7 S(0) \u00b7 CNOT(1,0) \u00b7 T(0) \u00b7 CNOT(0,3) \u00b7 T(3)",
+      "raw_gates": [
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 1,
+          "k": 1
+        },
+        {
+          "op": "H",
+          "q": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 0
+        },
+        {
+          "op": "H",
+          "q": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 0
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 3
+        },
+        {
+          "op": "Rz8",
+          "q": 3,
+          "k": 1
+        },
+        {
+          "op": "H",
+          "q": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 2
+        },
+        {
+          "op": "H",
+          "q": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 3
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 2
+        },
+        {
+          "op": "Rz8",
+          "q": 2,
+          "k": 7
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 2
+        },
+        {
+          "op": "Rz8",
+          "q": 2,
+          "k": 7
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 1,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 3
+        },
+        {
+          "op": "Rz8",
+          "q": 3,
+          "k": 1
+        }
+      ],
+      "sim_gates": [
+        {
+          "op": "H",
+          "q": 3
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 3
+        },
+        {
+          "op": "H",
+          "q": 3
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 0
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 0
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 3
+        },
+        {
+          "op": "Rz8",
+          "q": 3,
+          "k": 1
+        }
+      ]
+    },
+    {
+      "name": "qc_3b3_5q_fault_tolerant_oracle",
+      "n_qubits": 5,
+      "raw_t_count": 10,
+      "raw_cnot_count": 21,
+      "raw_energy": 125.0,
+      "greedy_t_count": 2,
+      "greedy_cnot_count": 13,
+      "greedy_energy": 37.5,
+      "sim_t_count": 2,
+      "sim_cnot_count": 5,
+      "sim_energy": 26.5,
+      "max_barrier_crossed": 6.0,
+      "raw_circuit_str": "CNOT(0,4) \u00b7 T(4) \u00b7 H(0) \u00b7 CNOT(2,0) \u00b7 H(0) \u00b7 CNOT(0,4) \u00b7 CNOT(4,0) \u00b7 Tdg(0) \u00b7 CNOT(4,0) \u00b7 CNOT(1,3) \u00b7 T(3) \u00b7 H(1) \u00b7 CNOT(4,1) \u00b7 H(1) \u00b7 CNOT(1,3) \u00b7 CNOT(3,1) \u00b7 T(1) \u00b7 CNOT(3,1) \u00b7 CNOT(2,3) \u00b7 Tdg(3) \u00b7 H(2) \u00b7 CNOT(0,2) \u00b7 H(2) \u00b7 CNOT(2,3) \u00b7 CNOT(3,2) \u00b7 T(2) \u00b7 CNOT(3,2) \u00b7 CNOT(1,4) \u00b7 T(4) \u00b7 H(1) \u00b7 CNOT(3,1) \u00b7 H(1) \u00b7 CNOT(1,4) \u00b7 CNOT(4,1) \u00b7 Tdg(1) \u00b7 CNOT(4,1) \u00b7 T(0) \u00b7 CNOT(0,4) \u00b7 T(4)",
+      "greedy_circuit_str": "CNOT(0,4) \u00b7 H(0) \u00b7 CNOT(2,0) \u00b7 H(0) \u00b7 CNOT(0,4) \u00b7 CNOT(1,3) \u00b7 S(3) \u00b7 H(1) \u00b7 CNOT(4,1) \u00b7 H(1) \u00b7 CNOT(1,3) \u00b7 CNOT(2,3) \u00b7 H(2) \u00b7 CNOT(0,2) \u00b7 H(2) \u00b7 CNOT(2,3) \u00b7 CNOT(1,4) \u00b7 H(1) \u00b7 CNOT(3,1) \u00b7 H(1) \u00b7 CNOT(1,4) \u00b7 T(0) \u00b7 CNOT(0,4) \u00b7 T(4)",
+      "sim_circuit_str": "H(1) \u00b7 CNOT(3,1) \u00b7 CNOT(4,1) \u00b7 H(1) \u00b7 CNOT(1,3) \u00b7 S(3) \u00b7 CNOT(1,3) \u00b7 T(0) \u00b7 CNOT(0,4) \u00b7 T(4)",
+      "raw_gates": [
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 4
+        },
+        {
+          "op": "Rz8",
+          "q": 4,
+          "k": 1
+        },
+        {
+          "op": "H",
+          "q": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 0
+        },
+        {
+          "op": "H",
+          "q": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 4
+        },
+        {
+          "op": "CNOT",
+          "c": 4,
+          "t": 0
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 7
+        },
+        {
+          "op": "CNOT",
+          "c": 4,
+          "t": 0
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 3
+        },
+        {
+          "op": "Rz8",
+          "q": 3,
+          "k": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 4,
+          "t": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 3
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 1,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 3
+        },
+        {
+          "op": "Rz8",
+          "q": 3,
+          "k": 7
+        },
+        {
+          "op": "H",
+          "q": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 2
+        },
+        {
+          "op": "H",
+          "q": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 2,
+          "t": 3
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 2
+        },
+        {
+          "op": "Rz8",
+          "q": 2,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 4
+        },
+        {
+          "op": "Rz8",
+          "q": 4,
+          "k": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 4
+        },
+        {
+          "op": "CNOT",
+          "c": 4,
+          "t": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 1,
+          "k": 7
+        },
+        {
+          "op": "CNOT",
+          "c": 4,
+          "t": 1
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 4
+        },
+        {
+          "op": "Rz8",
+          "q": 4,
+          "k": 1
+        }
+      ],
+      "sim_gates": [
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 3,
+          "t": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 4,
+          "t": 1
+        },
+        {
+          "op": "H",
+          "q": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 3
+        },
+        {
+          "op": "Rz8",
+          "q": 3,
+          "k": 2
+        },
+        {
+          "op": "CNOT",
+          "c": 1,
+          "t": 3
+        },
+        {
+          "op": "Rz8",
+          "q": 0,
+          "k": 1
+        },
+        {
+          "op": "CNOT",
+          "c": 0,
+          "t": 4
+        },
+        {
+          "op": "Rz8",
+          "q": 4,
+          "k": 1
+        }
+      ]
+    }
+  ],
+  "qchem_ccsd": [
+    {
+      "name": "qchem_4a_ccsd_nonlinear_hh_fock_sector",
+      "description": "Blind tensor intermediate discovery on CCSD T2 nonlinear hole-hole + quadratic + Fock sector (O=10, V=50)",
+      "O": 10,
+      "V": 50,
+      "lambda_mem": 0.008,
+      "raw_diagrams": 19,
+      "raw_flops": 1915155250000,
+      "raw_mdl": 40.8006,
+      "greedy_flops": 186495300,
+      "greedy_mdl": 28.8296,
+      "greedy_intermediates": [
+        "W_1[ijka] := t1[bi] * v_oovv[jkba]",
+        "W_2[ijkl] := t2[abij] * v_oovv[klab]",
+        "W_3[ia] := t1[bj] * v_oovv[ijab]",
+        "W_4[ij] := t2[abik] * v_oovv[jkab]",
+        "W_5[ab] := t2[acij] * v_oovv[ijbc]",
+        "W_6[ab] := t1[ci] * v_ovvv[iabc]",
+        "W_7[ijkl] := t1[ai] * v_ooov[jkla]",
+        "W_8[ijkl] := W_1[ijka] * t1[al]",
+        "W_9[ij] := W_1[ijka] * t1[ak]",
+        "W_10[ij] := t1[ak] * v_ooov[ikja]",
+        "W_11[ijkl] := W_2[ijkl] + W_7[iklj] + W_7[jkli] + W_8[iklj] + v_oooo[klij]",
+        "W_12[iajk] := W_3[ib] * t2[bajk]",
+        "W_13[ijka] := W_11[ijlk] * t1[al]",
+        "W_14[ab] := W_5[ab] + W_6[ab] - f_vv[ab]",
+        "W_15[ij] := W_10[ij] + W_4[ji] + W_9[ji] + f_oo[ij]"
+      ],
+      "sim_flops": 165612600,
+      "sim_mdl": 27.6964,
+      "flop_speedup_vs_raw": 11564.07,
+      "flop_speedup_vs_greedy": 1.13,
+      "max_barrier_crossed": 4.2422,
+      "sim_intermediates_pretty": [
+        "W_35[aibj] := t1[ai] * t1[bj] + t2[abij]",
+        "W_11[ijkl] := W_35[aibj] * v_oovv[klab] + t1[ai] * v_ooov[klja] + t1[aj] * v_ooov[klia] + v_oooo[klij]",
+        "W_15[ij] := W_35[ajbk] * v_oovv[ikab] + f_oo[ij] + t1[ak] * v_ooov[ikja]",
+        "W_18[ab] := W_35[aicj] * v_oovv[ijbc] - f_vv[ab] + t1[ci] * v_ovvv[iabc]"
+      ],
+      "sim_residual_pretty": [
+        "W_11[ijkl] * W_35[akbl]",
+        "-W_15[ki] * t2[abkj]",
+        "-W_18[ac] * t2[cbij]",
+        "v_vvoo[abij]"
+      ],
+      "raw_residual_terms": [
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ki,abkj->abij",
+          "tensors": [
+            "f_oo",
+            "t2"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ac,cbij->abij",
+          "tensors": [
+            "f_vv",
+            "t2"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,ci,dj,klcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t1",
+            "t1",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,ci,kljc->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t1",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,cj,klic->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t1",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,cdij,klcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,klij->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "v_oooo"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ak,cl,dbij,kldc->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ci,dj,abkl,klcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ci,dk,ablj,lkcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ci,abkl,kljc->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "cj,abkl,klic->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ck,ablj,lkic->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ck,dbij,kadc->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ovvv"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "abkj,cdil,klcd->abij",
+          "tensors": [
+            "t2",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abkl,cdij,klcd->abij",
+          "tensors": [
+            "t2",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abkl,klij->abij",
+          "tensors": [
+            "t2",
+            "v_oooo"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ackl,dbij,kldc->abij",
+          "tensors": [
+            "t2",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abij->abij",
+          "tensors": [
+            "v_vvoo"
+          ]
+        }
+      ],
+      "sim_intermediates": [
+        {
+          "name": "W_35",
+          "out": "aibj",
+          "size": 250000,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ai,bj->aibj",
+              "tensors": [
+                "t1",
+                "t1"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "abij->aibj",
+              "tensors": [
+                "t2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "W_11",
+          "out": "ijkl",
+          "size": 10000,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "aibj,klab->ijkl",
+              "tensors": [
+                "W_35",
+                "v_oovv"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ai,klja->ijkl",
+              "tensors": [
+                "t1",
+                "v_ooov"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "aj,klia->ijkl",
+              "tensors": [
+                "t1",
+                "v_ooov"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "klij->ijkl",
+              "tensors": [
+                "v_oooo"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "W_15",
+          "out": "ij",
+          "size": 100,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ajbk,ikab->ij",
+              "tensors": [
+                "W_35",
+                "v_oovv"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ij->ij",
+              "tensors": [
+                "f_oo"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ak,ikja->ij",
+              "tensors": [
+                "t1",
+                "v_ooov"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "W_18",
+          "out": "ab",
+          "size": 2500,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "aicj,ijbc->ab",
+              "tensors": [
+                "W_35",
+                "v_oovv"
+              ]
+            },
+            {
+              "num": -1,
+              "den": 1,
+              "einsum": "ab->ab",
+              "tensors": [
+                "f_vv"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ci,iabc->ab",
+              "tensors": [
+                "t1",
+                "v_ovvv"
+              ]
+            }
+          ]
+        }
+      ],
+      "sim_residual_terms": [
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ijkl,akbl->abij",
+          "tensors": [
+            "W_11",
+            "W_35"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ki,abkj->abij",
+          "tensors": [
+            "W_15",
+            "t2"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ac,cbij->abij",
+          "tensors": [
+            "W_18",
+            "t2"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abij->abij",
+          "tensors": [
+            "v_vvoo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "qchem_4b_ccsd_full_t2_residual",
+      "description": "Blind tensor intermediate discovery on full 21-diagram CCSD T2 amplitude residual (O=10, V=50)",
+      "O": 10,
+      "V": 50,
+      "lambda_mem": 0.008,
+      "raw_diagrams": 21,
+      "raw_flops": 1918280250000,
+      "raw_mdl": 40.803,
+      "greedy_flops": 1735540000,
+      "greedy_mdl": 31.9069,
+      "greedy_intermediates": [
+        "W_1[ijka] := t1[bi] * v_oovv[jkba]",
+        "W_2[ijkl] := t2[abij] * v_oovv[klab]",
+        "W_3[ia] := t1[bj] * v_oovv[ijab]",
+        "W_4[ij] := t2[abik] * v_oovv[jkab]",
+        "W_5[ab] := t2[acij] * v_oovv[ijbc]",
+        "W_6[ab] := t1[ci] * v_ovvv[iabc]",
+        "W_7[ijkl] := t1[ai] * v_ooov[jkla]",
+        "W_8[ijkl] := W_1[ijka] * t1[al]",
+        "W_9[ij] := W_1[ijka] * t1[ak]",
+        "W_10[ij] := t1[ak] * v_ooov[ikja]",
+        "W_11[iabc] := t1[di] * v_vvvv[abdc]",
+        "W_12[ijkl] := W_2[ijkl] + W_7[iklj] + W_7[jkli] + W_8[iklj] + v_oooo[klij]",
+        "W_13[ab] := W_3[ia] * t1[bi]"
+      ],
+      "sim_flops": 1415612600,
+      "sim_mdl": 30.792,
+      "flop_speedup_vs_raw": 1355.09,
+      "flop_speedup_vs_greedy": 1.23,
+      "max_barrier_crossed": 8.3401,
+      "sim_intermediates_pretty": [
+        "W_82[abij] := t1[ai] * t1[bj] + t2[abij]",
+        "W_17[ij] := W_82[abjk] * v_oovv[ikab] + f_oo[ij] + t1[ak] * v_ooov[ikja]",
+        "W_12[ijkl] := W_82[abij] * v_oovv[klab] + t1[ai] * v_ooov[klja] + t1[aj] * v_ooov[klia] + v_oooo[klij]",
+        "W_14[ab] := W_82[bcij] * v_oovv[ijac] - f_vv[ba] + t1[ci] * v_ovvv[ibac]"
+      ],
+      "sim_residual_pretty": [
+        "W_12[ijkl] * W_82[abkl]",
+        "-W_14[ca] * t2[cbij]",
+        "-W_17[ki] * t2[abkj]",
+        "W_82[cdij] * v_vvvv[abcd]",
+        "v_vvoo[abij]"
+      ],
+      "raw_residual_terms": [
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ki,abkj->abij",
+          "tensors": [
+            "f_oo",
+            "t2"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ac,cbij->abij",
+          "tensors": [
+            "f_vv",
+            "t2"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,ci,dj,klcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t1",
+            "t1",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,ci,kljc->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t1",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,cj,klic->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t1",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,cdij,klcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ak,bl,klij->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "v_oooo"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ak,cl,dbij,kldc->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ci,dj,abkl,klcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ci,dj,abcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "v_vvvv"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ci,dk,ablj,lkcd->abij",
+          "tensors": [
+            "t1",
+            "t1",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ci,abkl,kljc->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "cj,abkl,klic->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ck,ablj,lkic->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ooov"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ck,dbij,kadc->abij",
+          "tensors": [
+            "t1",
+            "t2",
+            "v_ovvv"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "abkj,cdil,klcd->abij",
+          "tensors": [
+            "t2",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abkl,cdij,klcd->abij",
+          "tensors": [
+            "t2",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abkl,klij->abij",
+          "tensors": [
+            "t2",
+            "v_oooo"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ackl,dbij,kldc->abij",
+          "tensors": [
+            "t2",
+            "t2",
+            "v_oovv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "cdij,abcd->abij",
+          "tensors": [
+            "t2",
+            "v_vvvv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abij->abij",
+          "tensors": [
+            "v_vvoo"
+          ]
+        }
+      ],
+      "sim_intermediates": [
+        {
+          "name": "W_82",
+          "out": "abij",
+          "size": 250000,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ai,bj->abij",
+              "tensors": [
+                "t1",
+                "t1"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "abij->abij",
+              "tensors": [
+                "t2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "W_17",
+          "out": "ij",
+          "size": 100,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "abjk,ikab->ij",
+              "tensors": [
+                "W_82",
+                "v_oovv"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ij->ij",
+              "tensors": [
+                "f_oo"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ak,ikja->ij",
+              "tensors": [
+                "t1",
+                "v_ooov"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "W_12",
+          "out": "ijkl",
+          "size": 10000,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "abij,klab->ijkl",
+              "tensors": [
+                "W_82",
+                "v_oovv"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ai,klja->ijkl",
+              "tensors": [
+                "t1",
+                "v_ooov"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "aj,klia->ijkl",
+              "tensors": [
+                "t1",
+                "v_ooov"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "klij->ijkl",
+              "tensors": [
+                "v_oooo"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "W_14",
+          "out": "ab",
+          "size": 2500,
+          "terms": [
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "bcij,ijac->ab",
+              "tensors": [
+                "W_82",
+                "v_oovv"
+              ]
+            },
+            {
+              "num": -1,
+              "den": 1,
+              "einsum": "ba->ab",
+              "tensors": [
+                "f_vv"
+              ]
+            },
+            {
+              "num": 1,
+              "den": 1,
+              "einsum": "ci,ibac->ab",
+              "tensors": [
+                "t1",
+                "v_ovvv"
+              ]
+            }
+          ]
+        }
+      ],
+      "sim_residual_terms": [
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "ijkl,abkl->abij",
+          "tensors": [
+            "W_12",
+            "W_82"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ca,cbij->abij",
+          "tensors": [
+            "W_14",
+            "t2"
+          ]
+        },
+        {
+          "num": -1,
+          "den": 1,
+          "einsum": "ki,abkj->abij",
+          "tensors": [
+            "W_17",
+            "t2"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "cdij,abcd->abij",
+          "tensors": [
+            "W_82",
+            "v_vvvv"
+          ]
+        },
+        {
+          "num": 1,
+          "den": 1,
+          "einsum": "abij->abij",
+          "tensors": [
+            "v_vvoo"
+          ]
+        }
+      ]
+    }
+  ],
+  "independent_verification": {
+    "all_passed": true,
+    "verifier_runtime_sec": 1.5909,
+    "gr_tensors": {
+      "gr_1a1_quadratic_cyclic": {
+        "max_rel_err": 2.7196299555143945e-16,
+        "verified": true
+      },
+      "gr_1a2_4d_lovelock_bianchi_barrier": {
+        "max_rel_err": 6.005884855155123e-16,
+        "verified": true
+      },
+      "gr_1a3_4d_cubic_zero_syzygy": {
+        "max_rel_err": 3.378310231024757e-16,
+        "verified": true
+      }
+    },
+    "gr_kerr": {
+      "schwarzschild_max_rel_err_50dps": 2.4705686064610814e-51,
+      "kerr_K_max_rel_err_50dps": 1.1328564755394557e-50,
+      "kerr_P_max_rel_err_50dps": 7.011791165149592e-51,
+      "verified": true
+    },
+    "spinor_helicity": {
+      "mhv_4gluon_bcfw_channels": {
+        "max_raw_vs_sim_rel_err_50dps": 1.8887498101624018e-50,
+        "max_sim_vs_parke_taylor_rel_err_50dps": 2.6489523330361005e-51,
+        "sympy_simplify_num_terms": 3,
+        "sympy_simplify_str_len": 103,
+        "sympy_time_sec": 0.0722,
+        "verified": true
+      },
+      "mhv_5gluon_bcfw_channels": {
+        "max_raw_vs_sim_rel_err_50dps": 2.162528418241627e-50,
+        "max_sim_vs_parke_taylor_rel_err_50dps": 2.9025451362367757e-51,
+        "sympy_simplify_num_terms": 5,
+        "sympy_simplify_str_len": 186,
+        "sympy_time_sec": 0.0346,
+        "verified": true
+      },
+      "mhv_6gluon_bcfw_channels": {
+        "max_raw_vs_sim_rel_err_50dps": 8.525046940665156e-50,
+        "max_sim_vs_parke_taylor_rel_err_50dps": 5.45511362466126e-51,
+        "sympy_simplify_num_terms": 7,
+        "sympy_simplify_str_len": 327,
+        "sympy_time_sec": 0.0064,
+        "verified": true
+      },
+      "mhv_6gluon_schouten_scrambled": {
+        "max_raw_vs_sim_rel_err_50dps": 6.024133165330815e-50,
+        "max_sim_vs_parke_taylor_rel_err_50dps": 5.662111730648973e-51,
+        "sympy_simplify_num_terms": 14,
+        "sympy_simplify_str_len": 608,
+        "sympy_time_sec": 0.0097,
+        "verified": true
+      }
+    },
+    "qm_weyl": {
+      "qm_3a1_displaced_kerr_cubic": {
+        "n_fock_dim": 24,
+        "exact_subspace_dim": 16,
+        "max_rel_fock_err_50dps": 2.5819154512043e-51,
+        "verified": true
+      },
+      "qm_3a2_bogoliubov_pairing_quadratic": {
+        "n_fock_dim": 24,
+        "exact_subspace_dim": 16,
+        "max_rel_fock_err_50dps": 1.7322221918572205e-51,
+        "verified": true
+      },
+      "qm_3a3_interacting_squeezed_quartic": {
+        "n_fock_dim": 24,
+        "exact_subspace_dim": 16,
+        "max_rel_fock_err_50dps": 3.2865707665972056e-51,
+        "verified": true
+      }
+    },
+    "qm_circuits": {
+      "qc_3b1_3q_bridge_cz_gadget": {
+        "matrix_dim": "8x8",
+        "global_phase_frob_err": 1.0945871451845667e-15,
+        "direct_frob_err": 7.550332863779066e-16,
+        "verified": true
+      },
+      "qc_3b2_4q_ising_gadget_staircase": {
+        "matrix_dim": "16x16",
+        "global_phase_frob_err": 3.3159162014929693e-15,
+        "direct_frob_err": 2.1711341641802716e-15,
+        "verified": true
+      },
+      "qc_3b3_5q_fault_tolerant_oracle": {
+        "matrix_dim": "32x32",
+        "global_phase_frob_err": 6.724898882809546e-15,
+        "direct_frob_err": 4.429378963079776e-15,
+        "verified": true
+      }
+    },
+    "qchem_ccsd": {
+      "qchem_4a_ccsd_nonlinear_hh_fock_sector": {
+        "max_abs_err_O5_V11_unoptimized": 1.554312234475219e-14,
+        "max_abs_err_O10_V50_full": 6.394884621840902e-14,
+        "numpy_eval_time_sec": 0.1518,
+        "verified": true
+      },
+      "qchem_4b_ccsd_full_t2_residual": {
+        "max_abs_err_O5_V11_unoptimized": 2.0872192862952943e-14,
+        "max_abs_err_O10_V50_full": 5.684341886080802e-14,
+        "numpy_eval_time_sec": 0.2484,
+        "verified": true
+      }
+    }
+  }
+}

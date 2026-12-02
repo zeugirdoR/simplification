@@ -1,0 +1,12 @@
+[package]
+name = "ant-dag"
+version = "0.1.0"
+edition = "2021"
+description = "Experiment 4: Modern Analytic Number Theory Exponent-Pair & Convex-Hull DAG Search via Directed Sim"
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

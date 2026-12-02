@@ -1,0 +1,16 @@
+[package]
+name = "physics-chem"
+version = "0.1.0"
+edition = "2021"
+description = "Physical-science Rissanen Two-Part MDL & Sim Parallel Tempering benchmarks: GR, Spinor-Helicity, QM, and CCSD Quantum Chemistry"
+
+[dependencies]
+sim-core = { path = "../../crates/sim-core" }
+sim-domains = { path = "../../crates/sim-domains" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[workspace]

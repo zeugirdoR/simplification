@@ -1,0 +1,12 @@
+[package]
+name = "verilog-bio-mcsp"
+version = "0.1.0"
+edition = "2021"
+description = "Boolean / RTL / Cello DNA / MCSP Sim Synthesis Engine via Coupled Parallel Tempering & Rissanen Two-Part MDL"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[workspace]
