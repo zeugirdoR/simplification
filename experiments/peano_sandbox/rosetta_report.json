@@ -1,0 +1,30 @@
+{
+  "lean_prelude_verified": true,
+  "lean_kernel_check_seconds": 2.012,
+  "zero_axioms_stdout": "'u0_thm38' does not depend on any axioms",
+  "rosetta_labels": {
+    "c0": "double(x0) = 2*x0",
+    "c1": "add(x0, x1) = x0 + x1",
+    "c2": "succ_add(x0, x1) = x0 + x1 + 1",
+    "c3": "linear_2x_plus_y_rev(x0, x1) = 2*x0 + x1",
+    "c4": "linear_2x_plus_y(x0, x1) = x0 + 2*x1",
+    "c5": "2*x0 + 1",
+    "c6": "[ALIEN COMBINATOR] (f(0)=2, f(1)=4, f(2)=6, f(3)=8)",
+    "c7": "[ALIEN COMBINATOR] (f(1,1)=4, f(2,3)=8, f(3,2)=9)",
+    "c8": "[ALIEN COMBINATOR] (f(1,1)=5, f(2,3)=9, f(3,2)=10)",
+    "c9": "[ALIEN COMBINATOR] (f(1,1)=4, f(2,3)=9, f(3,2)=8)",
+    "c10": "[ALIEN COMBINATOR] (f(1,1)=2, f(2,3)=12, f(3,2)=16)",
+    "c11": "[ALIEN COMBINATOR] (f(1,1)=5, f(2,3)=10, f(3,2)=9)",
+    "c12": "[ALIEN COMBINATOR] (f(1,1)=6, f(2,3)=11, f(3,2)=10)",
+    "c13": "[ALIEN COMBINATOR] (f(1,2,3)=9, f(2,3,1)=7, f(3,2,1)=7)",
+    "c14": "[ALIEN COMBINATOR] (f(1,2,3)=11, f(2,3,1)=10, f(3,2,1)=9)",
+    "c15": "[ALIEN COMBINATOR] (f(1,2,3)=13, f(2,3,1)=17, f(3,2,1)=11)",
+    "c16": "[ALIEN COMBINATOR] (f(1,2,3)=13, f(2,3,1)=7, f(3,2,1)=7)",
+    "c17": "[ALIEN COMBINATOR] (f(1,2,3)=7, f(2,3,1)=8, f(3,2,1)=9)",
+    "c18": "[ALIEN COMBINATOR] (f(1,2,3)=7, f(2,3,1)=12, f(3,2,1)=15)",
+    "c19": "[ALIEN COMBINATOR] (f(1,2,3)=32, f(2,3,1)=12, f(3,2,1)=12)"
+  },
+  "survival_counts": {
+    "c2": 15
+  }
+}

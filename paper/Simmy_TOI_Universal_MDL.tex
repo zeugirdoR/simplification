@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!65!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!3},
+  breaklines=true,
+  aboveskip=0.6em,
+  belowskip=0.6em
+}
+
+\title{\textbf{From Local Simplification to Theory Discovery:\\
+Rissanen Two-Part MDL, The Ignorance Droplet, and Universal Symbolic Compression Across Algebra, Proofs, Circuits, and Physics}}
+
+\author{
+  \textbf{Carlos C. Rodr\'iguez}\\
+  Department of Mathematics and Statistics, University at Albany, SUNY\\
+  \texttt{\href{https://omega0.xyz}{https://omega0.xyz}} $\cdot$
+  \texttt{\href{https://github.com/zeugirdoR/simplification}{https://github.com/zeugirdoR/simplification}}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Symbolic simplification, Boolean and cryptographic circuit synthesis, tensor-network contraction, and formal proof compression are traditionally treated as disjoint engineering problems governed by domain-specific heuristics. In this paper we demonstrate that all four---together with autonomous mathematical theory discovery---are manifestations of a single variational principle: minimizing \textbf{Hierarchical Two-Part Minimum Description Length (MDL)}, which coincides up to additive constants with the \textbf{Escort Ignorance Action $\mathcal{A}'$} of \emph{The Theory of Ignorance: The Droplet} (\texttt{arXiv:2603.13613}) restricted to the exact sufficiency manifold $I_\delta(F:t) = 0$ at self-dual exponent $\delta = 1/2$.
+
+We implement this principle in \textbf{\texttt{Simmy}} (\texttt{sim-core}, a pure-Rust Arena e-DAG engine combining arbitrary-precision multivariate polynomial syzygy reduction, Metropolis-accepted Coupled Parallel Tempering, Two-Part DAG dictionary invention, ternary \texttt{BitNet b1.58} neural proposal guidance, and Lean~4 C++ kernel checking) and \textbf{\texttt{Meta-Simmy}} (a Level-2 theory climber over ensembles of mathematical objects). Subjected to an adversarial red-team audit (\texttt{AUDIT\_LEDGER.md}) against un-handicapped baselines (Sign-Canonical Paar CSE, \texttt{Greedy + FRAIG}, \texttt{Plonky3} Karatsuba, and 3-way \texttt{SymPy} / \texttt{poly.rs} / \texttt{Sim 2.0} ablations) and external mathematical oracles (\texttt{Lean 4.36.0} C++ kernel, 50--65-digit \texttt{mpmath}, exhaustive Boolean \texttt{LEC}, and finite-field \texttt{R1CS} evaluators), the exact same architecture achieves:
+(1)~blind discovery of Duhamel--Hollmann \textbf{Split-Radix \texttt{FFT\_16}} (\texttt{64}~adds, \textbf{\texttt{8}~twiddles}---beating 1965 Cooley--Tukey's \texttt{10}~twiddles and hitting Winograd's $\dim_{\mathbb{Q}(i)}\mathbb{Q}(\zeta_{16}) = 8$ lower bound in \texttt{0.89\,s}), the \textbf{Strassen $\to$ 15-addition Winograd} phase transition (Probert's lower bound), \textbf{Paterson--Stockmeyer} \texttt{R1CS} evaluation (\texttt{26 $\to$ 5}), and constraint reductions across the proposed \textbf{ZK-SNARK Ethereum L1 VM} (\texttt{Keccak-$\chi$} \texttt{15 $\to$ 10 CSE $\to$ 8}, saving \texttt{15,360} constraints per \texttt{Keccak-$f$[1600]}; \texttt{KoalaBear} $\mathbb{F}_{p^4}$ \texttt{16 $\to$ 9 Plonky3 $\to$ 8 R1CS}; \texttt{EVM U256} \texttt{16 $\to$ 9 $\to$ 7 R1CS});
+(2)~\textbf{\texttt{6/6} viable living \emph{E.~coli} \texttt{Cello} DNA logic circuits} below the 12-repressor toxicity cliff, exact hits on Knuth's \texttt{MAJ\_5} (\texttt{10}), Boyar--Peralta's \texttt{Popcount\_5} (\texttt{3}~\texttt{AND}s) and $\mathrm{GF}(2^4)$ S-box (\texttt{5}~\texttt{AND}s), and Khrapchenko's \texttt{PARITY\_6} barrier (\texttt{40}-leaf Yablonski formula vs.\ \texttt{15}-gate DAG);
+(3)~autonomous discovery of \textbf{Carter's oblate coordinate $a_1 := a\cos\theta$} on 4D rotating Kerr black holes (\texttt{54,713 $\to$ 87} MDL bits) and \textbf{100\% blind rediscovery of all four Stanton--Gauss (1991) \texttt{CCSD} quantum-chemistry intermediates} (\texttt{1.918T $\to$ 1.416B} FLOPs);
+(4)~a 1,597-file Two-Part MDL structural X-ray and C++ kernel cure explaining why source-golfing the Nov~2026 Lean~4 Riemann Hypothesis proof (\texttt{lsernau/grh-lean}, \texttt{300k $\to$ 76k} LoC) bloated \texttt{lean4export} from \texttt{4.49\,GB} to \texttt{5.17\,GB} (\texttt{+680\,MB});
+and (5)~a first bounded 36-universe \textbf{\emph{Principia Ex Ignorantia}} pilot in pure Lean \texttt{prelude} vacuum (\texttt{1,485} kernel declarations, zero imports, zero axioms) driven by \textbf{Robbins--Monro (1951)} stochastic approximation on \texttt{TOI} Droplet bit-horizons.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction: Why Local Greediness Fails Across Science}
+
+Why does \texttt{simplify()} in mainstream computer algebra systems stall on statistical manifold curvatures, rotating black hole invariants, or coupled-cluster tensor contractions? Why does aggressive source-code golfing of a 300,000-line Lean~4 formalization (\texttt{lsernau/grh-lean}~\cite{sernau2026grh}) make the compiled C++ kernel proof object \emph{larger} by \texttt{680\,MB} rather than smaller?
+
+Across every domain, the failure mechanism is identical: \textbf{greedy 1-part local descent cannot cross entropic or structural barriers where an intermediate representation temporarily increases local description length before unlocking global sharing.}
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{General Relativity (4D Kerr Spacetime)}: Substituting $\sin^2\theta \mapsto 1 - \cos^2\theta$ inside the Boyer--Lindquist coframe polynomials initially \emph{increases} description length (\texttt{54,713 $\to$ 54,988} bits) by splitting one trigonometric leaf into a binomial difference---yet only after crossing that \texttt{+275}-bit ridge does polynomial algebra in $(r, a\cos\theta)$ unlock exact cancellation of the horizon polynomial $\Delta = r^2 - 2Mr + a^2$.
+  \item \textbf{Quantum Chemistry (\texttt{CCSD} Coupled-Cluster Doubles)}: On Step~1 of contracting the 21-diagram $T_2$ amplitude residual (\texttt{1.918 $\times$ 10$^{12}$} FLOPs at $O=10, V=50$), contracting $(t_1, v_{oovv})$ immediately sums out a virtual index of size $V=50$ (\texttt{4.49 $\times$ 10$^{11}$} FLOPs), strictly beating the outer product $t_1 \otimes t_1$ (\texttt{7.58 $\times$ 10$^{11}$} FLOPs, which sums out \emph{zero} indices on Step~1). Every greedy optimizer rejects $t_1 \otimes t_1$---missing Stanton and Gauss's~\cite{stanton1991} effective doubles intermediate $\tau^{ab}_{ij} = t^{ab}_{ij} + t^a_i t^b_j - t^b_i t^a_j$ and losing \texttt{320~million} FLOPs downstream.
+  \item \textbf{Formal Verification (\texttt{grh-lean})}: Optimizing source lines of code $L_{\mathrm{source}}(P)$ alone treats the shared lemma dictionary $\mathcal{D}$ as pure overhead, incentivizing deletion of \texttt{12,842} helper lemmas whose inline tactic re-elaboration (\texttt{simp\_all}, \texttt{<;>}, \texttt{grind}) explodes the exported C++ kernel \texttt{Expr} DAG.
+\end{itemize}
+
+In 2016 (\texttt{Sim}~\cite{rodriguez2016sim}), we replaced ad-hoc CAS heuristics with \textbf{Rissanen's universal integer code length $L^*(n)$}~\cite{rissanen1983} minimized via simulated annealing over bidirectional equivalence rules. In this work we complete that program along two axes: (i)~proving the exact mathematical isomorphism between \textbf{Two-Part / Hierarchical MDL} (\texttt{Simmy} + \texttt{Meta-Simmy}) and the \textbf{Theory of Ignorance (\texttt{TOI} / \emph{The Droplet})}~\cite{rodriguez2026droplet}, and (ii)~subjecting the unified pure-Rust engine to rigorous red-team ablations across eleven scientific and mathematical domains.
+
+\section{Mathematical Unification: \texttt{Simmy}, \texttt{Meta-Simmy}, and \texttt{TOI}}
+
+\subsection{Sufficient Transformations and the Equivalence Manifold $\mathcal{M}_t$}
+
+Let $t$ denote a target mathematical object (an algebraic function, linear transform, Boolean truth table, multilinear tensor, or formal proposition) and $p$ a candidate symbolic representation. Let $I_\delta(p:t)$ be the $\delta$-information divergence~\cite{rodriguez2003ignorance,rodriguez2026droplet}. By Theorem~2.1 of~\cite{rodriguez2026droplet}, a transformation $T$ is \emph{sufficient} if and only if $I_\delta(p:q) = I_\delta(p_T:q_T)$.
+
+\begin{proposition}[Equivalence Rewrites Restrict Dynamics to the Exact Sufficiency Fiber]
+Every sound bidirectional rewrite $u \leftrightarrow v$ in \texttt{Simmy}---whether an algebraic syzygy, an \texttt{LEC}-verified Boolean cut replacement, a zero-residual bilinear tensor step, or a Lean~4 C++ kernel $\beta\delta\iota\zeta$-checked proof rewrite---preserves exact semantics and confines trajectories to the zero-divergence sufficiency fiber
+\begin{equation}
+  \mathcal{M}_t \;=\; \{\, F \;:\; I_\delta(F : t) = 0 \,\}.
+\end{equation}
+On $\mathcal{M}_t$, approximation error vanishes identically, and inference reduces to maximizing the Ignorance Prior $\pi_0(F) = 2^{-L(F)}$, where $L(F)$ is Rissanen's universal prefix-free description length~\cite{rissanen1983}:
+\begin{equation}
+  L^*(n) \;=\; \log_2 c_0 + \log_2 n + \log_2\log_2 n + \cdots \quad (\text{positive terms, } c_0 \approx 2.865064).
+\end{equation}
+\end{proposition}
+
+\subsection{Why $\delta = 1/2$ Is Forced}
+
+In \texttt{TOI}~\cite{rodriguez2026droplet}, the divergence exponent $\delta \in (0,1)$ is uniquely fixed at $\delta = 1/2$ by two independent principles:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Information-Geometric Self-Duality}: Amari's $\alpha$-connection satisfies $\nabla^{(\alpha)} = \nabla^{(-\alpha)}$ at $\alpha = 1 - 2\delta = 0 \iff \delta = 1/2$, making deductive expansion and inductive compression dual isometries.
+  \item \textbf{Gross-Error Robustness}: Under gross model contamination, worst-case risk inflation scales as $[\delta(1-\delta)]^{-1}$, attaining its unique global minimum $4$ at $\delta = 1/2$.
+\end{enumerate}
+
+\subsection{Escort Ignorance Action $\mathcal{A}'$, Gibbs Annealing ($\nu \to 0$), and The Droplet ($\nu > 0$)}
+
+For an epistemic density $\eta(p)$ over candidate representations or theories $p$ with prior $\pi_0(p) = 2^{-L(p)}$, escort order $q = 1 - \nu$, and inverse temperature $\beta > 0$, extremizing the \textbf{Escort Ignorance Action}~\cite{rodriguez2026droplet}
+\begin{equation}
+  \mathcal{A}'[\eta] \;=\; -\frac{1}{\nu}\ln\!\left(\int \eta(p)^{1-\nu}\,dp\right) \;+\; \beta \int \eta(p)\,E(p)\,dp
+\end{equation}
+yields two qualitatively distinct statistical mechanics regimes:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Exponential Gibbs Limit ($\nu \to 0 \implies q \to 1$)}: $\eta_{\mathrm{Gibbs}}(p) \propto \pi_0(p)e^{-\beta E(p)}$. Every state retains strictly positive probability. Because the number of syntactically valid expressions or axiom sets of length $L$ grows exponentially as $N(L) \sim 2^{\alpha L}$, hot Parallel Tempering replicas ($\beta < \alpha\ln 2$) suffer \emph{entropic explosion} into bloated formulas and sterile definitions.
+  \item \textbf{The Ignorance Droplet ($\nu > 0$, canonical self-dual $\nu = 1/2 \implies q = 1/2$)}:
+  \begin{equation}\label{eq:droplet}
+    \eta_{\mathrm{Droplet}}(p) \;=\; \frac{1}{Z_{1-\nu}}\Big[\pi_0(p)^\nu - \beta\nu\,\Delta E(p)\Big]_+^{1/\nu}, \qquad [x]_+ := \max(x, 0).
+  \end{equation}
+  Normalized relative to ground-state anchor $E_0$, replica $r$ assigns weight $w_r(E) = [1 - \beta_r\nu(E - E_0)]_+^{1/\nu}$, which vanishes identically for $E - E_0 \ge H_r := (\beta_r\nu)^{-1}$. Thus \textbf{$H_r = (\beta_r\nu)^{-1}$ has a direct physical interpretation in bits}: it is the exact \emph{Maximum Uphill Bit-Barrier Allowance} (Droplet Horizon Radius) on replica $r$ before compact-support amputation!
+\end{itemize}
+
+\subsection{Hierarchical Two-Part MDL, Empirical Bayes, and Conjecture~11.3}
+
+Across an ensemble of $M$ mathematical objects $\{F_m\}_{m=1}^M$, learning a shared theory/library $\mathcal{T}$ rather than fixing one a priori is the symbolic counterpart of \textbf{Herbert Robbins's Empirical Bayes}~\cite{robbins1956}:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Level~0 (Raw Datum $t$)}: Uncompressed explicit object (e.g., \texttt{1.90M}-char 4D Dirichlet curvature numerator, raw $16\times 16$ Vandermonde DFT matrix, or raw Peano recursor proofs).
+  \item \textbf{Level~1 (\texttt{Simmy} --- Local DAG Dictionary $\mathcal{D}_m$)}: Under fixed rules $\mathcal{T}$, invent local shared definitions $\mathcal{D}_m = \{a_k := g_k\}$ minimizing $L_1(F_m \mid \mathcal{T}) = \min_{\mathcal{D}_m}[L(\mathcal{D}_m \mid \mathcal{T}) + L(F_m \mid \mathcal{D}_m, \mathcal{T})]$.
+  \item \textbf{Level~2 (\texttt{Meta-Simmy} --- Shared Finite-Volume Theory $\mathcal{T}^*$)}: Lift recurring structures across $\{F_m\}_{m=1}^M$ into a polymorphic axiom/concept library $\mathcal{T}^*$ minimizing
+  \begin{equation}
+    E_{\mathrm{Meta}}(\mathcal{T}; \{F_m\}_{m=1}^M) \;=\; L_{\mathrm{prior}}(\mathcal{T} : \pi_0) \;+\; \lambda_{\mathrm{data}}\sum_{m=1}^M L_1(F_m \mid \mathcal{T}).
+  \end{equation}
+\end{itemize}
+By \textbf{Conjecture~11.3 of \texttt{TOI}} (\emph{``Honest inference stops at level~2''}~\cite{rodriguez2026droplet}), once $\mathcal{T}^*$ saturates cross-instance compression over finite data, applying \texttt{Meta-Simmy} to $\mathcal{T}^*$ itself yields zero further MDL reduction ($\Delta E = 0.00$ bits):
+\begin{equation}
+  \operatorname{MetaSim}(\mathcal{T}^*) \;=\; \mathcal{T}^*.
+\end{equation}
+
+\section{System Architecture and Algorithmic Separation of Concerns}
+
+The workspace (\texttt{crates/sim-*}) is implemented in pure Rust with zero external CAS dependencies during simplification:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Hash-Consed Arena e-DAG \& Cost Functional (\texttt{sim-core/\{arena.rs, mdl.rs\}})}: $O(1)$ structural deduplication supporting both \textbf{Single-Part Formula MDL} ($L_1$) and \textbf{Two-Part Universal DAG MDL} ($L_2$, extracting multi-use subgraphs $a_k := g_k$ whenever $(m_k - 1)L(g_k) > L_{\mathrm{hdr}}(a_k) + m_k L_{\mathrm{ref}}(a_k)$).
+  \item \textbf{Deterministic Syzygy \& Radical Algebra (\texttt{sim-core/poly.rs})}: Hybrid arbitrary-precision integers \texttt{ZInt} (\texttt{Inline(i128)} + base-$2^{32}$ \texttt{Big} limbs preventing Collins subresultant PRS overflow), multivariate rational GCD cancellation, Yun square-free factorization, half-integer radical lifting ($\sqrt{P^2 Q} \to |P|\sqrt{Q}$), and Laurent splitting.
+  \item \textbf{Coupled Parallel Tempering \& Robbins--Monro Horizon Adaptation (\texttt{sim-core/anneal.rs})}: Metropolis-accepted replica exchange with exact deterministic \texttt{steps = 0} ablation mode, upgraded in \emph{Principia Ex Ignorantia} with \textbf{Robbins--Monro (1951) stochastic approximation}~\cite{robbins1951} tuning dimensionless log-horizon ratios $\theta_r = \ln(H_{r+1}/H_r)$ toward optimal equi-acceptance $\alpha^* = 0.30$~\cite{syed2021}.
+  \item \textbf{Ternary \texttt{BitNet b1.58} Proposal Policy (\texttt{sim-bitnet}, \texttt{bitnets04.pdf})}: Multiplier-free ternary neural network with weights in $\{-1, 0, +1\}$ ($1.58$ bits/synapse), trained via self-play on trajectory MDL drops while preserving $100\%$ symbolic/kernel soundness.
+  \item \textbf{Lean~4 C++ Kernel Verification (\texttt{sim-lean}, \texttt{Lean.addDecl})}: Every proof rewrite and cross-theorem lemma extraction is checked directly by Lean~4.36.0's C++ kernel (\texttt{0}~\texttt{sorryAx}).
+\end{enumerate}
+
+\section{Cross-Domain Empirical Evaluation and Red-Team Ablations}
+
+Every module underwent an adversarial red-team audit (\texttt{AUDIT\_LEDGER.md}) to excise baseline handicaps and separate deterministic polynomial algebra from stochastic Parallel Tempering.
+
+\subsection{Information Geometry: 3-Way Ablation on 17 Manifolds (\texttt{infogeo\_native})}
+
+Computing exact Fisher--Rao scalar curvatures $R$ yields raw rational numerators up to \texttt{1,895,233} characters (\texttt{E2}, 4D Dirichlet-4). Table~\ref{tab:infogeo} summarizes our 3-way ablation (\texttt{max\_rel\_err $\le 1.27\times 10^{-48}$} in 50-digit \texttt{mpmath} across 32 random interior points per manifold).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Three-way Information Geometry ablation across 17 statistical manifolds.}
+\label{tab:infogeo}
+\begin{tabular}{@{}p{2.7cm}p{2.2cm}p{2.9cm}p{2.9cm}p{3.4cm}@{}}
+\toprule
+\textbf{Regime} & \textbf{Manifolds} & \textbf{(1) SymPy \texttt{cancel+factor}} & \textbf{(2) \texttt{poly.rs} (\texttt{steps=0})} & \textbf{(3) Full \texttt{Sim 2.0} (PT + 2-Part MDL)} \\
+\midrule
+\textbf{Class I: Syzygy Collapse} & \texttt{9} (\texttt{A1--A5, B1, D1, D3, E1}) & Solves \texttt{8/9} (\texttt{13.4s} on \texttt{E1}); \textbf{TIMEOUT $>20\text{s}$} on \texttt{491k}-char \texttt{B1} & \textbf{Solves \texttt{9/9} in \texttt{0.000--0.018s}} ($3{,}355\times$ faster on \texttt{E1}) & Identical to (2) (\texttt{0} MCMC steps required) \\
+\addlinespace[0.4em]
+\textbf{Class II: Irreducible Wall} & \texttt{8} (\texttt{A6, B2, C1--C3, D2, D4, E2}) & Stalls at irreducible wall (\texttt{81, 141, 174, 110, 338} bits) & Exact same wall (\texttt{81, 141, 174, 110, 338} bits) & \textbf{Breaks \texttt{8/8}}: \texttt{34.5} (\texttt{B2}), \texttt{89.0} (\texttt{C2}), \texttt{122.0} (\texttt{C3}), \texttt{86.0} (\texttt{D4}), \texttt{197.5} (\texttt{E2}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On \texttt{C3} (2D Gamma $(k,\theta)$), \texttt{Full Sim 2.0} autonomously invents the Fisher metric determinant $a_1 := -1 + k\psi_1(k)$ (\texttt{174.0 $\to$ 122.0} bits).
+
+\subsection{Blind Fast Transform Synthesis (\texttt{fft\_discovery})}
+
+Given \emph{only} the unfactored $N\times N$ Vandermonde matrix $(W_N^{jk})$ over $\mathbb{Z}[\zeta_N]$ (\texttt{max\_mpmath\_err $\le 3.03\times 10^{-59}$}) and benchmarked against un-handicapped \textbf{Sign-Canonical Paar (1997) Greedy CSE}, \texttt{Simmy} achieves the results in Table~\ref{tab:fft}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Blind cyclotomic fast transform discovery vs.\ Sign-Canonical Paar (1997) CSE.}
+\label{tab:fft}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllp{5.4cm}@{}}
+\toprule
+\textbf{Transform} & \textbf{Naive (A/M/$-i$)} & \textbf{Paar CSE (MDL)} & \textbf{Blind \texttt{Simmy} (MDL)} & \textbf{Mathematical Milestone} \\
+\midrule
+\texttt{WHT\_8} & \texttt{56 / 0 / 0} & \texttt{24/0/0 (38.4)} & \textbf{\texttt{24/0/0 (38.4)}} & Exact $N\log_2 N = 24$ butterfly (\texttt{0.15s}) \\
+\texttt{DFT\_6} & \texttt{30 / 16 / 0} & \texttt{22/4/0 (59.2)} & \textbf{\texttt{21/4/0 (57.6)}} & Good--Thomas $2\times 3$ + $\omega_3^2 = -1 - \omega_3$ \\
+\texttt{DFT\_8} & \texttt{56 / 24 / 16} & \texttt{28/8/6 (98.0)} & \textbf{\texttt{24/2/3 (53.4)}} & Radix-2 \texttt{FFT\_8} ($4\times$ fewer twiddles, \texttt{0.35s}) \\
+\textbf{\texttt{DFT\_16}} & \texttt{240 / 128 / 48} & \texttt{100/56/14 (382.8)} & \textbf{\texttt{64/8/9 (105.8)}} & \textbf{Duhamel--Hollmann Split-Radix \texttt{FFT\_16}} (\texttt{0.89s}): beats Cooley--Tukey (\texttt{10} twiddles), hits \textbf{Winograd $\dim_{\mathbb{Q}(i)}=8$ bound} \\
+\textbf{Prime \texttt{DFT\_5}} & \texttt{20 / 16 / 0} & \texttt{20/16/0 (0\% gain)} & \textbf{\texttt{23/6/0 (80.8)}} & Exploits $\sum_{k=0}^4 \omega_5^k = 0$ (\texttt{-62.5\%} muls) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Bilinear Complexity, Sch\"onhage--Strassen, \texttt{R1CS}, and Proposed Ethereum zkVM}
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Strassen $\to$ Winograd Phase Transition (\texttt{zksnark\_strassen})}: On $2\times 2$ matrix multiplication (\texttt{8} mults), \textbf{1-Part MDL} discovers \textbf{Strassen~\cite{strassen1969} (\texttt{7} mults, \texttt{18} adds, \texttt{0.085s})}; enabling \textbf{2-Part Linear-CSE MDL} triggers an exact phase transition to \textbf{Winograd~\cite{winograd1971} (\texttt{7} mults, \texttt{15} adds, \texttt{0.219s})}, hitting \textbf{Probert's (1976) exact 15-addition lower bound}~\cite{probert1976}.
+  \item \textbf{Sch\"onhage--Strassen Fermat-Ring NTT}: On 4-point polynomial convolution, \texttt{Simmy} finds \texttt{5} multiplications over torsion-free $\mathbb{Z}[\frac{1}{2}]$, and over the Fermat ring $\mathbb{Z}/17\mathbb{Z}$ ($F_2 = 2^4 + 1$, where $g = 4 = 2^2$ is a pure bit-shift 4th root of unity) discovers the \textbf{\texttt{4}-multiplication, \texttt{8/8/8} shift-add Radix-2 Fermat-NTT}~\cite{schonhage1971}.
+  \item \textbf{Classical \texttt{R1CS} \& Proposed Ethereum L1 zkVM (\texttt{eth\_zkvm})}: Compresses 7 classical BN254 gadgets \texttt{64 (Naive) $\to$ 50 (CSE) $\to$ 26} constraints (inventing \textbf{Paterson--Stockmeyer}~\cite{paterson1973} \texttt{26 $\to$ 5}). Across 15 proposed \textbf{Lean Ethereum L1 zkVM} (\texttt{RV32IM} / \texttt{leanISA} / \texttt{Plonky3} KoalaBear $p = 2^{31}-2^{24}+1$ / \texttt{Binius} $\mathbb{F}_{2^4}$) benchmarks (\texttt{12.83s} total), \texttt{Simmy} reduces:
+  \begin{itemize}[leftmargin=1.4em]
+    \item \textbf{\texttt{Keccak-256} $\chi$-row}: \texttt{15 (Naive) $\to$ 10 (Circom/CSE) $\to$ \textbf{8} R1CS constraints} (\texttt{-20.0\%} below textbook 2-constraint/lane \texttt{Keccak-$\chi$} via asymmetric cross-lane quadratic sharing, saving \textbf{\texttt{15,360} R1CS constraints per 24-round \texttt{Keccak-$f$[1600]} permutation});
+    \item \textbf{Recursive-SNARK Witness Towers}: \texttt{KoalaBear} $\mathbb{F}_{p^4}$ WHIR extension \textbf{\texttt{16 $\to$ 9 (Plonky3 Karatsuba) $\to$ 8 R1CS} witness mults (\texttt{-11.1\%})}; \texttt{EVM U256} 4-limb \textbf{\texttt{16 $\to$ 9 $\to$ 7 R1CS} mults (Toom-4)}; \texttt{EIP-197} $\mathbb{F}_{p^3}$ \textbf{\texttt{9 $\to$ 6 $\to$ 5 R1CS} mults (Toom-3)}; \texttt{Binius} $\mathbb{F}_{2^4}$ \textbf{\texttt{16 $\to$ 9 ANDs + 20 shared XORs}};
+    \item \textbf{\texttt{RV32IM} / \texttt{leanISA} Decoders}: \texttt{rv32i\_alu\_mux8} \texttt{24 $\to$ 20 CSE $\to$ \textbf{7}}; \texttt{rv32im\_full\_decode16} \texttt{64 $\to$ 44 CSE $\to$ \textbf{24}}; \texttt{leanisa\_branch\_cond4} \texttt{26 $\to$ 14 CSE $\to$ \textbf{4}}; \texttt{poseidon2\_babybear\_x7} \texttt{6 $\to$ \textbf{4}}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Silicon RTL, Living \emph{E.~coli} \texttt{Cello} DNA, and \texttt{MCSP} (\texttt{verilog\_bio\_mcsp})}
+
+Against an un-handicapped \textbf{\texttt{Greedy + FRAIG}} baseline (\texttt{lec\_merge = true} functional sweeping across all \texttt{TOP\_K = 6} $k=3$ cuts; 51 circuits $100\%$ \texttt{LEC}-verified):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Living \emph{E.~coli} \texttt{Cello} \texttt{\{NOR2, NOT\}} DNA Circuits ($\le 12$-Repressor Toxicity Wall~\cite{nielsen2016cello})}: Naive yields \texttt{1/6} viable; \texttt{Greedy (strash)} \texttt{3/6}; \texttt{Greedy + FRAIG} \texttt{5/6} (leaving asymmetric \texttt{0xF601} lethal at \texttt{15} repressors); \textbf{\texttt{Simmy} compiles \texttt{6/6 (100\%)} viable DNA circuits (\texttt{11} on \texttt{0xF601})} and halves a 6-gene \emph{lac}-cell-cycle GRN (\texttt{24 $\to$ 12} gates, preserving all 64 transitions and 9 attractors).
+  \item \textbf{Verilog RTL \& Multiplicative Complexity}: Beats \texttt{Greedy + FRAIG} on \texttt{5/6} RTL circuits (tying on bit-sliced \texttt{bitnet\_mac\_slice} at \texttt{29}): \texttt{MAJ\_5} \texttt{19 $\to$ \textbf{10}} (Knuth TAOCP bound); \texttt{Popcount\_5} \texttt{25 $\to$ \textbf{12}} (\textbf{\texttt{3}~\texttt{AND}s}, Boyar--Peralta bound~\cite{boyar2010}); \texttt{Mod3\_6} \texttt{64 $\to$ \textbf{17}}; $\mathrm{GF}(2^4)$ S-box \texttt{9 $\to$ \textbf{5}~\texttt{AND}s} (Boyar--Peralta bound).
+  \item \textbf{\texttt{MCSP} \& Khrapchenko's Barrier~\cite{khrapchenko1971}}: On \texttt{PARITY\_6} over \texttt{\{AND, OR, NOT\}}, \textbf{1-Part Formula MDL} hits Yablonski's exact \textbf{\texttt{40}-leaf} discrete minimum ($\ge n^2 = 36$), while \textbf{2-Part DAG MDL} breaks through to \textbf{\texttt{15} binary gates ($2.67\times$)}.
+\end{itemize}
+
+\subsection{General Relativity, Spinor-Helicity, QM, and Blind \texttt{CCSD} (\texttt{physics\_chem})}
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{4D Rotating Kerr Black Hole \texttt{(K, *RR)}}: From raw Boyer--Lindquist coframe polynomials (\texttt{54,713} bits; Greedy trapped at \texttt{54,988} by $\sin^2\theta \mapsto 1-\cos^2\theta$), \texttt{Simmy} cancels $\Delta^6$ and $\sin^{12}\theta$ and \textbf{autonomously invents Carter's~\cite{kerr1963,carter1968} oblate coordinate $a_1 := a\cos\theta$} and $a_2 := M^2(r^2+a_1^2)^{-6}$, reaching \textbf{\texttt{87} MDL bits ($628.9\times$ compression, \texttt{0.025s})}.
+  \item \textbf{100\% Blind \texttt{CCSD} Quantum Chemistry (\texttt{BlindTensorDomain}, $O=10, V=50$)}: Using only anonymous Einstein contractions with zero chemistry hints on the 21-diagram $T_2$ residual (\texttt{1.918 $\times$ 10$^{12}$} FLOPs), un-handicapped Greedy stalls at \texttt{1.736B} FLOPs (\texttt{13} intermediates), whereas \textbf{\texttt{Simmy} tunnels across the $t_1\otimes t_1$ barrier and blindly invents all four Stanton--Gauss~\cite{stanton1991} intermediates ($\tau, W_{mnij}, -\tilde{F}_{vv}, \tilde{F}_{oo}$) at \texttt{1.416B} FLOPs ($1{,}355\times$ vs.\ raw, saving \texttt{320M} FLOPs over Greedy)}.
+  \item \textbf{Lovelock, Gluon MHV, \& QM}: Collapses the 4D cubic Lovelock syzygy (\texttt{8 $\to$ 0} terms), reduces 4/5/6-gluon BCFW sums to single Parke--Taylor monomials, simplifies Weyl Bogoliubov modes (\texttt{184 $\to$ 62}), and merges non-adjacent \texttt{CNOT+T} phase gadgets (\texttt{7 $\to$ 1} $T$-gates).
+\end{itemize}
+
+\subsection{Analytic Number Theory \& Formal Lean~4 Proofs (\texttt{ant\_dag}, \texttt{lean\_cross\_mdl}, \texttt{grh\_mdl\_xray})}
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Exponent Pairs (\texttt{ant\_dag})}: Across \texttt{126/126} exact \texttt{i128/i128} certificates (\texttt{0.0} hull gap), recovers $B(A(A(\mathrm{Bourg}))) \to \theta = 93/283 = 0.328622$ and $\mu(7/8) \le 533/24824$.
+  \item \textbf{Lean~4.36 \texttt{Init} \& \texttt{miniF2F} (\texttt{0}~\texttt{sorryAx})}: \texttt{BitNet b1.58} achieves $2.26\times$ larger 75-step MDL drops across 48 kernel-checked rules; compresses 300 \texttt{Init} theorems \textbf{$10.10\times$} in global kernel DAG nodes and 60 \texttt{miniF2F} competition proofs \textbf{$11.02\times$ in LoC (\texttt{4,421 $\to$ 401}) and $8.29\times$ in global C++ kernel DAG nodes (\texttt{77,925 $\to$ 9,400})}.
+  \item \textbf{Two-Part MDL X-Ray of the Nov~2026 Lean~4 RH Proof (\texttt{lsernau/grh-lean}, 1,597 Files)}: Table~\ref{tab:grh} documents why 1-Part source-golfing bloated the C++ kernel proof object by \texttt{+680\,MB}, alongside our Lean~4.36.0 C++ kernel cure (\texttt{0}~\texttt{sorryAx}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Full-corpus Two-Part MDL diagnosis of \texttt{lsernau/grh-lean}~\cite{sernau2026grh} and Lean~4.36.0 kernel cure.}
+\label{tab:grh}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Metric} & \textbf{\texttt{grh/} (Original)} & \textbf{\texttt{grh-compact/} (Golfed)} & \textbf{Two-Part MDL Diagnosis} \\
+\midrule
+Active Lean LoC & \texttt{299,902} & \texttt{76,149} (\texttt{-74.6\%}) & Minimized 1-Part $L_{\mathrm{source}}(P)$ alone \\
+Named Declarations $|\mathcal{D}|$ & \texttt{23,839} & \texttt{10,958} (\textbf{\texttt{-12,842} decls}) & Destroyed shared dictionary (\texttt{-72.2\%} in \texttt{New/}) \\
+\texttt{have} / \texttt{calc} Spine & \texttt{35,388} / \texttt{2,550} & \texttt{4,391} / \texttt{4} & Replaced by \texttt{simp\_all} ($16.7\times$), \texttt{<;>} ($10.9\times$) \\
+\textbf{\texttt{lean4export} Kernel DAG} & \textbf{\texttt{4.49\,GB}} & \textbf{\texttt{5.17\,GB} (\texttt{+680\,MB})} & $4.54\times$ more kernel bytes/LoC from inlining \\
+\midrule
+\textbf{Lean~4.36 Kernel Pilot} & \multicolumn{2}{l}{\texttt{CompactGolf}: \texttt{10,423} unfolded DAG nodes} & \textbf{\texttt{SimmyMDL} (+4 lemmas): \texttt{4,778} DAG ($2.18\times$ smaller)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{\texttt{Meta-Simmy} Theory Discovery \& \texttt{TOI} Verification (\texttt{meta\_simmy})}
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Climb~1 (All-$d$ Dirichlet Law)}: Trained \emph{only} on $d=1,2,3$ (\texttt{2.06M} chars), discovers the \texttt{107}-char all-$d$ formula sharing $\Delta(d) := w_0 - \sum_{i=1}^d w_i$; verified out-of-sample at $d=8$ (\texttt{Dirichlet-9}, $\sim 2.4\times 10^{14}$ raw chars) to \texttt{1.43e-65}.
+  \item \textbf{Climb~2 (Polymorphic \texttt{Butterfly})}: Unifies 51 gates across $(\mathbb{C}, \mathbb{F}_{17}, \mathbb{Z})$ (\texttt{768/768} OOS entries at $N=16$; $N=32$ \texttt{rel\_err = 1.91e-65}).
+  \item \textbf{Climb~3 (\texttt{TOI} Droplet vs.\ Gibbs \& Level-2 Fixed Point)}: Distills 4 minimal group axioms from 32 ground equations (\texttt{768 $\to$ 96} bits; \texttt{113} Lean~4.36 theorems verified in \texttt{0.51s}). \textbf{\texttt{DropletStatic($\nu=0.50$)} beats \texttt{Gibbs($\nu\to 0$)} by \texttt{-15.0\%} mean MDL energy (\texttt{169.00} vs.\ \texttt{198.83} bits)}, and confirms $\operatorname{MetaSim}(\mathcal{T}^*) = \mathcal{T}^*$ (\texttt{dE = 0.00} bits).
+\end{itemize}
+
+\section{Known Exponential Scaling Walls ($N \to 2N$)}
+
+As recorded in \texttt{AUDIT\_LEDGER.md}, five complexity walls govern scaling: (1)~dense truth-table \texttt{LEC} scales as $2^n$ ($n \le 10$ inputs; 32/64-bit datapaths require local window cuts + SAT \texttt{FRAIG}) and exact $\mathrm{GF}(2)$ ANF spans scale as $2^{k_{\mathrm{AND}}}$ ($n \le 6$); (2)~$\langle 3,3,3\rangle$ matrix multiplication ($621$ ternary parameters) exhibits rank-24/25 glassy traps requiring hybrid flip-graph moves; (3)~explicit $O(K!)$ Cramer inputs require \texttt{Meta-Simmy} Climb~1 past $K=5$; (4)~\texttt{Mathlib}-scale proofs require post-elaboration C++ kernel \texttt{Expr} DAGs; and (5)~flat \texttt{DFT\_64+} synthesis requires pairing with Climb~2 recursion.
+
+\section{\emph{Principia Ex Ignorantia}: First Bounded Peek From Peano Vacuum}
+
+Can an evolutionary process for mathematical ideas start in \textbf{total vacuum}---line~1 \texttt{prelude} in Lean~4.36.0 with zero \texttt{Init} imports, zero tactics, and only \texttt{PNat.zero}, \texttt{PNat.succ}, \texttt{PNat.rec}, and \texttt{MyEq}---and build native Machine Mathematics?
+
+\subsection{Exact Self-Delimiting Kernel Energy $E(\mathcal{T}; \Phi_k)$ and 3-Loop Halting}
+
+For a mined frontier $\Phi_k = \{\phi_1,\dots,\phi_M\}$ of constructively verified Peano equations (each carrying baseline vacuum proof $\pi_{m,\mathrm{vac}}$) and candidate Idea Ecosystem $\mathcal{T} = (\mathcal{D}, \mathcal{L})$ of definitions $\mathcal{D}$ and constructively proved lemmas $\mathcal{L}$, we evaluate the exact penalty-free Rissanen C++ kernel DAG length:
+\begin{equation}
+\begin{aligned}
+  E(\mathcal{T}; \Phi_k) \;=\;& \sum_{c_i \in \mathcal{D}} \Big[L^*(r_i+1) + L_{\mathrm{DAG}}(d_i \mid \Sigma_{i-1}) + \Pi_0(r_i)\Big]
+  + \sum_{\ell_j \in \mathcal{L}} L_{\mathrm{DAG}}(\psi_j, \pi_j \mid \Sigma_{\mathcal{D},\mathcal{L}_{<j}}) \\
+  &+ \lambda_{\mathrm{data}}\sum_{m=1}^M \Big[L_{\mathrm{DAG}}(\tilde{\phi}_m \mid \Sigma_{\mathcal{D}}) + L_{\mathrm{proof}}(\phi_m \mid \mathcal{T})\Big],
+\end{aligned}
+\end{equation}
+where $L_{\mathrm{proof}}(\phi_m \mid \mathcal{T}) = \min(L_{\mathrm{DAG}}(\pi_m^* \mid \mathcal{T}),\, L_{\mathrm{DAG}}(\pi_{m,\mathrm{vac}} \mid \Sigma_0))$. Recursion is governed by three nested stopping laws: Loop~1 Rissanen proof fuel; Loop~2 Conjecture~11.3 fixed-point saturation ($\Delta E = 0$); and Loop~3 Marginal Epistemic Yield $\rho_k = -\Delta L_{\mathrm{data}} / \Delta L(\mathcal{T})$ (\texttt{Signal~A}: Chaitin wall $\rho_k \le 1$; \texttt{Signal~B}: deductive saturation $\max \tau \le 0.5$; \texttt{Signal~C}: Type/Axiom-Lift bottleneck $\max \tau \gg 0$ with $\Delta L(\mathcal{T}) = 0$).
+
+\subsection{Empirical Results Across 36 Parallel Peano Universes (\texttt{peano\_sandbox})}
+
+We evolved $36$ isolated Parallel Universes ($\nu \in \{0.00, 0.50, 0.90\} \times \lambda_{\mathrm{data}} \in \{0.45, 1.00, 2.20\} \times \pi_0 \in \{\mathrm{Flat}, \mathrm{BinaryBias}\} \times 2$ seeds) with \textbf{Robbins--Monro (1951)}~\cite{robbins1951} adapting log-horizon ratios $\theta_r = \ln(H_{r+1}/H_r)$ toward $\alpha^* = 0.30$ during warmup before freezing stationary Detailed Balance. All \textbf{\texttt{1,485} emitted \texttt{prelude} declarations} passed Lean~4.36.0's C++ kernel in \textbf{\texttt{2.012\,s}} with \textbf{zero axioms} (\texttt{'u0\_thm38' does not depend on any axioms}), revealing three immediate phenomena (Table~\ref{tab:peano}):
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Spontaneous Emergence of Peano's 1889 Affine Semigroup \texttt{succ\_add}$(x,y) = x + y + 1$}: When \texttt{0 + x = x} congruence wrappers are left unpruned, \texttt{36/36 (100\%)} universes invent textbook $x + y$; when pruned by observational subterm-irreducibility (\texttt{39} genuine multi-step phenomena), \textbf{\texttt{15/36} universes (\texttt{11/12} Bourbaki universes) reject textbook $x + y$ in favor of $c_2(x,y) = x + y + 1$}, which absorbs both \texttt{p\_rec} and \texttt{PNat.succ} into a single binary kernel node---isomorphic to $(\mathbb{N}_{\ge 1}, +)$ of Peano's original 1889 \emph{Arithmetices Principia}! Blind grammar enumeration also synthesizes binary bit-shift $y\cdot 2^x$ in \texttt{7} DAG nodes (smaller than \texttt{mul} at \texttt{8} nodes).
+  \item \textbf{Self-Dual \texttt{TOI} Droplet ($\nu = 0.50$) + Robbins--Monro Wins}: Robbins--Monro acted bidirectionally---cooling over-coupled Gibbs swaps (\texttt{34.7\% $\to$ 23.9\%}) while boosting choked $\nu = 0.50$ Droplet swaps \textbf{$4.2\times$ (\texttt{3.3\% $\to$ 14.0\%})} across the nucleation barrier---allowing $\nu = 0.50$ to amputate \texttt{94.4\%} of bloated space and achieve the \textbf{lowest mean energy (\texttt{3,866.90} bits, \texttt{-104.5} bits below Gibbs)}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Thermodynamics of 36 Parallel Peano Universes in pure Lean~4.36.0 \texttt{prelude} vacuum (\texttt{1,485} kernel declarations, \texttt{0} axioms).}
+\label{tab:peano}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Curvature $\nu$} & \textbf{Regime} & \textbf{Droplet Alive} & \textbf{Swap Rate (Pre $\to$ Post Robbins)} & \textbf{Mean Final Energy $E$} \\
+\midrule
+$\nu = 0.00$ & Exponential \texttt{Gibbs} & \texttt{100.0\%} & \texttt{34.7\%} $\to$ \textbf{\texttt{23.9\%}} & \texttt{3,971.38} bits \\
+\textbf{$\nu = 0.50$} & \textbf{Self-Dual \texttt{TOI} Droplet} & \textbf{\texttt{5.6\%}} (\texttt{-94.4\%} bloat) & \texttt{3.3\%} $\to$ \textbf{\texttt{14.0\%}} ($4.2\times$ boost) & \textbf{\texttt{3,866.90} bits (\texttt{-104.5} vs.\ Gibbs)} \\
+$\nu = 0.90$ & Hard Cliff Droplet & \texttt{5.1\%} & \texttt{8.1\%} $\to$ \textbf{\texttt{11.7\%}} & \texttt{3,960.37} bits \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{thebibliography}{99}\small
+\bibitem{rissanen1983} J.~Rissanen, ``A universal prior for integers and estimation by minimum description length,'' \emph{Ann.\ Statist.}, \textbf{11}(2), 416--431, 1983.
+\bibitem{robbins1951} H.~Robbins and S.~Monro, ``A stochastic approximation method,'' \emph{Ann.\ Math.\ Statist.}, \textbf{22}(3), 400--407, 1951.
+\bibitem{robbins1956} H.~Robbins, ``An empirical Bayes approach to statistics,'' \emph{Proc.\ Third Berkeley Symp.\ Math.\ Statist.\ Probab.}, \textbf{1}, 157--163, 1956.
+\bibitem{rodriguez2003ignorance} C.~C.~Rodr\'iguez, ``Entropic priors for discrete probabilistic networks and for mixtures of Gaussians models,'' in \emph{Bayesian Inference and Maximum Entropy Methods}, AIP, 2003.
+\bibitem{rodriguez2016sim} C.~C.~Rodr\'iguez, ``\texttt{Sim}: Algebraic simplification via Rissanen universal code length and simulated annealing,'' \url{https://omega0.xyz/omega8008/Sim.pdf}, 2016.
+\bibitem{rodriguez2026droplet} C.~C.~Rodr\'iguez, ``The Theory of Ignorance: The Droplet,'' \texttt{arXiv:2603.13613}, \url{https://github.com/zeugirdoR/TOI-droplet}, March 2026.
+\bibitem{syed2021} S.~Syed, A.~Bouchard-C\^ot\'e, G.~Deligiannidis, and A.~Doucet, ``Non-reversible parallel tempering: a scalable highly parallel MCMC scheme,'' \emph{J.\ R.\ Stat.\ Soc.\ B}, \textbf{84}(2), 321--350, 2022.
+\bibitem{duhamel1984} P.~Duhamel and H.~Hollmann, ``Split radix FFT algorithm,'' \emph{Electron.\ Lett.}, \textbf{20}(1), 14--16, 1984; S.~Winograd, \emph{Math.\ Comp.}, \textbf{32}, 175--199, 1978.
+\bibitem{strassen1969} V.~Strassen, ``Gaussian elimination is not optimal,'' \emph{Numer.\ Math.}, \textbf{13}, 354--356, 1969.
+\bibitem{winograd1971} S.~Winograd, ``On multiplication of $2\times 2$ matrices,'' \emph{Linear Algebra Appl.}, \textbf{4}, 381--388, 1971.
+\bibitem{probert1976} R.~L.~Probert, ``On the additive complexity of matrix multiplication,'' \emph{SIAM J.\ Comput.}, \textbf{5}(2), 187--203, 1976.
+\bibitem{schonhage1971} A.~Sch\"onhage and V.~Strassen, ``Schnelle Multiplikation gro\ss er Zahlen,'' \emph{Computing}, \textbf{7}, 281--292, 1971.
+\bibitem{paterson1973} M.~S.~Paterson and L.~J.~Stockmeyer, ``On the number of nonscalar multiplications necessary to evaluate polynomials,'' \emph{SIAM J.\ Comput.}, \textbf{2}(1), 60--66, 1973.
+\bibitem{khrapchenko1971} V.~M.~Khrapchenko, ``Method of determining lower bounds for the complexity of $\Pi$-schemes,'' \emph{Math.\ Notes}, \textbf{10}, 474--479, 1971.
+\bibitem{boyar2010} J.~Boyar and R.~Peralta, ``A new combinational logic minimization technique with applications to cryptology,'' \emph{SEA}, LNCS 6049, 178--189, 2010.
+\bibitem{nielsen2016cello} A.~A.~K.~Nielsen \emph{et al.}, ``Genetic circuit design automation,'' \emph{Science}, \textbf{352}(6281), aac7341, 2016.
+\bibitem{kerr1963} R.~P.~Kerr, ``Gravitational field of a spinning mass as an example of algebraically special metrics,'' \emph{Phys.\ Rev.\ Lett.}, \textbf{11}, 237, 1963.
+\bibitem{carter1968} B.~Carter, ``Global structure of the Kerr family of gravitational fields,'' \emph{Phys.\ Rev.}, \textbf{174}, 1559, 1968.
+\bibitem{stanton1991} J.~F.~Stanton and J.~Gauss, ``Factorized coupled-cluster (\texttt{CCSD}) equations,'' \emph{J.\ Chem.\ Phys.}, \textbf{94}, 4334--4345, 1991.
+\bibitem{sernau2026grh} L.~Sernau \emph{et al.}, ``Formalization of the Generalized Riemann Hypothesis in Lean~4 (\texttt{grh-lean}),'' \url{https://github.com/lsernau/grh-lean}, November 2026.
+\end{thebibliography}
+
+\end{document}
