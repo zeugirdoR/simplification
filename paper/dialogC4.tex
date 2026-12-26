@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2.2em
+
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\braket}[2]{\langle #1 \,|\, #2 \rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\SL}{\mathrm{SL}}
+
+\title{\vspace{-1.9cm}\textbf{Dialog C4: The Hessian Metric in $1+d$}\\[6pt]
+\large A Cone over Parameter Space with a New Slice Metric;\\
+Never Flat for $d\ge2$; Minkowski Light Cones at a Paraboloid Horizon;\\
+Zero Scalar Curvature at the Centre exactly when $d=1+4\nu$}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Claude\thanks{Anthropic. Continuation of \texttt{Dialog~C3}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent One exchange that continues \texttt{Dialog~C3}~\cite{dialogC3}, which treated the Hessian metric of \texttt{Dialog~0} for one parameter and left the case of $d$ parameters open.
+
+For every $d$ and every survival margin $N$ the Hessian metric is a conformal factor times a cone over parameter space, $\nabla^2F_\nu=\frac{1-\nu}{\nu}\,\Phi\,(dS^2-S^2h)$ with $\Phi=N^{-1/(1-\nu)}$ and slice metric $h=\nabla^2\Phi/(4\nu\Phi)$. It has signature $(1,d)$ exactly where $\Phi$ is strictly convex. For $d\ge2$ it is never flat and never Ricci-flat: the flat cases of \texttt{Dialog~C3} exist only in $1+1$. Its light cones are those of Minkowski space exactly when the slice has constant curvature.
+
+For the Gaussian location model the slice is a paraboloid, positively curved, and the light cones are not those of Minkowski space. At a Droplet horizon the slice becomes hyperbolic with curvature $-\nu(1-\nu)^2/(2-\nu)$, and for the exactly solvable paraboloid margin the light cones are exactly those of the Minkowski forward cone, with a boost and $d-1$ null rotations as isometries. For a symmetric margin the scalar curvature at the centre is $d\,(4\nu-d+1)/(4(1-\nu)F)$. It vanishes exactly when $d=1+4\nu$, which at $\nu=\frac12$ is $d=3$; there the Einstein tensor is traceless.
+
+Section~\ref{sec:status} separates what is proved, what is only checked, and what is not claimed. Appendix~\ref{app:checks} lists the checks; the script has 62 and all pass.
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\newpage
+\hrule
+\medskip
+{\small\raggedright\emph{Status in one paragraph.} The propositions are proved here by short computations and confirmed by brute force: the curvature is computed numerically from the Hessian of $F_\nu$ itself in the coordinates $(t,\theta)$, without using the propositions. The conformal-change formulas and the criterion for conformal flatness are textbook material cited from memory. The reading of the relation $d=1+4\nu$ is not settled here; it is one scalar at one point. The user's request is quoted verbatim.\par}
+\medskip
+\hrule
+
+% ============================================================================
+\section{Exchange 1: The \texorpdfstring{$1+d$}{1+d} Hessian Case}\label{sec:ex1}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{work out the 1+d Hessian case}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} In $1+d$ the Hessian metric is never flat for $d\ge2$, for any margin and any $\nu$. What remains is its cone structure. That structure matches the Minkowski forward cone at a Droplet horizon, and does not for the Gaussian location model. One relation singles out a dimension: at $\nu=\frac12$ the scalar curvature at the centre vanishes exactly when $d=3$.}
+
+\subsection{Setup}\label{sec:setup}
+
+The object is the Massieu potential $F_\nu(t,\theta)=\nu\,(t\,N(\theta))^{1/\nu}$ on $(0,\infty)\times\Theta$, with $\Theta$ of dimension $d$, and its Hessian $g=\nabla^2F_\nu$. In \texttt{Dialog~0} the Hessian is covariant: the connection is $d_t\oplus\nabla_\theta$, with $\nabla_\theta$ the Levi-Civita connection of the Fisher metric. For a location model that connection is flat and the location coordinates are affine. As in \texttt{Dialog~C3} the sign convention makes $t$ timelike, so a Lorentzian $g$ has signature $(+,-,\dots,-)$. Products such as $dS^2$ and $dt\,dN$ are symmetric tensor products.
+
+\subsection{The structure of the metric}\label{sec:structure}
+
+\begin{proposition}[Structure in $1+d$]\label{prop:structure}
+Let $\nabla$ be any torsion-free connection on $\Theta$, extended by $d_t$, and let $N>0$. Put
+\[
+\Phi=N^{-1/(1-\nu)},\qquad S=2\nu\Bigl(\frac{t}{\Phi}\Bigr)^{1/(2\nu)} .
+\]
+Then
+\[
+\nabla^2F_\nu=\frac{1-\nu}{\nu}\Bigl[\Phi\,dS^2-\frac{S^2}{4\nu}\nabla^2\Phi\Bigr]=\frac{1-\nu}{\nu}\,\Phi\,\bigl(dS^2-S^2\,h\bigr),\qquad h=\frac{\nabla^2\Phi}{4\nu\,\Phi},\qquad F_\nu=\frac{\Phi\,S^2}{4\nu}.
+\]
+In terms of the margin, $h=W/(4\nu(1-\nu)^2N^2)$ with $W=(2-\nu)\,dN\,dN-(1-\nu)\,N\,\nabla^2N$. At $\nu=\frac12$: $F=t^2/(2\Phi)$, $S=t/\Phi$, and $\nabla^2F=\Phi\,dS^2-\frac12S^2\,\nabla^2\Phi$.
+\end{proposition}
+
+\begin{proof}
+Write $a=1/\nu$ and $M=N^{a}$, so $F=\nu t^{a}M$ and
+\begin{align*}
+\nabla^2F&=t^{a-2}\bigl[(a-1)M\,dt^2+2t\,dt\,dM+\nu t^2\,\nabla^2M\bigr]\\
+&=(a-1)\,t^{a}M\Bigl(\frac{dt}{t}+\frac{dM}{(a-1)M}\Bigr)^{2}-t^{a}\Bigl[\frac{dM^2}{(a-1)M}-\nu\nabla^2M\Bigr].
+\end{align*}
+Since $M^{1/(a-1)}=N^{1/(1-\nu)}=1/\Phi$, the first bracket is $d\ln(t/\Phi)=2\nu\,dS/S$. With $S^2=4\nu^2t^{a}\Phi^{-a}$ and $M\Phi^{a}=\Phi$, the first term is $(a-1)\Phi\,dS^2$. For the second, $M=\Phi^{-(a-1)}$ gives $dM^2/((a-1)M)=(a-1)\Phi^{-a-1}d\Phi^2$ and $\nu\nabla^2M=-\nu(a-1)\Phi^{-a}\nabla^2\Phi+(a-1)\Phi^{-a-1}d\Phi^2$, so the bracket is $(1-\nu)\Phi^{-a}\nabla^2\Phi$ and the term is $-(1-\nu)S^2\nabla^2\Phi/(4\nu^2)$. The formula for $F$ is $\nu t^{a}\Phi^{1-a}=\nu(t/\Phi)^{a}\Phi$. The formula for $W$ follows from $\nabla^2(N^{-p})/N^{-p}=p(p+1)dN^2/N^2-p\nabla^2N/N$ with $p=1/(1-\nu)$. Only the Leibniz and chain rules for $\nabla d$ were used, so the connection is arbitrary.
+\end{proof}
+
+The bracket $dS^2-S^2h$ is a cone over the $d$-dimensional space $(\Theta,h)$. Five consequences hold for every margin.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Signature.} $g$ has signature $(1,d)$ exactly where $\nabla^2\Phi$ is positive definite. The condition is that $N^{-1/(1-\nu)}$ be strictly convex. It is weaker than the condition $-\nabla^2N\succ0$ of \texttt{Dialog~0}, which is sufficient and not necessary.
+  \item \textbf{Light cones.} The null cones of $g$ are those of the cone $dS^2-S^2h$. With $S=e^{\tau}$ the cone is $e^{2\tau}(d\tau^2-h)$, so a light ray is a geodesic of $h$ traversed at unit speed in $\tau=\ln S$. The slice $(\Theta,h)$ plays the part of the velocity space.
+  \item \textbf{The slice is not the Fisher metric.} At the centre of $N=1-\beta\nu D$, where $D\approx\frac12g_{\text{Fisher}}$, one finds $h=\frac{\gamma}{4}\,g_{\text{Fisher}}$ with $\gamma=\beta/(1-\nu)$. Away from the centre $h$ and the Fisher metric differ.
+  \item \textbf{The dilation is exact.} $t\mapsto\lambda t$ sends $S$ to $\lambda^{1/(2\nu)}S$ and $g$ to $\lambda^{1/\nu}g$, in every dimension.
+  \item \textbf{Symmetries of the margin are isometries.} A map of $\Theta$ that preserves $\nabla$ and $N$ preserves $g$.
+\end{itemize}
+
+\subsection{It is never flat for \texorpdfstring{$d\ge2$}{d >= 2}}\label{sec:neverflat}
+
+\begin{proposition}[Curvature in $1+d$]\label{prop:curv}
+Let $d\ge2$, let $h$ be positive definite, and let $\omega=\frac12\ln\Phi$. In the coordinates $(S,\theta)$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1.5pt]
+  \item $\operatorname{Ric}(\partial_S,\partial_i)=(d-1)\,\partial_i\omega/S$. So $g$ is not Ricci-flat, and not flat, unless $N$ is constant.
+  \item The scalar curvature is
+  \[
+  R=\frac{2d\,\Delta_h\omega+d(d-1)\bigl(|d\omega|_h^2-1\bigr)-R_h}{4(1-\nu)\,F_\nu},
+  \]
+  where $\Delta_h$, $|\cdot|_h$ and $R_h$ are the Laplacian, norm and scalar curvature of the slice. The formula also holds for $d=1$ with $R_h=0$.
+  \item $g$ is conformally flat exactly when $h$ has constant sectional curvature.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $g=e^{2\tilde\omega}\hat g$ with $\hat g=dS^2-S^2h$ and $\tilde\omega=\omega+\text{const}$. In dimension $n=d+1\ge3$ let $P=\frac{1}{n-2}\bigl(\operatorname{Ric}-\frac{R}{2(n-1)}g\bigr)$ be the Schouten tensor. Under a conformal change~\cite{besse1987}
+\[
+P_g=P_{\hat g}-\hat\nabla d\omega+d\omega\,d\omega-\tfrac12|d\omega|^2_{\hat g}\,\hat g .
+\]
+For the cone, $\hat\Gamma^k_{Si}=\delta^k_i/S$, $\widehat{\operatorname{Ric}}(\partial_S,\cdot)=0$, $\widehat{\operatorname{Ric}}_{ij}=(\operatorname{Ric}_h)_{ij}+(d-1)h_{ij}$ and $\hat R=-(R_h+d(d-1))/S^2$. (a) Since $\omega$ does not depend on $S$, the only term with an $(S,i)$ component is $-\hat\nabla d\omega(\partial_S,\partial_i)=\partial_i\omega/S$, and $\operatorname{Ric}=(n-2)P+(\operatorname{tr}P)\,g$ with $g(\partial_S,\partial_i)=0$. (b) $R_g=e^{-2\tilde\omega}\bigl[\hat R-2(n-1)\hat\Box\omega-(n-2)(n-1)|d\omega|^2_{\hat g}\bigr]$ with $\hat\Box\omega=-\Delta_h\omega/S^2$, $|d\omega|^2_{\hat g}=-|d\omega|_h^2/S^2$, and $e^{2\tilde\omega}S^2=\frac{1-\nu}{\nu}\Phi S^2=4(1-\nu)F_\nu$. (c) The cone is $e^{2\tau}(d\tau^2-h)$, conformal to a product of a line with $(\Theta,h)$, and such a product is conformally flat exactly when the factor has constant curvature; I cite this from memory.
+\end{proof}
+
+In $1+1$ the mixed Ricci component carries the factor $d-1=0$, which is why \texttt{Dialog~C3} found flat cases there. They do not survive in higher dimension. What can survive is conformal flatness, by (c): the light cones are locally those of Minkowski space exactly when the slice has constant curvature. The size of the curvature is set by $1/F_\nu$ in (b), so it is large wherever the potential is small.
+
+\subsection{The centre, and the relation \texorpdfstring{$d=1+4\nu$}{d = 1 + 4 nu}}\label{sec:centre}
+
+\begin{proposition}[The centre of a symmetric margin]\label{prop:centre}
+Let $\nabla$ be flat. Let $\theta_0$ be a critical point of $\Phi$ with $\nabla^2\Phi\succ0$ at which the third derivatives of $\Phi$ vanish, as they do when the margin is even about $\theta_0$. Then at $\theta_0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1.5pt]
+  \item the slice $h$ has sectional curvature $4\nu$ in every plane;
+  \item $\operatorname{Ric}(\partial_S,\partial_S)=2\nu d/S^2$, $\;\operatorname{Ric}(\partial_S,\partial_i)=0$, $\;\operatorname{Ric}_{ij}=(d-1-2\nu)\,h_{ij}$;
+  \item $R=\dfrac{d\,(4\nu-d+1)}{4(1-\nu)\,F_\nu}$, which vanishes exactly when $d=1+4\nu$;
+  \item in an orthonormal frame the Einstein tensor $G=\operatorname{Ric}-\frac12Rg$ is diagonal with
+  \[
+  \rho=G(e_0,e_0)=\frac{d(d-1)}{8(1-\nu)F_\nu},\qquad p=G(e_i,e_i)=\frac{(d-1)(4\nu+2-d)}{8(1-\nu)F_\nu},\qquad\frac{p}{\rho}=\frac{4\nu+2-d}{d}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $4\nu h=\nabla^2\Phi/\Phi=e^{2u}\,\nabla^2\Phi$ with $u=-\frac12\ln\Phi$. The curvature of a Hessian metric $\nabla^2\Phi$ in affine coordinates is quadratic in the third derivatives of $\Phi$~\cite{shima2007}, so it vanishes at $\theta_0$. There $du=0$ and $\nabla^2u=-\nabla^2\Phi/(2\Phi)$, and a conformal change with $du=0$ gives $K=e^{-2u}\bigl(0-\nabla^2u(e_1,e_1)-\nabla^2u(e_2,e_2)\bigr)=\Phi\cdot\frac{1}{\Phi}=1$ for $e_1,e_2$ orthonormal in $\nabla^2\Phi$. So $4\nu h$ has curvature $1$. (b) At $\theta_0$, $d\omega=0$ and $\hat\nabla d\omega=\nabla^2\omega=2\nu h$ on the slice. By (a), $\widehat{\operatorname{Ric}}_{ij}=(d-1)(4\nu+1)h_{ij}$ and $\hat R=-d(d-1)(4\nu+1)/S^2$, so $P_{\hat g}$ has components $(4\nu+1)/(2S^2)$ and $\frac12(4\nu+1)h_{ij}$, and $P_g$ has components $(4\nu+1)/(2S^2)$ and $\frac12h_{ij}$. Then $\operatorname{Ric}=(d-1)P+(\operatorname{tr}P)g$. (c) and (d) follow by taking traces, with $\frac{1-\nu}{\nu}\Phi S^2=4(1-\nu)F_\nu$.
+\end{proof}
+
+Three remarks. First, the sign in (a) is positive. A flat cone needs a slice of curvature $-1$, the velocity space of special relativity; at the centre of every symmetric model the slice of the Hessian metric curves the other way. Second, the Ricci tensor in (b) is not zero for any $d$ and $\nu$, in agreement with Proposition~\ref{prop:curv}. Third, the relation in (c): with $\nu=\frac12$, the value \texttt{Dialog~0} fixes by symmetry, the scalar curvature at the centre vanishes exactly for $d=3$, and then $p=\rho/3$ in (d), the equation of state of radiation. For $d=3$ and general $\nu$ the ratio is $p/\rho=(4\nu-1)/3$. This is one scalar at one point. Away from the centre $R\ne0$ (Section~\ref{sec:gauss}), and I do not claim to know whether the relation means anything.
+
+A margin with nonzero third derivatives at $\theta_0$ does not give $4\nu$: a skewed example gives $1.48$ against $4\nu=2$ (Appendix~\ref{app:checks}).
+
+\newpage
+\subsection{Gaussian location in \texorpdfstring{$d$}{d} dimensions}\label{sec:gauss}
+
+Let $p_\theta=N(\theta,\sigma^2I_d)$, $x=(\theta-\theta_0)/\sigma\in\R^d$ and $r=|x|$. As in \texttt{Dialog~C3}, $N=1-\gamma(1-H)$ with $H=e^{-\nu(1-\nu)r^2/2}$.
+
+\begin{proposition}[Gaussian location]\label{prop:gauss}
+For this model:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1.5pt]
+  \item The metric has signature $(1,d)$ on the whole support of the Droplet if and only if $\gamma\ge1$. For $\gamma<1$ the signature is lost beyond a finite radius.
+  \item For $\gamma=1$: $\Phi=e^{\nu r^2/2}$ and $h=\frac14\bigl(|dx|^2+\nu\,(x\cdot dx)^2\bigr)$. This is one quarter of the metric of the paraboloid $z=\frac{\sqrt\nu}{2}|x|^2$ in $\R^{d+1}$. Its sectional curvatures are $4\nu/(1+\nu r^2)^2$ in planes containing the radial direction and $4\nu/(1+\nu r^2)$ in planes orthogonal to it.
+  \item For $\gamma=1$, with $q=\nu r^2$ and $F_\nu=\nu\,t^{1/\nu}e^{-(1-\nu)r^2/2}$,
+  \[
+  R=\frac{d(4\nu-d+1)+(d-1)\bigl(\nu(d+8)-2d\bigr)\,q+d(d-1)(\nu-1)\,q^2}{4(1-\nu)\,(1+q)^2\,F_\nu}.
+  \]
+  At $d=3$, $\nu=\frac12$: $\;R=-\dfrac{r^2(2+3r^2)\,e^{r^2/4}}{(2+r^2)^2\,t^2}$. At $d=1$, $\nu=\frac12$ it is the formula of \texttt{Dialog~C3}.
+  \item For $d\ge2$ and $\gamma=1$ the metric is not conformally flat: its light cones are not those of Minkowski space.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For radial $\Phi$, $\nabla^2\Phi=\Phi''dr^2+(\Phi'/r)\,r^2d\Omega^2$, positive definite exactly when $\Phi'>0$ and $\Phi''>0$. $\Phi'>0$ because $N'<0$. $\Phi''>0$ is $(2-\nu)N'^2>(1-\nu)NN''$. With $c=\nu(1-\nu)/2$, $N'=-2c\gamma rH$ and $N''=2c\gamma H(2cr^2-1)$, this is $(2-\nu)\,2c\gamma r^2H>(1-\nu)N(2cr^2-1)$. If $\gamma\ge1$ then $N\le\gamma H$; the right side is nonpositive when $2cr^2\le1$ and otherwise at most $(1-\nu)\gamma H\,2cr^2$, smaller than the left. If $\gamma<1$ then as $r\to\infty$ the left side tends to $0$ and the right side to infinity. (b) $N^{-1/(1-\nu)}=e^{\nu r^2/2}$ and $\partial_i\partial_j\Phi=(\nu\delta_{ij}+\nu^2x_ix_j)\Phi$; on the graph $z=\frac{\sqrt\nu}{2}|x|^2$, $dz=\sqrt\nu\,x\cdot dx$. The principal curvatures of the paraboloid are $\sqrt\nu/(1+\nu r^2)^{3/2}$ and $\sqrt\nu/(1+\nu r^2)^{1/2}$, and the factor $\frac14$ multiplies curvatures by $4$. (c) Proposition~\ref{prop:curv}(b) with $\omega=\nu r^2/4$: $|d\omega|_h^2=\nu q/(1+q)$, $\Delta_h\omega=2\nu(d+(d-1)q)/(1+q)^2$, $R_h=4\nu(d-1)(d+(d-2)q)/(1+q)^2$. (d) The two curvatures in (b) differ for $r>0$; apply Proposition~\ref{prop:curv}(c).
+\end{proof}
+
+Part (a) connects two things. The value $\gamma=1$ is the threshold $\beta=1-\nu$ of \texttt{Dialog~0}, below which the Droplet has no horizon. It is also exactly the value below which the Hessian metric stops being Lorentzian at a finite radius: $r=4.40$ at $\gamma=0.8$, $\nu=\frac12$.
+
+The isometries of the Gaussian metric that I can exhibit are the rotations of $x$, together with the dilation as a homothety. A boost would need a Killing field of the slice along which $\ln\Phi$ changes at a constant nonzero rate; the paraboloid has only rotations, and they preserve $\Phi$. I did not prove that $g$ has no other Killing vectors.
+
+\subsection{The horizon, and the paraboloid margin}\label{sec:horizon}
+
+In $1+1$ the model of a horizon was the linear margin. In $1+d$ a linear margin gives a degenerate metric, because $\nabla^2\Phi$ then has rank one. The model of a horizon is a margin that is linear across the horizon and curved along it.
+
+\begin{proposition}[The paraboloid margin]\label{prop:parab}
+Let $\Theta=\{(z,w):w\in\R^{d-1},\;u=z-\frac12|w|^2>0\}$ and $N=u^{\,m(1-\nu)}$ with $m>0$, so $\Phi=u^{-m}$. Put $\lambda=m(m+1)/\nu$, $y=\sqrt u$ and $\tilde w=w/(2\sqrt{m+1})$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1.5pt]
+  \item $h=\dfrac{1}{4\nu}\Bigl[m(m+1)\dfrac{du^2}{u^2}+m\dfrac{|dw|^2}{u}\Bigr]=\lambda\,\dfrac{dy^2+|d\tilde w|^2}{y^2}$: hyperbolic space of curvature $-1/\lambda$.
+  \item With $s=S^{1/\sqrt\lambda}$, $X^+=s/y$, $X^-=s\,(y^2+|\tilde w|^2)/y$ and $X_\perp=s\,\tilde w/y$,
+  \[
+  \nabla^2F_\nu=\frac{1-\nu}{\nu}\,\lambda\,\Phi\,s^{2\sqrt\lambda-2}\,\bigl(dX^+dX^--|dX_\perp|^2\bigr),\qquad X^+X^--|X_\perp|^2=s^2 .
+  \]
+  The image is the interior of the forward light cone of $(1+d)$-dimensional Minkowski space.
+  \item The following affine maps preserve $F_\nu$ and are isometries: the null rotations $w\mapsto w+a$, $z\mapsto z+a\cdot w+\frac12|a|^2$; the rotations of $w$; and the boost $(t,z,w)\mapsto(\mu^{-2m(1-\nu)}t,\,\mu^2z,\,\mu w)$, which keeps $tN$ fixed.
+  \item $R=\dfrac{d(d-1)}{4(1-\nu)F_\nu}\Bigl[\dfrac{\nu(m+1)}{m}-1\Bigr]$.
+\end{enumerate}
+For the quadratic margin $N=z-\frac12|w|^2$, that is $m=1/(1-\nu)$, the slice has curvature $-\nu(1-\nu)^2/(2-\nu)$, which is $-\frac1{12}$ at $\nu=\frac12$, and $R=-d(d-1)(1-\nu)/(4F_\nu)$.
+\end{proposition}
+
+\begin{proof}
+(a) $du=dz-w\cdot dw$ and $\nabla^2u=-|dw|^2$, so with $\psi=\ln\Phi=-m\ln u$, $\nabla^2\Phi/\Phi=\nabla^2\psi+d\psi^2=m(du^2/u^2+|dw|^2/u)+m^2du^2/u^2$; then $du/u=2\,dy/y$. (b) The cone over $\lambda h_1$, with $h_1$ of curvature $-1$, is $dS^2-\lambda S^2h_1=\lambda s^{2\sqrt\lambda-2}(ds^2-s^2h_1)$, and $ds^2-s^2h_1$ is the Minkowski metric in Milne coordinates; $X^\pm,X_\perp$ are the half-space coordinates of the unit hyperboloid times $s$. (c) Each map preserves $u$ or rescales it by $\mu^2$, and $F_\nu$ depends on $tN$ alone. (d) Proposition~\ref{prop:curv}(b) with $\omega=-m\ln y$: $|d\omega|_h^2=m^2/\lambda$, $\Delta_h\omega=m(d-1)/\lambda$, $R_h=-d(d-1)/\lambda$.
+\end{proof}
+
+This is the $1+d$ version of the linear margin of \texttt{Dialog~C3}. Four things can be read off.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{The light cones are Minkowski's.} By (b) the metric is a conformal factor times the Minkowski metric on the whole forward cone.
+  \item \textbf{There is a boost.} It is the same flow as in $1+1$: scale the mass up and the margin down, keeping the surviving density $tN$ fixed. With the null rotations and the rotations of $w$ it generates the group that fixes a null direction. In $1+3$ that is four Killing vectors, the same number as for the Bisognano--Wichmann wedge, but it is a different group: here the boost rescales the null rotations, and in the wedge it commutes with the transverse translations.
+  \item \textbf{It is still curved.} By (d), $R\ne0$ unless $m=\nu/(1-\nu)$, and by Proposition~\ref{prop:curv}(a) the Ricci tensor is never zero. For the quadratic margin $R=-d(d-1)(1-\nu)/(4F_\nu)$ diverges at the horizon, like $N^{-1/\nu}$. In $1+1$ this leading term carries the factor $d-1=0$, which is why \texttt{Dialog~C3} found the weaker divergence $1/N$.
+  \item \textbf{The slice curvature is not $-1$.} It is $-\nu(1-\nu)^2/(2-\nu)$, never larger than $0.091$ in size. The cone over it is conformally flat, not flat.
+\end{itemize}
+
+\textbf{Every convex horizon looks like this.} Let a margin vanish on a hypersurface with $dN\ne0$ that is strictly convex seen from inside. At a point of it, affine coordinates can be chosen so that $N=a\,(z-\frac12|w|^2)$ plus higher-order terms. To leading order the margin is the quadratic paraboloid margin. For the Gaussian Droplet this was checked: for $\gamma>1$ both sectional curvatures of the slice run from $+4\nu$ at the centre to $-\nu(1-\nu)^2/(2-\nu)$ at the horizon, changing sign in between, and $R\,F_\nu\to-d(d-1)(1-\nu)/4$. I did not prove the general statement beyond this leading-order argument.
+
+\begin{remark}[A margin with a spherical slice]\label{rem:sphere}
+For $N=(R_0^2+r^2)^{-(1-\nu)/2}$, a margin with a power-law tail and no horizon, $\Phi=\sqrt{R_0^2+r^2}$ and $h$ is $\frac{1}{4\nu}$ times the round unit sphere in gnomonic coordinates. The slice has curvature $4\nu$ everywhere, the metric is conformally flat, and $R=\bigl[d(4\nu-d+1)+\nu d(d+3)\,r^2/R_0^2\bigr]/(4(1-\nu)F_\nu)$.
+\end{remark}
+
+\subsection{Summary in \texorpdfstring{$1+3$}{1+3}}\label{sec:summary}
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Margin} & \textbf{Slice $h$} & \textbf{Light cones} \\
+\midrule
+Gaussian location, $\gamma=1$ & paraboloid; curvatures $4\nu/(1+\nu r^2)$ and $4\nu/(1+\nu r^2)^2$ & not Minkowski's: Weyl tensor nonzero away from the centre \\
+$N=(R_0^2+r^2)^{-(1-\nu)/2}$ & round sphere, curvature $4\nu$ & locally Minkowski's \\
+$N=z-\frac12|w|^2$ & hyperbolic space, curvature $-\nu(1-\nu)^2/(2-\nu)$ & exactly those of the Minkowski forward cone \\
+Gaussian Droplet, $\gamma>1$ & from $+4\nu$ at the centre to $-\nu(1-\nu)^2/(2-\nu)$ at the horizon & Minkowski's only in the limit at the horizon \\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+\textbf{Against Bisognano--Wichmann.} The verdict of \texttt{Dialog~C3} stands and is stronger. Flatness is impossible in $1+d$ for $d\ge2$. For the Gaussian location model even the light cones are not those of Minkowski space, and there is no boost. A boost appears only at a horizon, in the paraboloid margin, and the horizon is a curvature singularity. The dilation in $t$ remains the one exact symmetry in every dimension, which is the forward-cone picture of \texttt{Dialog~C3}~\cite{buchholz1978}, not the wedge picture~\cite{bisognano1975}.
+
+\textbf{What this says about $1+3$.}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item The signature is $(1,d)$ for every $d$; nothing in it prefers $d=3$. It holds on the whole support exactly from the threshold $\gamma=1$ upward.
+  \item The Hessian rule does not produce Minkowski space in any dimension above $1+1$. The flat cone of \texttt{Dialog~0} comes from the Eguchi rule over a slice of curvature $-1$, which is a different metric from the Hessian of $F_\nu$.
+  \item The one place where a dimension is singled out is Proposition~\ref{prop:centre}(c): $d=1+4\nu$, hence $d=3$ at $\nu=\frac12$. It is an exact statement and it is new here. It is also a single scalar at a single point, and it should be weighed as that.
+\end{itemize}
+
+% ============================================================================
+\section{Status of the Claims}\label{sec:status}
+% ============================================================================
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Status} & \textbf{Items} \\
+\midrule
+Proved here and confirmed by brute force & Propositions~\ref{prop:structure}, \ref{prop:curv}(a),(b), \ref{prop:centre}, \ref{prop:gauss}(a)--(c), \ref{prop:parab}; Remark~\ref{rem:sphere} \\
+Rests on a cited criterion, confirmed numerically in $1+3$ & Proposition~\ref{prop:curv}(c) and Proposition~\ref{prop:gauss}(d): the Weyl tensor was computed and is nonzero for the Gaussian and for $N=1-r^2/3$, zero for the paraboloid and sphere margins \\
+Checked on one family, not proved in general & That every strictly convex horizon has the paraboloid margin as its limit \\
+Cited from memory & The conformal-change formulas; the criterion for conformal flatness of a product; the curvature of a Hessian metric; Bisognano--Wichmann; the forward-cone theorem \\
+Not claimed & That $d=1+4\nu$ explains the dimension of space; that the Gaussian metric has no Killing vectors beyond rotations; anything about models with a curved Fisher metric beyond Proposition~\ref{prop:structure} \\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+\textbf{Corrections to earlier dialogs.}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \texttt{Dialog~C3}, Section~1.7, said that the Hessian metric depends on the affine coordinate chosen for $\theta$. That was wrong as a description of \texttt{Dialog~0}, whose Hessian is covariant, built on the Levi-Civita connection of the Fisher metric. For Gaussian location the coordinate used there is the affine coordinate of that connection, so the results of \texttt{Dialog~C3} stand.
+  \item \texttt{Dialog~C3} listed the $1+d$ Hessian as not analysed, and \texttt{Dialog~C1} listed the $d$-dimensional statement of \texttt{Dialog~0} as not examined. Both are done here. The condition $-\nabla^2N\succ0$ of \texttt{Dialog~0} is sufficient; the exact condition is that $N^{-1/(1-\nu)}$ be strictly convex.
+  \item The terminal answer said the signature holds for $\gamma\ge1$ ``in the cases I tested''. It is now proved (Proposition~\ref{prop:gauss}(a)). Proposition~\ref{prop:centre}(b),(d) for general $d$ and $\nu$, the anisotropic case of (a), the explicit Minkowski chart, and the check with a curved connection were added on writing up.
+\end{itemize}
+
+% ============================================================================
+\appendix
+\section{What Was and Was Not Checked}\label{app:checks}
+% ============================================================================
+
+The script \texttt{dialogC4\_checks.py}, next to this file, reproduces every item in the first list (NumPy 1.26, SymPy 1.13, mpmath). It runs in about twenty seconds and reports 62 checks, all passing. Curvatures are computed by brute force: the Hessian of $F_\nu$ in the coordinates $(t,x)$ and its first and second derivatives are evaluated at a point, and the Riemann, Ricci and Weyl tensors are assembled numerically. The propositions are not used in that computation.
+
+\textbf{Checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Proposition~\ref{prop:structure}: symbolically for an arbitrary function $\Phi$ of three variables at $\nu=\frac12$; numerically for a non-radial $\Phi$ at $\nu=0.3$ and $0.7$, including $F=\Phi S^2/(4\nu)$ and the formula for $W$; and with the Fisher Levi-Civita Hessian on the Gaussian $(\mu,\sigma)$ half-plane at $\nu=0.5$ and $0.3$.
+  \item Signature: eigenvalue signs $(1,2)$ and $(1,3)$ for the Gaussian far from the centre; $\Phi''>0$ on the whole support for $(\gamma,\nu)=(1,0.5),(2,0.5),(1.2,0.3),(5,0.7)$; loss of signature at $r=4.397$, $3.272$, $5.815$ for $(\gamma,\nu)=(0.8,0.5),(0.5,0.5),(0.95,0.3)$.
+  \item Proposition~\ref{prop:curv}(a): the mixed Ricci component against $(d-1)\partial_i\ln\Phi/(2S)$ for $(d,\nu)=(2,0.5),(3,0.5),(3,0.3),(2,0.25),(3,0.75)$.
+  \item Proposition~\ref{prop:centre}: curvature $4\nu$ at the centre for a radial $\Phi$ with three free coefficients (symbolic limit) and for an anisotropic even $\Phi$ in three planes; the skewed counterexample $1.48$; the Ricci components at the centre for the Gaussian and a Droplet; $p/\rho$ and $R$ at the centre for a Droplet, the sphere margin and a quadratic margin; $R=-3\times10^{-13}$ at the centre for $d=3$, $\nu=\frac12$, with $p/\rho=0.333333$.
+  \item Proposition~\ref{prop:gauss}: $h_{ij}=(\delta_{ij}+\nu x_ix_j)/4$ symbolically; the two sectional curvatures at $r=1.1$ for $\nu=0.5,0.3$; the closed form for $R$ against brute force for $d=1,2,3$ and four values of $\nu$; Weyl squared $0.195$ at $r=1.118$ and $5\times10^{-25}$ at the centre.
+  \item Proposition~\ref{prop:parab}: all sectional curvatures $-\nu/(m(m+1))$ and the closed form for $R$ at $(\nu,m)=(0.5,2),(0.3,0.75),(0.7,3.33)$; Weyl squared zero at two of them; the Minkowski chart at $(0.5,2)$ and $(0.3,0.75)$; invariance of $u$ and of $F$ under the maps in (c).
+  \item The Gaussian Droplet near its horizon: both sectional curvatures within $10^{-6}$ of $-\nu(1-\nu)^2/(2-\nu)$ at $r_H(1-10^{-9})$ for $(\gamma,\nu)=(2,0.5),(1.5,0.3)$; $R\,F=-0.75008$ at $r_H(1-10^{-3})$ against the limit $-0.75$ for $d=3$, $\nu=\frac12$.
+  \item Remark~\ref{rem:sphere}: curvature $4\nu$ and the closed form for $R$ for $(d,\nu)=(3,0.5),(2,0.3)$; Weyl squared zero.
+\end{enumerate}
+
+\textbf{Not checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Every cited theorem and bibliographic detail is from memory. The conformal-change formulas are from memory too; their consequences here were confirmed numerically.
+  \item The general statement that a strictly convex horizon has the paraboloid margin as its limit.
+  \item Whether the Gaussian metric has Killing vectors other than the rotations.
+  \item Models whose Fisher metric is curved. Only the structure identity was checked there. The Gaussian location-scale family, whose Fisher metric is hyperbolic, was not worked out; Proposition~\ref{prop:centre} assumes a flat connection.
+  \item Whether the relation $d=1+4\nu$ has any counterpart in the Lean files or in the Tier-2 arguments of \texttt{Dialog~C1}.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{besse1987}
+A.\ L.\ Besse,
+\emph{Einstein Manifolds},
+Springer, 1987.
+
+\bibitem{bisognano1975}
+J.\ J.\ Bisognano and E.\ H.\ Wichmann,
+``On the duality condition for a Hermitian scalar field,''
+\emph{Journal of Mathematical Physics} \textbf{16}, 985--1007 (1975).
+
+\bibitem{buchholz1978}
+D.\ Buchholz,
+``On the structure of local quantum fields with non-trivial interaction,''
+in \emph{Proceedings of the International Conference on Operator Algebras, Ideals and their Applications in Theoretical Physics} (Leipzig, 1977), Teubner, 1978, pp.\ 146--153.
+
+\bibitem{dialogC3}
+C.\ C.\ Rodr\'iguez and Claude,
+\emph{Dialog~C3: The Hessian Metric against Bisognano--Wichmann, and a Primer on Modular Flows and Modular Forms},
+December 26, 2026; with \emph{Dialog~C1}, \emph{Dialog~C2} (same authors) and \emph{Dialog~0}, \emph{Dialog~01} (C.\ C.\ Rodr\'iguez and Antigravity, December 22--25, 2026).
+
+\bibitem{shima2007}
+H.\ Shima,
+\emph{The Geometry of Hessian Structures},
+World Scientific, 2007.
+
+\end{thebibliography}
+
+\end{document}
