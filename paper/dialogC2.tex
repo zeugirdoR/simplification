@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2.2em
+
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 \,|\, #2 \rangle}
+\newcommand{\sand}[3]{\langle #1 \,|\, #2 \,|\, #3 \rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+
+\title{\textbf{Dialog C2: Epistemic Time, Modular Time,\\ and the Critical Line $\delta = \tfrac12 + is$}\\[6pt]
+\large The Complex Affinity $\int p^{z}q^{1-z}$; $\ln t$ as the Conjugate of Physical Time;\\
+Many-Fingered Time from Locality;\\
+$2\xi(z)$ as the Affinity of a Symmetric Two-Hypothesis Experiment}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Claude\thanks{Anthropic. Continuation of \texttt{Dialog~C1}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Two exchanges that continue \texttt{Dialog~C1}~\cite{dialogC1}.
+
+\textbf{Exchange~1} (Section~\ref{sec:ex1}) asks whether epistemic time is the thread from the Theory of Ignorance to standard GR and QFT, or whether a many-fingered time and a Hestenes phase are needed. The view given: epistemic time is one half of the thread. Let the Neveu exponent go complex in the affinity, $F(z)=\int p^{z}q^{1-z}$. The real axis $z=\delta$ is the pairing the theory is built on. The imaginary axis $z=is$ is the flow that standard physics identifies with time. The mass $t$ of an unnormalized measure enters as the phase $e^{is\ln t}$, so $\ln t$ is the Fourier partner of that time. Many-fingered time comes for free from locality. For classical, commutative inference the flow moves no observable, so a clock needs non-commuting observables.
+
+\textbf{Exchange~2} (Section~\ref{sec:ex2}) asks whether $\delta=\frac12+is$ is the Riemann Hypothesis. The correspondence is exact: for an explicit symmetric experiment $(P,Q)$ on $(0,\infty)$, $\int p^{z}q^{1-z} = 2\xi(z)$, the completed zeta function. The functional equation is the symmetry $P\leftrightarrow Q$; the critical line is the self-dual line, the only one on which the scaling group acts unitarily; and RH says that this affinity vanishes only on that line. This is a restatement of RH, not a proof: a three-outcome symmetric experiment already has zeros off the line.
+
+Section~\ref{sec:status} separates what is proved here, what is cited from memory, and what is conjecture. Appendix~\ref{app:checks} lists what was and was not checked.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\bigskip
+\hrule
+\medskip
+{\small\raggedright\emph{Status in one paragraph.} The propositions below are elementary and are proved or checked here. The theorems of operator algebras and number theory that give them their meaning (Tomita--Takesaki, Bisognano--Wichmann, Connes--Rovelli, Borchers, Wiesbrock, Bost--Connes, P\'olya, de Bruijn--Newman, Rodgers--Tao, Biane--Pitman--Yor) are cited from memory and were not checked against the sources. Reading the elementary facts as a bridge from the Theory of Ignorance to physics is conjecture. The user's questions are quoted verbatim.\par}
+\medskip
+\hrule
+
+% ============================================================================
+\section{Exchange 1: Is Epistemic Time the Thread to GR and QFT?}\label{sec:ex1}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{let's talk a bit more about this epistemic spacetime $1+n$ inherent in any inference problem. I want to hear your view on the following: In current physical theory it all hapens in $1+3$ spacetime and we (with the phycics hat on) say that's all there is. If it is not an event in spacetime it does not exist. I call this physical chauvenism and it is clearly WRONG! The Theory itself, Probability, math, QM or QFT or the story of Santa Clause are debatable ``in'' $1+3$ spacetime they are all however in hypothesis space. Can we somehow show that the thread to standard GR/QFT is this Epistemic Time? Or do we need kind of many fingered Time e.g.\ GA vol a la Hestenes in the phase exonent etc\dots\ I am looking for the TOE from TOI at least starting the conversation\dots}
+\end{quote}
+
+\subsection*{Claude}
+
+\statusbox[shadewin]{\textbf{View.} Epistemic time is not itself the thread to GR and QFT, but it is one half of it. The other half is the phase, and it is the imaginary direction of the exponent $\delta$ the theory already uses. Many-fingered time is needed, and it comes for free from locality.}
+
+\subsection{On physical chauvinism}
+
+I agree with the direction, but physics is less chauvinist than the charge says. An $N$-particle wavefunction lives in $3N$ dimensions. Gauge fields live in bundles. The renormalization group flows on a space of theories. What physics insists on is narrower: \emph{records}, such as detector clicks, are local events in $1+3$. So the task for the Theory of Ignorance is not to assert that hypothesis space is larger, which is true and not in dispute. It is to derive the event arena as a special part of hypothesis space and to explain why records are local there.
+
+\subsection{The complex affinity}\label{sec:affinity}
+
+\begin{definition}\label{def:F}
+Let $P,Q$ be mutually absolutely continuous finite measures on $\Xcal$ with densities $p,q$ with respect to some $\lambda$, and let $\Lambda := \ln(p/q)$ be the log-likelihood ratio. For $0\le\re z\le1$ put
+\[
+  F_{P,Q}(z) \;:=\; \int_\Xcal p^{z}\,q^{1-z}\,d\lambda \;=\; \int_\Xcal e^{z\Lambda}\,dQ .
+\]
+\end{definition}
+
+\begin{proposition}[Properties of the complex affinity]\label{prop:F}
+For $F=F_{P,Q}$ as in Definition~\ref{def:F}:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Strip.} $F_{P,Q}$ is analytic in $0<\re z<1$, continuous on the closed strip, and $|F(\delta+is)|\le F(\delta)\le P(\Xcal)^{\delta}Q(\Xcal)^{1-\delta}$.
+  \item \textbf{Real axis.} $F(\delta)=\delta(1-\delta)\,\braket{\ell_\delta(P)}{\ell_{1-\delta}(Q)}$ is the Neveu pairing, and
+  $I_\delta(P:Q)=\bigl[\delta P(\Xcal)+(1-\delta)Q(\Xcal)-F(\delta)\bigr]/\bigl(\delta(1-\delta)\bigr)$.
+  \item \textbf{Edges.} $F(is)=\int e^{is\Lambda}\,dQ$ and $F(1+is)=\int e^{is\Lambda}\,dP$: the characteristic functions of the log-likelihood ratio under $Q$ and under $P$.
+  \item \textbf{Reflection.} $F_{P,Q}(z)=F_{Q,P}(1-z)$ and $F(\bar z)=\overline{F(z)}$.
+  \item \textbf{Scaling.} $F_{aP,\,bQ}(z)=a^{z}b^{1-z}F_{P,Q}(z)$ for $a,b>0$. On $z=\delta+is$ the modulus is multiplied by $a^{\delta}b^{1-\delta}$ and the phase by $e^{is(\ln a-\ln b)}$.
+  \item \textbf{Independence.} $F_{P_1\otimes P_2,\;Q_1\otimes Q_2}=F_{P_1,Q_1}\,F_{P_2,Q_2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $|p^{z}q^{1-z}|=p^{\delta}q^{1-\delta}$, which is integrable by H\"older; analyticity follows by dominated convergence. (b) is the definition of $\ell_\delta$ and of $I_\delta$ in \texttt{Dialog~0}. (c)--(f) are immediate from $F(z)=\int e^{z\Lambda}dQ$.
+\end{proof}
+
+\textbf{The operator reading.} On $L^2(\lambda)$ let $\xi_Q:=\sqrt q$ and let $\Delta$ be multiplication by $p/q$. Then $F(z)=\braket{\xi_Q}{\Delta^{z}\,\xi_Q}$. In the theory of operator algebras $\Delta$ is the relative modular operator of the pair of states, here in the commutative case~\cite{araki1976}. The real powers $\Delta^{\delta}$ give the Neveu family; the imaginary powers $\Delta^{is}$ form a one-parameter unitary group, the relative modular flow. Property (a), with its two edges (c), is the two-boundary analytic structure of thermal equilibrium (KMS) states.
+
+\subsection{Why \texorpdfstring{$\ln t$}{ln t} is conjugate to physical time}\label{sec:conjugate}
+
+\begin{proposition}[The modular flow of a state, in finite dimension]\label{prop:modular}
+Let $\rho$ be a strictly positive matrix on $\C^d$, $\omega(A):=\tr(\rho A)$, $K:=-\ln\rho$, and $\sigma_s(A):=\rho^{is}A\,\rho^{-is}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\sigma_s(A)=e^{-isK}A\,e^{isK}$: the flow is Heisenberg evolution generated by $K$, and $\omega\circ\sigma_s=\omega$.
+  \item $\omega\bigl(A\,\sigma_{-i}(B)\bigr)=\omega(BA)$: the state is a thermal equilibrium state for its own flow. Every faithful state is $e^{-K}$ for its own $K$.
+  \item $\sigma_s(A)=A$ for all $s$ if and only if $[A,\rho]=0$. On a commutative algebra, that is, in classical probability, the flow moves no observable. A tracial state has no clock.
+  \item Replacing $\rho$ by $t\rho$ multiplies $\rho^{is}$ by the phase $e^{is\ln t}$, which cancels in $\sigma_s$.
+  \item \emph{(Qubit; added on writing up.)} For $\rho=\frac12(t\,\mathbf 1+x\cdot\sigma)$ with $0<|x|<t$, $\sigma_s$ rotates the Bloch vector of $A$ about the axis $x/|x|$ through the angle $2s\eta$, where $\eta=\operatorname{artanh}(|x|/t)$ is the rapidity of the four-vector $(t,x)$ in the state cone of \texttt{Dialog~C1}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) and (d) are immediate. (b) $\sigma_{-i}(B)=\rho B\rho^{-1}$, so $\tr(\rho A\rho B\rho^{-1})=\tr(A\rho B)=\tr(\rho BA)$. (c) Differentiate at $s=0$. (e) The eigenvalues are $\lambda_\pm=\frac12(t\pm|x|)$ and $\frac12\ln(\lambda_+/\lambda_-)=\eta$, so $\rho^{is}=(\lambda_+\lambda_-)^{is/2}\exp\bigl(is\eta\,\hat x\cdot\sigma\bigr)$, and conjugation by $\exp(i\varphi\,\hat x\cdot\sigma)$ rotates by $2\varphi$.
+\end{proof}
+
+Three statements from the literature give this its physical meaning. They are cited from memory.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Tomita--Takesaki.} Every faithful state on a von Neumann algebra generates such a flow, in infinite dimension as well~\cite{takesaki1970}.
+  \item \textbf{Bisognano--Wichmann.} For the vacuum of a quantum field restricted to a Rindler wedge, the modular flow is the Lorentz boost, that is, proper time along uniformly accelerated worldlines~\cite{bisognano1975}.
+  \item \textbf{Connes--Rovelli.} The thermal time hypothesis: physical time is the modular flow of the state~\cite{connes1994}.
+\end{itemize}
+
+So in the standard dictionary the parameter $s$ is the time. By Proposition~\ref{prop:F}(e), scaling $P\mapsto tP$ multiplies $F(is)$ by $e^{is\ln t}$: \emph{$\ln t$ is the Fourier partner of $s$.} In that dictionary $\tau=\ln t$ is a log-evidence, the kind of quantity that is conjugate to time, as an action or a free energy is. The Neveu exponent $\delta$ and physical time are then the real and imaginary parts of one exponent $z=\delta+is$.
+
+Proposition~\ref{prop:modular}(e) connects this with the qubit cone of \texttt{Dialog~C1}. A state at rest on the time axis ($x=0$, maximally mixed) has no clock. The clock rate grows with the rapidity and diverges on the lightcone, where the state is pure and no longer faithful.
+
+\statusbox[warnbg]{\textbf{What is and is not claimed.} Propositions~\ref{prop:F} and~\ref{prop:modular} are elementary and proved. That the modular parameter is physical time is the content of the cited theorems and of a hypothesis in the literature. That this is the bridge from the Theory of Ignorance to QFT is my conjecture.}
+
+\subsection{Many-fingered time}\label{sec:many}
+
+\begin{proposition}[One clock per independent component]\label{prop:many}
+For independent components:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item If $\Pi=\bigotimes_i\Pi_i$ on $M=\prod_iM_i$, then $t=\prod_it_i$ and $\tau=\ln t=\sum_i\tau_i$.
+  \item If $\rho=\bigotimes_i\rho_i$, then $K=\sum_iK_i$ with commuting terms, and $\bigotimes_i\rho_i^{\,is_i}$ is a flow with one independent parameter $s_i$ per factor.
+\end{enumerate}
+\end{proposition}
+
+So a many-fingered time is needed, and the theory already has it. Each independent sub-problem carries its own mass and its own clock. A field of local inference problems, one per cell of space, gives a function $t(x)$, which is a lapse. Algebraic QFT has the same structure: each region has its own algebra, and the restriction of the state to it has its own modular flow~\cite{haag1996}. The single global $t$ of one inference problem corresponds at best to one observer.
+
+\subsection{The Hestenes phase}
+
+A phase is needed. Closed unitary clocks have $\delta t\equiv0$ (\texttt{Dialog~01}), so the mass alone cannot be the time of an isolated clock. But the phase is not an addition to the theory. It is the imaginary direction of the exponent already in use, by Section~\ref{sec:affinity}. In the algebra of the qubit, the Pauli algebra $\mathcal{C}\ell(3)$, the pseudoscalar $\sigma_1\sigma_2\sigma_3$ squares to $-1$ and commutes with everything, so it is the unit imaginary. Hestenes's reading of $i$ as a geometric object~\cite{hestenes1966} therefore falls out there without assuming spacetime first.
+
+\subsection{What a TOE-from-TOI conversation has to face}\label{sec:face}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Commutative inference has no clock.} By Proposition~\ref{prop:modular}(c) the flow of a classical state moves no observable. It only multiplies vectors by the phase $(p/q)^{is}$, which the sandwich $\sand{P}{A}{P}$ of \texttt{Dialog~C1} cannot see. Time needs non-commuting observables, and by \texttt{Dialog~C1} those exist only at $\delta=\frac12$.
+  \item \textbf{The event arena.} There are theorems that reconstruct the Poincar\'e group from a state and a small number of algebras, using modular data alone (Borchers, Wiesbrock)~\cite{borchers1992,wiesbrock1993}. That is the rigorous form of ``spacetime from states of knowledge'', and it is where I would try to plug the theory in.
+  \item \textbf{Gibbs versus Droplet.} By Proposition~\ref{prop:modular}(b) every faithful state is exactly Gibbsian in its own $K=-\ln\rho$. For the Droplet $\eta^*=[1-\beta\nu D]_+^{1/\nu}$,
+  \[
+    K(\theta)=-\tfrac{1}{\nu}\ln\bigl(1-\beta\nu D(\theta)\bigr)=\beta D+\tfrac12\beta^2\nu D^2+\cdots,
+  \]
+  which is Gibbs to first order and diverges at the horizon. The horizon can then be read as the locus of infinite modular energy, with no conflict with standard theory. A conflict arises only if the vacuum itself is claimed to be a Droplet in the boost Hamiltonian, as in Theorem~9 of the \texttt{epistemic-relativity} ledger.
+\end{itemize}
+
+\textbf{Open item.} If this is right, the first concrete test is whether the Hessian metric of \texttt{Dialog~0} on $(t,\theta)$ is the real-axis shadow of the Bisognano--Wichmann geometry. I offered to work this out for the Gaussian location model. It has not been done.
+
+% ============================================================================
+\section{Exchange 2: \texorpdfstring{$\delta=\frac12+is$}{delta = 1/2 + is} and the Riemann Hypothesis}\label{sec:ex2}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{so let's take delta $= 1/2 + is$\ \ doesn't that ring a bellllllllll? RH?}
+\end{quote}
+
+\subsection*{Claude}
+
+\statusbox[shadewin]{\textbf{Answer.} Yes, and the bell is exact, not a resemblance. The completed zeta function is one of the affinities $\int p^{z}q^{1-z}$, and RH says that its zeros lie on the self-dual line $\delta=\frac12+is$. This is a restatement of RH in the language of the Theory of Ignorance. It is not a route to a proof.}
+
+\subsection{The identity}
+
+Let $\xi(z):=\frac12z(z-1)\,\pi^{-z/2}\,\Gamma(z/2)\,\zeta(z)$ be Riemann's completed zeta function. It is entire, $\xi(z)=\xi(1-z)$, and its zeros are the non-trivial zeros of $\zeta$.
+
+\begin{theorem}[The theta experiment]\label{thm:theta}
+On $(0,\infty)$ let
+\begin{equation}\label{eq:q}
+  q(y) \;:=\; 4\sum_{n\ge1}\bigl(2\pi^2n^4y^3-3\pi n^2y\bigr)\,e^{-\pi n^2y^2},
+  \qquad p(y):=y\,q(y).
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item For every $z\in\C$, $\displaystyle\int_0^\infty p^{z}q^{1-z}\,dy=\int_0^\infty y^{z}q(y)\,dy=2\,\xi(z)$.
+  \item $q(1/y)=y^{3}q(y)$. Equivalently, the likelihood ratio $y$ under $P$ has the law of $1/y$ under $Q$: the experiment is symmetric under $P\leftrightarrow Q$. This is the functional equation $\xi(z)=\xi(1-z)$.
+  \item $q>0$, $\int q=1$ and $\int y\,q=1$. So $Q=q\,dy$ and $P=p\,dy$ are probability measures, and $dP/dQ=y$.
+  \item The Riemann Hypothesis holds if and only if the affinity $F_{P,Q}$ of this experiment vanishes only on $\re z=\frac12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $g(y):=\sum_{n\ge1}e^{-\pi n^2y^2}$ and $\theta:=1+2g$. For $\re z>1$, $\pi^{-z/2}\Gamma(z/2)\zeta(z)=2\int_0^\infty g(y)\,y^{z-1}dy$. Two integrations by parts give $z(z-1)\int g\,y^{z-1}dy=\int (y^2g')'\,y^{z-1}dy=\int y^{z}\,(y\,g''+2g')\,dy$; the boundary terms vanish for $\re z>1$ because $g(y)\sim\frac{1}{2y}$ at $0$. A direct computation gives $2(y\,g''+2g')=q$, so $2\xi(z)=\int y^{z}q\,dy$ for $\re z>1$. By Jacobi's identity $\theta(1/y)=y\,\theta(y)$, and because the operator $h\mapsto y^{-1}(y^2h')'$ annihilates $1$ and $1/y$, $q$ decays like $e^{-\pi/y^2}$ at $0$, as it does like $e^{-\pi y^2}$ at $\infty$. The integral therefore converges for every $z$ and (a) holds everywhere by analytic continuation. (b) follows from (a) and $\xi(z)=\xi(1-z)$ by the substitution $y\mapsto1/y$ and uniqueness of the Mellin transform. (c) For $y\ge1$ every term of \eqref{eq:q} is positive, since $2\pi n^2y^2>3$; for $y<1$ use (b). The two integrals are $2\xi(0)=2\xi(1)=1$. (d) is (a) together with the fact that all zeros of $\xi$ lie in the open strip.
+\end{proof}
+
+The identity is classical: it is Riemann's integral for $\xi$, and its probabilistic reading is due to Biane, Pitman and Yor~\cite{bpy2001} (cited from memory). What is added here is only the observation that it has the form $\int p^{z}q^{1-z}$. Numerically, the affinity agrees with $2\xi(z)$ to ten digits at $z=0.3$, $0.5+5i$ and $0.8+3i$, and vanishes at the first two zeros, $0.5+14.1347i$ and $0.5+21.0220i$ (Appendix~\ref{app:checks}).
+
+\subsection{Why \texorpdfstring{$\frac12$}{1/2} is the critical line}
+
+\begin{proposition}[The self-dual line is the unitary line]\label{prop:dilation}
+For the affinity and for the Neveu spaces on $(0,\infty)$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item By Proposition~\ref{prop:F}(d) the reflection $z\mapsto1-z$ is the exchange of $P$ and $Q$. Its fixed line is $\re z=\frac12$, and on it $F$ is real whenever the experiment is symmetric.
+  \item For $0<\delta<1$ the dilation $U_\lambda f(y):=\lambda^{\delta}f(\lambda y)$ is an isometry of $\Lcal_\delta(0,\infty)=L^{1/\delta}(dy)$, and $U_\lambda\,y^{-\delta+is}=\lambda^{is}\,y^{-\delta+is}$. The Mellin transform along $\re z=\delta$ is thus the spectral decomposition of the scaling group on $\Lcal_\delta$.
+  \item Only at $\delta=\frac12$, on half-densities, is $\Lcal_\delta$ a Hilbert space and the group unitary.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(b) $\int|\lambda^{\delta}f(\lambda y)|^{1/\delta}dy=\int\lambda\,|f(\lambda y)|^{1/\delta}dy=\int|f|^{1/\delta}dy$. The rest is immediate.
+\end{proof}
+
+So each vertical line $\re z=\delta$ belongs to one Neveu space, and the critical line is the one that belongs to the Hilbert space. The scaling group here is the group of Proposition~\ref{prop:F}(e), the rescaling of the mass $t$, whose dual variable is $s$.
+
+\subsection{Why this is a restatement and not a proof}
+
+Zeros on the self-dual line are a property of the particular experiment, not of affinities in general.
+
+\begin{proposition}[A three-outcome symmetric experiment]\label{prop:toy}
+Let the likelihood ratio take the values $a>1$, $1$ and $1/a$ with $Q$-probabilities $c$, $m$ and $ca$, where $c=(1-m)/(1+a)$. The experiment is symmetric, and
+\[
+  F(z)=2c\sqrt a\,\cosh\bigl((z-\tfrac12)\ln a\bigr)+m .
+\]
+All zeros lie on $\re z=\frac12$ if and only if $m\le2c\sqrt a$, that is, if and only if the uninformative outcome carries at most half of the Hellinger affinity $F(\frac12)=2c\sqrt a+m$. Otherwise the zeros lie on $\re z=\frac12\pm\operatorname{arccosh}\bigl(m/(2c\sqrt a)\bigr)/\ln a$.
+\end{proposition}
+
+\begin{proof}
+$F(z)=c\,a^{z}+ca\,a^{-z}+m$, and $F(z)=0$ reads $\cosh\bigl((z-\frac12)\ln a\bigr)=-m/(2c\sqrt a)$.
+\end{proof}
+
+With $a=4$: for $m=0$ (two outcomes) and $m=0.3$ the zeros are on the line, at $0.5+1.133i$ and $0.5+1.541i$; for $m=0.7$ they leave it, with a zero at $1.750+2.266i$.
+
+So the question RH poses in this language is: \emph{what property of the theta experiment forces the zeros of its affinity onto $\delta=\frac12$?} Three remarks, all from memory:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{This formulation is old.} P\'olya studied which densities have characteristic functions with only real zeros, with $\xi$ on the critical line as the motivating case~\cite{polya1926}.
+  \item \textbf{The model theorem is Lee--Yang.} For ferromagnetic interactions the zeros of the partition function lie on the imaginary-field axis~\cite{leeyang1952}. A statement of that kind for a class of experiments containing the theta experiment is what would be needed.
+  \item \textbf{There is no margin.} Write the midpoint measure $\sqrt{pq}\,dy$ in the variable $u=\ln y$ and multiply its density by a Gaussian factor $e^{tu^2}$. In a suitable normalization of $t$, the zeros are all on the line exactly for $t\ge\Lambda$, the de Bruijn--Newman constant. RH is the statement $\Lambda\le0$, and $\Lambda\ge0$ is a theorem~\cite{debruijn1950,newman1976,rodgerstao2020}. If RH is true it is barely true.
+\end{itemize}
+
+I know of nothing in the Theory of Ignorance that singles out the theta experiment, and I do not claim that it helps with RH.
+
+\subsection{Links with Exchange 1}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{The modular picture is already used for zeta.} Bost and Connes built a quantum statistical system whose partition function is $\zeta(\beta)$, with thermal equilibrium (KMS) states and a phase transition at $\beta=1$~\cite{bostconnes1995} (from memory).
+  \item \textbf{The dual of the mass.} The variable $s$ along the critical line is the variable dual to $\ln t$ in Proposition~\ref{prop:F}(e). In the language of Exchange~1 the zeros of $\xi$ are values of the time conjugate to epistemic time at which the affinity of the theta experiment vanishes.
+\end{itemize}
+
+\begin{remark}[Zeta itself and the Euler product; added on writing up]\label{rem:euler}
+On the positive integers let $P$ have density $1/n$ and $Q$ density $1$ with respect to counting measure. Then $\int p^{z}q^{1-z}=\sum_nn^{-z}=\zeta(z)$ for $\re z>1$; the reference $Q$ is improper, which is why the strip of convergence moves. Writing $n=\prod_p p^{k_p}$, both measures factor over the primes, and Proposition~\ref{prop:F}(f) gives $\zeta(z)=\prod_p(1-p^{-z})^{-1}$. The Euler product is the independence of the prime components, and by Proposition~\ref{prop:many} each prime carries its own clock.
+\end{remark}
+
+% ============================================================================
+\newpage
+\section{Status of the Claims}\label{sec:status}
+% ============================================================================
+
+The table says what kind of statement each item is.
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Status} & \textbf{Items} \\
+\midrule
+Proved here and checked numerically & Propositions~\ref{prop:F}, \ref{prop:modular}, \ref{prop:many}, \ref{prop:dilation}, \ref{prop:toy}; Theorem~\ref{thm:theta}; Remark~\ref{rem:euler} \\
+Classical, cited from memory & Tomita--Takesaki; Araki's relative modular operator; Bisognano--Wichmann; Borchers and Wiesbrock; Bost--Connes; P\'olya; Lee--Yang; de Bruijn--Newman and Rodgers--Tao; Biane--Pitman--Yor \\
+Hypothesis in the literature & Thermal time (Connes--Rovelli) \\
+My conjecture & That $z=\delta+is$ is the bridge from the Theory of Ignorance to QFT; that $\ln t$ should be read as the conjugate of physical time; that the Droplet horizon should be read as infinite modular energy \\
+Not claimed & Any progress on the Riemann Hypothesis; that the theory singles out the theta experiment \\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+Added on writing up, and not in the conversation: Proposition~\ref{prop:modular}(e) on the qubit clock rate, Proposition~\ref{prop:many}(b), the expansion of the Droplet's $K$, the proof of Theorem~\ref{thm:theta}, and Remark~\ref{rem:euler}.
+
+% ============================================================================
+\appendix
+\section{What Was and Was Not Checked}\label{app:checks}
+% ============================================================================
+
+The script \texttt{dialogC2\_checks.py}, next to this file, reproduces every item in the first list (NumPy 1.26, SciPy 1.12, mpmath).
+
+\textbf{Checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Proposition~\ref{prop:F}: reflection, both edges, scaling, the bound and independence on random discrete measures, to rounding error.
+  \item Proposition~\ref{prop:modular}: the KMS identity for a random $4\times4$ state; triviality for a diagonal state; the qubit rotation angle $0.57403$ against $2s\eta=0.57403$ at $(t,|x|,s)=(1.3,0.8,0.4)$.
+  \item The Droplet's $K$: $e^{-K}=\eta^*$ at one point.
+  \item Proposition~\ref{prop:dilation}(b): the $L^{1/\delta}$ norm before and after dilation at $\delta=0.2,0.5,0.8$.
+  \item Theorem~\ref{thm:theta}: $\int q=\int yq=1$ to twelve digits; $q(1/y)=y^3q(y)$ at three points; $\int y^{z}q=2\xi(z)$ to ten digits at five points, including the first two zeros. The quadrature shows $q\ge-2\times10^{-12}$, which is cancellation error at small $y$; positivity is proved in the text.
+  \item Proposition~\ref{prop:toy}: the three zeros quoted, with $|F|<10^{-15}$ at each.
+  \item Remark~\ref{rem:euler}: a partial sum against $\zeta(2.5+1.2i)$ and the geometric factors.
+\end{enumerate}
+
+\textbf{Not checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Every cited theorem and every bibliographic detail is from memory.
+  \item The open item of Section~\ref{sec:face}, the comparison of the Hessian metric with the Bisognano--Wichmann geometry, was not attempted.
+  \item Nothing here was tested against the Lean files, the hardware analysis of \texttt{Dialog~01}, or \texttt{Spacetime\_From\_Ignorance.pdf}.
+\end{enumerate}
+
+\begin{thebibliography}{18}
+
+\bibitem{araki1976}
+H.\ Araki,
+``Relative entropy of states of von Neumann algebras,''
+\emph{Publications of the RIMS, Kyoto University} \textbf{11}, 809--833 (1976).
+
+\bibitem{bpy2001}
+P.\ Biane, J.\ Pitman and M.\ Yor,
+``Probability laws related to the Jacobi theta and Riemann zeta functions, and Brownian excursions,''
+\emph{Bulletin of the American Mathematical Society} \textbf{38}, 435--465 (2001).
+
+\bibitem{bisognano1975}
+J.\ J.\ Bisognano and E.\ H.\ Wichmann,
+``On the duality condition for a Hermitian scalar field,''
+\emph{Journal of Mathematical Physics} \textbf{16}, 985--1007 (1975).
+
+\bibitem{borchers1992}
+H.-J.\ Borchers,
+``The CPT-theorem in two-dimensional theories of local observables,''
+\emph{Communications in Mathematical Physics} \textbf{143}, 315--332 (1992).
+
+\bibitem{bostconnes1995}
+J.-B.\ Bost and A.\ Connes,
+``Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory,''
+\emph{Selecta Mathematica} \textbf{1}, 411--457 (1995).
+
+\bibitem{connes1994}
+A.\ Connes and C.\ Rovelli,
+``Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories,''
+\emph{Classical and Quantum Gravity} \textbf{11}, 2899--2917 (1994).
+
+\bibitem{debruijn1950}
+N.\ G.\ de Bruijn,
+``The roots of trigonometric integrals,''
+\emph{Duke Mathematical Journal} \textbf{17}, 197--226 (1950).
+
+\bibitem{dialogC1}
+C.\ C.\ Rodr\'iguez and Claude,
+\emph{Dialog~C1: Expectations as $\langle P|A|P\rangle$, the Droplet's Free Parameters, and What Justifies $1+3$},
+December 26, 2026; with \emph{Dialog~0} and \emph{Dialog~01} (C.\ C.\ Rodr\'iguez and Antigravity, December 22--25, 2026).
+
+\bibitem{haag1996}
+R.\ Haag,
+\emph{Local Quantum Physics}, 2nd ed.,
+Springer, 1996.
+
+\bibitem{hestenes1966}
+D.\ Hestenes,
+\emph{Space-Time Algebra},
+Gordon and Breach, New York, 1966.
+
+\bibitem{leeyang1952}
+T.\ D.\ Lee and C.\ N.\ Yang,
+``Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model,''
+\emph{Physical Review} \textbf{87}, 410--419 (1952).
+
+\bibitem{newman1976}
+C.\ M.\ Newman,
+``Fourier transforms with only real zeros,''
+\emph{Proceedings of the American Mathematical Society} \textbf{61}, 245--251 (1976).
+
+\bibitem{polya1926}
+G.\ P\'olya,
+``Bemerkung \"uber die Integraldarstellung der Riemannschen $\xi$-Funktion,''
+\emph{Acta Mathematica} \textbf{48}, 305--317 (1926).
+
+\bibitem{rodgerstao2020}
+B.\ Rodgers and T.\ Tao,
+``The de Bruijn--Newman constant is non-negative,''
+\emph{Forum of Mathematics, Pi} \textbf{8}, e6 (2020).
+
+\bibitem{takesaki1970}
+M.\ Takesaki,
+\emph{Tomita's Theory of Modular Hilbert Algebras and its Applications},
+Lecture Notes in Mathematics~128, Springer, 1970.
+
+\bibitem{wiesbrock1993}
+H.-W.\ Wiesbrock,
+``Half-sided modular inclusions of von Neumann algebras,''
+\emph{Communications in Mathematical Physics} \textbf{157}, 83--92 (1993).
+
+\end{thebibliography}
+
+\end{document}
