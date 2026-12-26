@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2.2em
+
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Ptilde}{\tilde{\mathcal{P}}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Info}{\mathrm{Info}}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 \,|\, #2 \rangle}
+\newcommand{\sand}[3]{\langle #1 \,|\, #2 \,|\, #3 \rangle}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{\textbf{Dialog C1: Expectations as $\sand{P}{A}{P}$,\\ the Droplet's Free Parameters,\\ and What Justifies $1+3$}\\[6pt]
+\large The Sandwich Recovers Pollard's Average for Every $0<\delta<1$;\\
+Diagonal vs.\ Off-Diagonal Elements; Centre, Multiplier and Virtual Sample Size;\\
+the Qubit State Cone as a Parameter-Free Route to $\R^{1,3}$}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Claude\thanks{Anthropic. Independent audit of \texttt{Dialog~0}; the ``C'' in \texttt{C1} is for Claude.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Three exchanges that audit \texttt{Dialog~0}~\cite{dialog0} from outside.
+
+\textbf{Exchange~1} (Section~\ref{sec:ex1}) asks whether the expectation of an observable $A$ in state $P$ may be computed as $\sand{P}{A}{P}$ when $P$ is represented in the Neveu Banach space $\Lcal_\delta$ with dual $\Lcal_{1-\delta}$. It may: with the ket $\ell_\delta(P)$, the bra $\ell_{1-\delta}(P)$ and $A$ acting by multiplication, $\sand{P}{A}{P} = \frac{1}{\delta(1-\delta)}\int A\,dP$ for every $0<\delta<1$. The sandwich is Pollard's average in faithful coordinates, with no lift and no dominating measure. Consequently the linear pairing $\braket{\ell_{1-\nu}(\Pi)}{\tilde D}$ of \texttt{Dialog~0} is not an expectation. It is the off-diagonal element $\sand{\Pi}{D}{\Pi_0}$, and the Droplet rests on the chain-rule postulate alone.
+
+\textbf{Exchange~2} (Section~\ref{sec:ex2}) asks which parameters stay free when the Droplet is used as a prior with $n$ iid observations. After the locks of \texttt{Dialog~0}, three remain: the centre $p_0$, the multiplier $\gamma=\beta/(1-\nu)$, and a virtual sample size $m$ that \texttt{Dialog~0} fixes silently at $m=1$. Proposals are given for each.
+
+\textbf{Exchange~3} (Section~\ref{sec:ex3}) asks how the emergence of $1+3$ spacetime and the compatibility of epistemic time with wall-clock time can be justified given those free choices. The signature, the single time dimension and clock ratios are insensitive to them. Profile-dependent numbers are not. The spatial dimension $d=3$ is not derived by the theory. A parameter-free route to $\R^{1,3}$ is proposed: the cone of unnormalized qubit states.
+
+Section~\ref{sec:corrections} records two corrections made on writing up, after reading a newer version of \texttt{Dialog~0} than the one the answers were based on. Appendix~\ref{app:checks} lists what was and was not checked.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\bigskip
+\hrule
+\medskip
+{\small\raggedright\emph{Sources.} The answers of Exchanges~1 and~2 were based on the 23-page, four-exchange \texttt{dialog0.pdf} posted at \texttt{omega0.xyz/omega8008} (PDF dated December 24, 2026, 09:27). Exchange~3 also used the \texttt{README} and \texttt{RESULTS} ledger of the \texttt{epistemic-relativity} repository. The five-exchange \texttt{dialog0.tex} of December 24, 22:20 and \texttt{dialog01.tex} of December 25 were read only when this write-up was prepared. \texttt{Spacetime\_From\_Ignorance.pdf} and \texttt{The\_Unnormalized\_Droplet\_Lightcone.pdf} were not available and were not read. The user's questions are quoted verbatim. Notation follows \texttt{Dialog~0}: $\delta$ on the sample space $\Xcal$, $\nu$ on the hypothesis space $M$; the user's $d$ is $\delta$.\par}
+\medskip
+\hrule
+
+% ============================================================================
+\section{Exchange 1: Expectations as \texorpdfstring{$\sand{P}{A}{P}$}{<P|A|P>}}\label{sec:ex1}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{elavorate or invalidate on the computation of expectations of an observable $A$ in state $P$ by $\langle P|A|P\rangle$ when $P$ is represented in Neveu Banach $L_d$ space with dual $L_{(1-d)}$ for $0<d<1$. Check \texttt{omega0.xyz/omega8008/dialog0.pdf}}
+\end{quote}
+
+\subsection*{Claude}
+
+\statusbox[shadewin]{\textbf{Verdict.} $\sand{P}{A}{P}$ is valid, and for every $0<\delta<1$ it is the ordinary average $\int A\,dP$, up to the universal constant $\frac{1}{\delta(1-\delta)}$. This confirms the intuition of \texttt{Dialog~0}, Exchange~4, that faithful coordinates must return the same expectation. It invalidates the claim of Exchange~2 that the expectation ``MUST be'' the linear pairing $\int x\,\ell_{1-\nu}(P)$, and with it the ``No'' that opens Section~8.1 there.}
+
+\subsection{The computation}
+
+Let $P \in \Ptilde(\Xcal)$ have density $p$ with respect to any dominating $\lambda$. A Banach space has no linear conjugation, so the bra cannot be ``the same vector read backwards''. The only canonical choice is the norming functional of the ket, and $\Lcal_\delta = L^{1/\delta}$ is smooth, so that functional is unique up to scale.
+
+\begin{definition}[Ket, bra, observable]\label{def:braket}
+For $0<\delta<1$ put
+\[
+  \ket{P} := \ell_\delta(P) = \frac{p^\delta}{\delta}\,(d\lambda)^\delta \in \Lcal_\delta^+(\Xcal),
+  \qquad
+  \bra{P} := \ell_{1-\delta}(P) = \frac{p^{1-\delta}}{1-\delta}\,(d\lambda)^{1-\delta} \in \Lcal_{1-\delta}^+(\Xcal) = \bigl(\Lcal_\delta(\Xcal)\bigr)^*.
+\]
+A bounded measurable function $A$ acts on $\Lcal_\delta(\Xcal)$ as the multiplication operator $M_A : f\,(d\lambda)^\delta \mapsto A f\,(d\lambda)^\delta$, which is well defined on Neveu equivalence classes and has norm $\sup|A|$.
+\end{definition}
+
+\begin{theorem}[The sandwich is Pollard's average]\label{thm:sandwich}
+With $\Phi_\delta(\xi) = \frac{1}{1-\delta}\int(\delta\xi)^{1/\delta}$ as in \texttt{Dialog~0}, Theorem~3.3:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item The bra is the Legendre dual of the ket: $\bra{P} = \nabla\Phi_\delta\bigl(\ket{P}\bigr)$.
+  \item For every $0<\delta<1$ and every bounded $A$,
+  \begin{equation}\label{eq:sandwich}
+    \sand{P}{A}{P} \;=\; \int \frac{p^{1-\delta}}{1-\delta}\,A\,\frac{p^{\delta}}{\delta}\,d\lambda \;=\; \frac{1}{\delta(1-\delta)}\int A\,dP,
+    \qquad
+    \frac{\sand{P}{A}{P}}{\braket{P}{P}} \;=\; \frac{\int A\,dP}{P(\Xcal)} .
+  \end{equation}
+  \item No lift is needed. On a partition into cells $A_k$ the cell weights are $P(A_k)^{1-\delta}\,P(A_k)^{\delta} = P(A_k)$, so the partition sums are Pollard's, with no auxiliary $\Lambda^\delta$, no $\Omega_g$ and no dominating measure.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\nabla\Phi_\delta(\xi) = \frac{1}{1-\delta}(\delta\xi)^{(1-\delta)/\delta}$, and at $\xi = p^\delta/\delta$ this is $p^{1-\delta}/(1-\delta)$. (b) and (c) are the product $p^{1-\delta}p^{\delta} = p$. Setting $A = 1$ gives $\braket{P}{P} = P(\Xcal)/(\delta(1-\delta))$, which is also Euler's identity $\braket{\nabla\Phi_\delta(u)}{u} = \frac{1}{\delta}\Phi_\delta(u)$ for the $\frac{1}{\delta}$-homogeneous $\Phi_\delta$.
+\end{proof}
+
+On the coin example of \texttt{Dialog~0}, Section~8.1 ($\Pi = (0.99, 0.01)$, $X = (0,100)$, $\delta = \frac12$): the sandwich is $4.00$ and $\braket{\Pi}{\Pi} = 4$, so the ratio is $1.00$, Pollard's value. The linear pairing gives $20.00$, or $9.13$ after division by $\braket{\ell_{1/2}(\Pi)}{1}$.
+
+\subsection{Why ``E is linear, hence a duality product'' fails}\label{sec:linear-in-what}
+
+The argument of \texttt{Dialog~0}, Exchanges~1 and~2, is: the expectation operator is linear and continuous, so by Riesz duality it must be a pairing $\braket{\ell(P)}{\tilde A}$. The gap is in the word ``linear''.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Linear in what.} $P \mapsto \int A\,dP$ is linear for the addition of measures, $P+Q$, that is, for mixtures. The embedding $\ell_\delta$ is not linear: the sum of kets $\ell_\delta(P)+\ell_\delta(Q)$ is the ket of the measure with density $(p^\delta+q^\delta)^{1/\delta}$. In the coordinate $u = \ell_\delta(P)$ the expectation is homogeneous of degree $1/\delta$. It is therefore not a linear functional on $\Lcal_\delta$, and the Riesz theorem is silent about it.
+  \item \textbf{Where the linearity lives.} The map $A \mapsto \sand{P}{A}{P}/\braket{P}{P}$ is linear, positive and normalized in the \emph{observable}. That is the algebraic meaning of a state: a positive normalized linear functional on the algebra of observables, not on the space of state vectors. It is the same state for every $\delta$.
+  \item \textbf{This is a known structure.} With $r = 1/\delta$, Lumer's semi-inner product on $L^r$ is $[f,g] = \|g\|_r^{2-r}\int f\,|g|^{r-1}\operatorname{sgn} g$~\cite{lumer1961,giles1967}. For normalized $P$ and $g = p^\delta$ one gets $[M_A g, g] = \int A\,dP$. So $\sand{P}{A}{P}$ is, up to the constant, the value of Lumer's numerical-range functional of $M_A$ at the state vector~\cite{bonsall1971}.
+  \item \textbf{The family interpolates Kolmogorov and Born.} As $\delta \to 1$ the ket tends to the measure and the rescaled bra to the constant $1$, giving $\sand{1}{A}{P} = \int A\,dP$, linear in the state. At $\delta = \frac12$, $\ket{P} = 2\sqrt p$ and \eqref{eq:sandwich} is the Born rule. Every $\delta$ gives the same number.
+  \item \textbf{Why the two coincide only at the endpoint.} The sandwich equals a linear pairing exactly when the bra does not depend on the state, which happens only as $\delta\to 1$. On $M$, where the primal exponent is $1-\nu$, this is the limit $\nu\to 0^+$ in which \texttt{Dialog~0} finds that Pollard and the Banach pairing agree.
+\end{itemize}
+
+\subsection{Consequences for \texttt{Dialog~0}: diagonal versus off-diagonal}\label{sec:diag-offdiag}
+
+On $M$ write $\bra{\Pi} := \ell_{1-\nu}(\Pi)$ and $\ket{\Pi_0} := \ell_\nu(\Pi_0)$. For a weight-$0$ function $D$ on $M$,
+\begin{equation}\label{eq:two-elements}
+  \underbrace{\sand{\Pi}{D}{\Pi}}_{\text{diagonal}} \;=\; \frac{1}{\nu(1-\nu)}\int_M D\,d\Pi,
+  \qquad
+  \underbrace{\sand{\Pi}{D}{\Pi_0}}_{\text{off-diagonal}} \;=\; \frac{1}{\nu(1-\nu)}\int_M D\,d\Pi^{1-\nu}\,d\Pi_0^{\nu}.
+\end{equation}
+The diagonal element is Pollard's average. The off-diagonal element is the constraint of \texttt{Dialog~0}: with the reference lift $\tilde D = D\,\Pi_0^\nu$, $\braket{\ell_{1-\nu}(\Pi)}{\tilde D} = \nu\,\sand{\Pi}{D}{\Pi_0}$.
+
+\begin{proposition}[Bracket form of the divergence and of the chain rule]\label{prop:brackets}
+Let $H(\theta) := \int_\Xcal p_\theta^{1-\nu}p_0^{\nu} = 1 - \nu(1-\nu)\,I_{1-\nu}(p_\theta:p_0)$ be the affinity. Then
+\begin{align}
+  I_{1-\nu}(\Pi:\Pi_0) &= (1-\nu)\braket{\Pi}{\Pi} + \nu\braket{\Pi_0}{\Pi_0} - \braket{\Pi}{\Pi_0}, \label{eq:I-brackets}\\
+  I_{1-\nu}(p_\theta\Pi : p_0\Pi_0) &= (1-\nu)\braket{\Pi}{\Pi} + \nu\braket{\Pi_0}{\Pi_0} - \sand{\Pi}{H}{\Pi_0}, \label{eq:chain-brackets}
+\end{align}
+and their difference is the conditional divergence of \texttt{Dialog~0}, Theorem~8.1:
+$I_{1-\nu}(p_\theta:p_0\mid\Pi,\Pi_0) = \sand{\Pi}{1-H}{\Pi_0} = \nu(1-\nu)\,\sand{\Pi}{I_{1-\nu}(p_\theta:p_0)}{\Pi_0}$.
+\end{proposition}
+
+\begin{proof}
+$\braket{\Pi}{\Pi} = \Pi(M)/(\nu(1-\nu))$, $\braket{\Pi_0}{\Pi_0} = \Pi_0(M)/(\nu(1-\nu))$ and $\braket{\Pi}{\Pi_0} = \frac{1}{\nu(1-\nu)}\int d\Pi^{1-\nu}d\Pi_0^\nu$ give \eqref{eq:I-brackets}. For \eqref{eq:chain-brackets} apply the same identity on $\Xcal\times M$ and integrate over $\Xcal$ with $\int p_\theta = \int p_0 = 1$.
+\end{proof}
+
+What this does to the argument of \texttt{Dialog~0}:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{What survives.} Theorem~8.1 (the exact joint chain rule) stands, and \eqref{eq:chain-brackets} is a compact way to write it.
+  \item \textbf{What changes.} The Droplet constraint is not an expectation in any coordinates. It is the off-diagonal element $\sand{\Pi}{D}{\Pi_0}$ between the state and the reference. Using the true expectation, the diagonal element, as the constraint returns the 2003 Student-$t$ prior with no horizon.
+  \item \textbf{What is overstated.} ``0 free choices remaining'' does not hold. The choice of the chain-rule remainder (off-diagonal) over the average (diagonal) is exactly Postulate~2. For Kullback--Leibler the two coincide; for $0<\nu<1$ they split, and the Droplet follows from the postulate, not from any necessity about expectations.
+  \item \textbf{A reading of the canonical ratio.} The ratio $\bar C = E_{1-\nu}[D]/E_{1-\nu}[1]$ of \texttt{Dialog~0}, Theorem~4.1, is $\sand{\Pi}{D}{\Pi_0}/\braket{\Pi}{\Pi_0}$ when $\Pi_0=\Omega_g$. It has the form of a weak value~\cite{aav1988}, with $\Pi$ pre-selected and $\Pi_0$ post-selected. This is an analogy offered here, not a claim of the corpus.
+\end{itemize}
+
+\begin{remark}[On Exchange~5 of the newer \texttt{Dialog~0}; added on writing up]\label{rem:ex5-pairing}
+The five-exchange version states that Pollard's operator $PX$ ``generalizes directly'' to $\braket{\ell_{1-\delta}(P)}{X\Lambda^\delta} = \frac{1}{1-\delta}\int X\,dP^{1-\delta}d\Lambda^\delta$. By \eqref{eq:two-elements} this is the off-diagonal element between $P$ and the reference $\Lambda$. It tends to $PX$ as $\delta\to 0^+$ but equals it for no $0<\delta<1$ unless $\Lambda \propto P$. The generalization of $PX$ that is exact for every $\delta$ is the diagonal sandwich \eqref{eq:sandwich}.
+\end{remark}
+
+\subsection{Limits of the sandwich for \texorpdfstring{$\delta\neq\frac12$}{delta != 1/2}}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{No interference.} The bra map $\ket P \mapsto \bra P$ is homogeneous of degree $(1-\delta)/\delta$, not linear. There is no polarization identity, and $\sand{P}{A}{Q} \neq \sand{Q}{A}{P}$ in general. A sum of kets gives the expectation $\int A\,(p^\delta+q^\delta)^{1/\delta}$, whose cross terms are bilinear only at $\delta=\frac12$, where they are the familiar $2\sqrt{pq}$.
+  \item \textbf{Only classical observables.} On $L^r$ with $r\neq 2$ the Hermitian operators in the Vidav--Lumer sense (real numerical range) are the multiplications by real bounded functions, and the isometries are weighted point transformations (Lumer; Banach--Lamperti)~\cite{lamperti1958,lumer1963,fleming2003}. These statements are cited from memory and should be checked against the sources. If they hold as stated, non-commuting observables with real expectations exist only at $\delta=\frac12$. That would be a stronger reason for $\delta=\nu=\frac12$ than the appeal to symmetry in \texttt{Dialog~0}.
+\end{itemize}
+
+\begin{remark}[Erratum in \texttt{Dialog~0}, Table~1]\label{rem:erratum}
+With the constraint $\int D\,\eta\,d\Omega_g$, stationarity of $I_{1-\nu}(\Pi:\Pi_0) + \beta\int D\,\eta\,d\Omega_g$ reads $\frac{1}{\nu}\bigl[1-(\pi_0/\eta)^\nu\bigr] + \beta D = 0$, so $\eta^* = \pi_0\,[1+\beta\nu D]^{-1/\nu}$. Table~1 prints $\pi_0\,[1+\beta\nu\,\pi_0^{-\nu}D]^{-1/\nu}$. The two agree only for $\pi_0\equiv1$, and the corrected form is the one \texttt{Dialog~0} itself derives at $\nu=\frac12$ in Section~8.1. Checked numerically (Appendix~\ref{app:checks}).
+\end{remark}
+
+% ============================================================================
+\section{Exchange 2: Which Parameters Stay Free with \texorpdfstring{$n$}{n} IID Observations}\label{sec:ex2}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{In your opinion when using the Droplet as the prior of max ignorance together with an observed sample of $n$ iid values, what parameters remain free in the TOI and how would you propose to fix them?}
+\end{quote}
+
+\subsection*{Claude}
+
+\statusbox[shadewin]{\textbf{Opinion.} Three things remain free: the centre $p_0$, the multiplier $\beta$, and a virtual sample size $m$ that \texttt{Dialog~0} never names as a parameter. This section is reasoning from \texttt{Dialog~0}. The formulas were checked; nothing here was computed on a real model or data set.}
+
+The setting is the prior $d\Pi^*(\theta) = [1-\beta\nu\,D(\theta)]_+^{1/\nu}\,d\Omega_g(\theta)$ with $D(\theta) = I_{1-\nu}(p_\theta:p_0)$, combined with the likelihood $\prod_{i\le n}p_\theta(x_i)$ by Bayes' rule.
+
+\subsection{What I would treat as settled}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{$\Pi_0 = \Omega_g$ and $\delta = 1-\nu$.} The first by invariance, the second by the chain rule once Postulate~2 is accepted.
+  \item \textbf{$\alpha$.} The overall scale cancels in the posterior once the sample is in. It matters only for evidence and model comparison.
+  \item \textbf{$\nu=\frac12$.} Fixed by a self-duality argument, not derived (but see Section~\ref{sec:limits}). I would hold it fixed as a hypothesis and never fit it.
+\end{itemize}
+
+\subsection{The virtual sample size \texorpdfstring{$m$}{m}}
+
+\begin{proposition}[The $m$-datum Droplet]\label{prop:m-fold}
+For $m$ iid draws the affinity multiplies, $H(p_\theta^{\otimes m}, p_0^{\otimes m}) = H(\theta)^m$, so
+\[
+  D_m(\theta) := I_{1-\nu}\bigl(p_\theta^{\otimes m}:p_0^{\otimes m}\bigr) = \frac{1-H(\theta)^m}{\nu(1-\nu)} \;\le\; \frac{1}{\nu(1-\nu)},
+\]
+and the chain rule on $\Xcal^m\times M$ gives, with $\gamma := \beta/(1-\nu)$,
+\begin{equation}\label{eq:m-droplet}
+  d\Pi^*_{m,\gamma}(\theta) = \bigl[1-\gamma\,(1-H(\theta)^m)\bigr]_+^{1/\nu}\,d\Pi_0(\theta).
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $m=1$ is the Droplet of \texttt{Dialog~0} exactly, since $1-\gamma(1-H) = 1-\beta\nu D$.
+  \item The horizon is the level set $H^m = \varepsilon := 1-1/\gamma$. It exists only for $\gamma>1$. At $\gamma=1$ the prior is $H^{m/\nu}\,d\Pi_0$, with no horizon.
+  \item Near the centre, $1-H^m \approx m\,\nu(1-\nu)\,d^2/2$ in the Information Metric distance $d$, so \eqref{eq:m-droplet} is locally a Droplet with $\beta_{\mathrm{eff}} = \gamma\,m\,(1-\nu) = m\beta$ and $r_H^2 \approx -2\ln\varepsilon/(m\,\nu(1-\nu))$.
+\end{enumerate}
+\end{proposition}
+
+So the quantity that plays the role of a sample size can enter in two ways. \texttt{Dialog~0}, Tier~2, reads $\beta$ as an effective sample size with a per-observation $D$, which is \eqref{eq:m-droplet} at $m=1$ with a large multiplier. The chain rule on $\Xcal^m\times M$ puts $m$ inside the affinity and keeps $\gamma$ dimensionless. The two agree near the centre and as $\nu\to0^+$, and differ elsewhere in the shape of the profile. I would take the chain-rule form, since Postulate~1 lives on the joint space, and fix $m$ as the smallest value that gives the prior finite mass, the analogue of a minimal training sample~\cite{berger1996}. That minimal $m$ was not computed for any model.
+
+\subsection{The multiplier \texorpdfstring{$\gamma$}{gamma} (equivalently \texorpdfstring{$\beta$, $C$, $\varepsilon$}{beta, C, epsilon})}
+
+By Proposition~\ref{prop:m-fold}(b), $\gamma$ encodes an overlap threshold $\varepsilon = 1-1/\gamma$: hypotheses whose $m$-datum affinity with $p_0$ falls below $\varepsilon$ get prior mass exactly zero.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{The risk.} With real data this is a hard exclusion that no sample size can undo. If the truth lies outside the support, the posterior concentrates on the points of the support closest to the truth in Kullback--Leibler divergence, in general on the horizon, and is inconsistent~\cite{berk1966}.
+  \item \textbf{No internal fix.} I see no principle inside inference that fixes $\varepsilon$. It plays the role of a significance level.
+  \item \textbf{My default.} $\gamma=1$, the only value with no exchange rate between the marginal and the conditional divergence, where the Lagrangian is the unweighted joint divergence. The prior is then $H^{m/\nu}\,d\Omega_g$.
+  \item \textbf{If a horizon is wanted.} Declare $\varepsilon$ openly, and check afterwards whether posterior mass accumulates at the boundary.
+\end{itemize}
+
+\subsection{The centre \texorpdfstring{$p_0$}{p0}}
+
+This is the dominant one, and ignorance cannot fix it. A prior centred somewhere is not ignorant about location.
+
+\begin{proposition}[Ignorance about the centre returns Jeffreys]\label{prop:jeffreys}
+Let $\theta_0\sim\Omega_g$ and put $V(\theta) := \int_M \bigl[1-\beta\nu\,I_{1-\nu}(p_\theta:p_{\theta_0})\bigr]_+^{1/\nu}\,d\Omega_g(\theta_0)$. The marginal prior is $V(\theta)\,d\Omega_g(\theta)$. If $M$ is a transformation model on which a group acts transitively, then $V$ is constant and the marginal prior is exactly the Jeffreys prior.
+\end{proposition}
+
+\begin{proof}
+For $g$ in the group, $I_{1-\nu}(p_{g\theta}:p_{g\theta_0}) = I_{1-\nu}(p_\theta:p_{\theta_0})$ and $\Omega_g$ is invariant, because $g$ is an isometry of the Information Metric. The substitution $\theta_0\mapsto g\theta_0$ gives $V(g\theta)=V(\theta)$, and transitivity makes $V$ constant.
+\end{proof}
+
+On a general model $V(\theta)$ is the volume of the Droplet attached to $\theta$, so the marginal prior is the Jeffreys prior times a curvature correction. Either way the horizon disappears from the prior. The alternatives:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Centre at the MLE of the same sample.} This uses the data twice.
+  \item \textbf{My proposal.} Centre at the fit $p_{\hat\theta(x_S)}$ from a minimal training subsample $S$ of size $m$, use the remaining $n-m$ observations in the likelihood, and average over subsamples, in the manner of intrinsic priors~\cite{berger1996}.
+  \item \textbf{A constraint on any such scheme.} The centre must be a point of $M$. For $0<\delta<1$ the divergence against an empirical measure is degenerate in continuous models: the affinity between a density and a set of atoms is zero, so $D$ sits at its maximum for every $\theta$. Only the Kullback--Leibler endpoint can take an empirical measure as its argument.
+\end{itemize}
+
+\subsection{If the ``\texorpdfstring{$\beta\propto n$}{beta ~ n}'' reading is kept}
+
+\begin{proposition}[Covariance matching]\label{prop:cov-match}
+In $D$ dimensions the radial profile $(1-r^2/r_H^2)_+^{1/\nu}$ has $E[r^2] = r_H^2\,D/(D+2+2/\nu)$. Matching this to $E[r^2] = D/n$ of the Gaussian posterior approximation, with $r_H^2 = 2/(\beta\nu)$, gives
+\[
+  \beta \;=\; \frac{2n}{2+\nu(D+2)}, \qquad\text{that is,}\qquad \beta = \frac{4n}{D+6}\ \text{ at } \nu=\tfrac12 .
+\]
+\end{proposition}
+
+\begin{proof}
+With $a = 1/\nu$, $E[r^2]/r_H^2 = B(\tfrac D2+1,a+1)/B(\tfrac D2,a+1) = \frac{D/2}{D/2+a+1}$.
+\end{proof}
+
+The constant is therefore not $1$. Setting $\beta=n$ puts the horizon at $\chi^2 = n\,r_H^2 = 2/\nu = 4$ at $\nu=\frac12$, whatever $D$. Since $\chi^2_D$ has mean $D$, that cuts off most of the posterior mass once $D$ exceeds about $4$.
+
+\subsection{Summary}
+
+\begin{table}[ht!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Parameter} & \textbf{Status} & \textbf{Proposed fix} \\
+\midrule
+$\Pi_0$, $\delta$, $\alpha$ & Settled, or irrelevant to the posterior & $\Pi_0=\Omega_g$; $\delta=1-\nu$; $\alpha$ cancels \\
+$\nu$ & Fixed by argument, not derived & Hold at $\frac12$; do not fit \\
+$m$ & Free, unnamed in \texttt{Dialog~0} (there $m=1$) & Smallest $m$ with finite prior mass \\
+$\gamma$ ($\beta$, $C$, $\varepsilon$) & Free; no internal principle & $\gamma=1$ by default; otherwise declare $\varepsilon$ \\
+$p_0$ & Free; cannot be fixed by ignorance & Training-subsample fit, averaged over subsamples \\
+\bottomrule
+\end{tabularx}
+\caption{Parameters of the Droplet used as a prior with $n$ iid observations.}
+\label{tab:params}
+\end{table}
+
+With $\gamma=1$, minimal $m$ and a training-sample centre, nothing is left to tune. The cost is that the compact horizon, the Droplet's signature, becomes an optional declared assumption and not a consequence of ignorance.
+
+% ============================================================================
+\section{Exchange 3: What Then Justifies \texorpdfstring{$1+3$}{1+3} and Wall-Clock Time}\label{sec:ex3}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{if there are all these choices ($m$, $p_0$, gamma, epsilon, beta) not fixed by TOI how can we still justify the emergence of spacetime in $1+3$ dimensions with the epistemic time dimension compatible with physical wall-clock time ?}
+\end{quote}
+
+\subsection*{Claude}
+
+\statusbox[shadewin]{\textbf{Opinion.} The free choices do not threaten the Lorentzian cone, the single time dimension or the clock comparisons. They do threaten some of the ``zero-parameter'' numbers. The spatial dimension $3$ is not derived by the theory at all. It is selected, and I think it can be justified by a different, parameter-free route.}
+
+\statusbox[warnbg]{\textbf{Corrected on writing up.} In the conversation I said that my statistical default $\gamma=1$ ``has no horizon, hence no lightcone'', and that a horizon is therefore the postulate behind the cone. I had not then read Exchange~5 of \texttt{Dialog~0}, where the signature comes from the Hessian of the on-shell potential. Under that mechanism the statement is wrong: Proposition~\ref{prop:hessian} shows the Lorentzian signature without any horizon. Sections~\ref{sec:not-constants}--\ref{sec:survives} below are stated in the corrected form. See also Section~\ref{sec:corrections}.}
+
+\subsection{The five choices are not five constants}\label{sec:not-constants}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{$p_0$ is the apex, not a parameter.} A causal structure is a cone at every point, so $p_0$ must be free. Near any $p_0$ every $I_\delta$ reduces to $\frac12 d^2$ in the Information Metric, so the local structure is the same everywhere.
+  \item \textbf{The physics programme is the case $m=1$.} By Proposition~\ref{prop:m-fold}(a), with one datum $\gamma$, $\varepsilon$ and $\beta$ are a single number, $r_H^2 = 2/(\beta\nu)$. For general $(m,\gamma)$ the local metric at the centre sees only $\beta_{\mathrm{eff}} = \gamma\,m\,(1-\nu)$ (Proposition~\ref{prop:hessian}(c)); the shape parameter $\varepsilon$ enters only away from the centre.
+  \item \textbf{$\beta$ is a scale, not a pick.} The \texttt{epistemic-relativity} ledger runs a Ricci flow in $\lambda = 1/\beta$. Read that way $\beta$ is the flow variable, and the physical value is a fixed point to be measured, as the \texttt{README} there concedes for $r_H^{\mathrm{phys}}$. One tension should be resolved explicitly: $\beta$ is an observer's precision in the clock theorem S2 and a universal constant in $\beta_{EH}$.
+  \item \textbf{The metric rule is a postulate; the horizon is a second one.} The Lorentzian metric needs the Massieu Hessian rule, which the newer \texttt{Dialog~0} lists as its third postulate. It does not need $\gamma>1$. What $\gamma>1$ adds is compact support, and with it the hard-edge predictions: regular cores, cliffs, fission, ultraviolet cut-offs.
+\end{itemize}
+
+\begin{proposition}[The Hessian signature does not need a horizon]\label{prop:hessian}
+Let $F_\nu(t,\theta) = \nu\,(t\,N(\theta))^{1/\nu}$ on $(0,\infty)\times\{N>0\}$ with one spatial coordinate $x$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\det\nabla^2_{t,x}F_\nu = -\frac{1}{\nu}(tN)^{2/\nu-2}\bigl[(2-\nu)N'^2-(1-\nu)NN''\bigr]$. The Hessian is Lorentzian $(1,1)$ exactly where $(1-\nu)\,N N'' < (2-\nu)\,N'^2$; at $\nu=\frac12$, where $NN''<3N'^2$. Concavity of $N$ is sufficient, not necessary.
+  \item At $\gamma=1$ on a Gaussian location model, $N = H^m = e^{-ax^2}$ and at $\nu=\frac12$ $\det\nabla^2F = -2a\,t^2(1+4ax^2)\,e^{-4ax^2}<0$ for every $x$. The metric is Lorentzian everywhere and there is no horizon.
+  \item At the centre, with $N = 1-\beta\nu\,x^2/2$: $g_{tt} = \frac{1-\nu}{\nu}t^{1/\nu-2}$, $g_{xx} = -\beta\nu\,t^{1/\nu}$, so the null cone is
+  \[
+    \Bigl(\frac{dx}{d\ln t}\Bigr)^2 = \frac{1-\nu}{\beta\nu^2} = \frac{1-\nu}{\nu}\cdot\frac{r_H^2}{2}.
+  \]
+  The speed is $c_\nu = \sqrt{(1-\nu)/\nu}$ when length is measured in units of $r_H/\sqrt2$. For the family \eqref{eq:m-droplet}, $\beta$ is replaced by $\beta_{\mathrm{eff}} = \gamma m(1-\nu)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct differentiation; (a)--(c) were verified symbolically (Appendix~\ref{app:checks}). The $d$-dimensional statement under $K_N = -\nabla^2_\theta N\succ0$ is \texttt{Dialog~0}, Exchange~5; only the one-dimensional case was rechecked here.
+\end{proof}
+
+So the multiplier is the conversion factor between Information-Metric radians and $e$-folds of $t$. Different choices of $(m,\gamma,\beta)$ change that unit and nothing else in the local cone.
+
+\subsection{What survives the freedom}\label{sec:survives}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{The ``1''.} Time is the total mass $t$ of an unnormalized measure, and any model has exactly one such scalar.
+  \item \textbf{Signature and speed.} By Proposition~\ref{prop:hessian} the signature depends on $\nu$, the Hessian rule and a non-degenerate maximum of $N$, and on none of $m$, $\gamma$, $\varepsilon$, $p_0$. The speed $c_\nu$ depends only on $\nu$ in horizon units.
+  \item \textbf{Clock ratios.} Theorem S2 of the ledger is the right kind of statement: $t\mapsto\Lambda t$ cancels in $dt/t$, and tick ratios do not depend on $\beta_A\neq\beta_B$. If $t$ is read instead as the Droplet's own mass, then locally $t_\nu(\beta)\propto r_H^D$ and $\tau=\ln t = D\ln r_H + \text{const}$ under any parametrization, so the choices move only the origin.
+\end{itemize}
+
+\subsection{What does not survive}\label{sec:not-survive}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Profile-dependent numbers.} $2/45$, $0.8761$, $\sqrt{10}$ and the cliff at $\omega=2T_U$ depend on the exact shape $(1-x^2)_+^2$. If $m$ floats the profile is $[1-\gamma(1-e^{-s})]_+^2$ with $s = -\ln\varepsilon\cdot x^2$. Table~\ref{tab:profile} shows one profile moment moving with $\varepsilon$. The downstream numbers themselves were not recomputed; I would expect them to move as well. Keeping them requires stating ``one datum, $m=1$'' as an explicit postulate. The Einstein--Hilbert coefficient is harmless in this respect: it only renormalizes the unknown scale $r_H$.
+  \item \textbf{Wall-clock compatibility as emergence.} As the ledger states them, the clock theorems S1--S4 are set inside $\mathcal{C}\ell^+(1,3)$ with a shared metric assumed. They show that epistemic clocks are consistent with a $1+3$ Lorentzian world, not that one emerges. \texttt{Dialog~01} takes the same position and states it more carefully than I did: no claim for isolated unitary clocks, where $\delta t\equiv0$; a verified lightcone for open measurement records; and one untested frontier.
+  \item \textbf{$d=3$.} The dimension of $M$ is the choice of model, and the theory runs equally at $d=524{,}800$. \texttt{Dialog~0}, Exchange~5, gives the signature $(1,d)$ for every $d\ge1$. The Tier-2 arguments single out $D=4$ among $1+d$, but $d=7$ and $d=11$ also pass the chirality test $d\equiv3 \pmod 4$.
+\end{itemize}
+
+\begin{table}[ht!]
+\centering
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\varepsilon = 1-1/\gamma$ & $\to 1$ (pure Droplet) & $0.999$ & $0.9$ & $0.5$ & $0.1$ & $0.01$ \\
+\midrule
+$E[r^2]/r_H^2$ & $0.4000$ & $0.4000$ & $0.3958$ & $0.3711$ & $0.2984$ & $0.2045$ \\
+\bottomrule
+\end{tabular}
+\caption{Second radial moment of the profile $[1-\gamma(1-e^{-s})]_+^2$, $s=-\ln\varepsilon\,(r/r_H)^2$, in $D=4$ at $\nu=\frac12$. The pure Droplet value is $D/(D+6)$.}
+\label{tab:profile}
+\end{table}
+\FloatBarrier
+
+\subsection{A parameter-free route to \texorpdfstring{$\R^{1,3}$}{R(1,3)}}\label{sec:qubit}
+
+Take the smallest non-commutative system, a qubit, and its unnormalized states
+\[
+  \rho = \tfrac12\bigl(t\,\mathbf 1 + x\cdot\sigma\bigr), \qquad (t,x)\in\R\times\R^3 .
+\]
+
+\begin{proposition}[The qubit state cone is the forward lightcone]\label{prop:qubit}
+For $\rho$ as above:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\det\rho = \frac14\bigl(t^2-|x|^2\bigr)$ and $\tr\rho = t$. The eigenvalues are $\frac12(t\pm|x|)$, so $\rho\ge0$ if and only if $t\ge|x|$: positivity is the forward lightcone of $\R^{1,3}$, and pure states are its null rays.
+  \item $\rho\mapsto A\rho A^\dagger$ with $A\in SL(2,\C)$ preserves $\det\rho$ and the cone, and realizes the proper orthochronous Lorentz group.
+  \item The slices $\det\rho=\text{const}$ are hyperboloids $H^3$ of constant negative curvature, the Milne foliation of the cone interior.
+\end{enumerate}
+\end{proposition}
+
+These are classical facts~\cite{penrose1984,weizsacker1985}. The inputs are $\delta=\frac12$ (the only exponent at which non-commuting observables exist, if Section~\ref{sec:limits} holds), complex scalars (real symmetric $2\times2$ matrices give $1+2$, quaternionic Hermitian give $1+5$), and minimality. None of $m$, $p_0$, $\gamma$, $\varepsilon$, $\beta$ enters. The lightcone is then a positivity wall, the same mechanism as the Droplet's $[\,\cdot\,]_+$, and the $K=-1$ Milne vacuum of the ledger appears as (c). For complex over real scalars there are independent arguments from local tomography~\cite{hardy2001}.
+
+\begin{remark}[Consonance with \texttt{Dialog~01}; added on writing up]\label{rem:kraus}
+\texttt{Dialog~01} takes epistemic time to be the surviving mass $t_k = \|\tilde\psi_k\|^2$ of the unnormalized state under continuous measurement. In the picture above that is $\tr\rho = t$. A measurement update $\rho\mapsto K\rho K^\dagger$ with $\det K\neq0$ satisfies $\det(K\rho K^\dagger) = |\det K|^2\det\rho$, so it acts on $(t,x)$ as a Lorentz transformation times a dilation. A unitary $K\in SU(2)$ is a spatial rotation and leaves $t$ fixed, which is \texttt{Dialog~01}'s $\delta t\equiv0$ on closed clocks. The lightcone reported there on real hardware is $(1,2)$ on the Bloch disk, and the real slice of the construction above is $1+2$. I have not examined how that lightcone was computed, so this is a suggestion to check, not a result.
+\end{remark}
+
+\textbf{The limit of the proposal.} Proposition~\ref{prop:qubit} gives the state cone of one qubit, not a manifold of events. Passing from the one to the other is the open problem of Weizs\"acker's programme, and nothing here closes it. Attaching the construction to the Theory of Ignorance is my suggestion; it has not been checked against \texttt{Spacetime\_From\_Ignorance.pdf}.
+
+% ============================================================================
+\section{Corrections Made on Writing Up}\label{sec:corrections}
+% ============================================================================
+
+Two statements from the conversation are changed in this write-up, both after reading the five-exchange \texttt{Dialog~0}.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
+  \item \textbf{``$\gamma=1$ has no horizon, hence no lightcone.''} Withdrawn. With the Massieu Hessian rule the signature is Lorentzian without a horizon (Proposition~\ref{prop:hessian}). The corrected statement is that the Hessian rule is the postulate behind the cone, and $\gamma>1$ is a separate assumption behind the compact-support predictions. This makes the cone more robust to the free choices than I said, and it removes the apparent conflict between my statistical default $\gamma=1$ and the physics programme.
+  \item \textbf{``Locally $\tau=\ln t=D\ln r_H+\text{const}$.''} Qualified. That used $t$ as the Droplet's own mass $t_\nu(\beta)$. In Exchange~5 $t$ is the free ray coordinate, independent of $\beta$, and the choices enter only through the unit conversion of Proposition~\ref{prop:hessian}(c). Both readings are now stated in Section~\ref{sec:survives}.
+\end{enumerate}
+
+Two items were added that were not in the conversation: Remark~\ref{rem:ex5-pairing} on the Theory--Data pairing of Exchange~5, and Remark~\ref{rem:kraus} on the consonance with \texttt{Dialog~01}. Table~\ref{tab:profile} is also new; in the conversation the dependence on the profile was asserted without a computed example.
+
+% ============================================================================
+\appendix
+\section{What Was and Was Not Checked}\label{app:checks}
+% ============================================================================
+
+The script \texttt{dialogC1\_checks.py}, next to this file, reproduces every item in the first list (NumPy 1.26, SciPy 1.12, SymPy 1.13).
+
+\textbf{Checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Theorem~\ref{thm:sandwich}: the sandwich on the coin example at $\delta = 0.2, 0.5, 0.8$ returns $1.00$; the linear pairing returns $20.00$ and $9.13$. $\bra P = \nabla\Phi_\delta(\ket P)$ symbolically.
+  \item Proposition~\ref{prop:brackets}: \eqref{eq:I-brackets}, \eqref{eq:chain-brackets} and $H = 1-\nu(1-\nu)I_{1-\nu}$ on a random discrete model ($\nu=0.3$), to rounding error.
+  \item Remark~\ref{rem:erratum}: numerical minimizer $0.26836$ against the corrected form $0.26836$ and the Table~1 form $0.23889$.
+  \item Proposition~\ref{prop:m-fold}: $H^m$ for product measures ($m=3$).
+  \item Proposition~\ref{prop:cov-match}: the radial moment by quadrature for $(D,1/\nu) = (4,2), (7,2), (3,4)$.
+  \item Table~\ref{tab:profile}: by quadrature.
+  \item Proposition~\ref{prop:hessian}: the determinant for general $\nu$, the two explicit profiles at $\nu=\frac12$, and the null cone at the centre, symbolically.
+  \item Proposition~\ref{prop:qubit}(a): determinant, trace and eigenvalues symbolically.
+\end{enumerate}
+
+\textbf{Not checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item The statements on Hermitian operators and isometries of $L^r$, $r\neq2$ (Section~\ref{sec:limits}), and all bibliographic details, are from memory.
+  \item The minimal $m$ for finite prior mass was not computed for any model. No posterior was computed on data.
+  \item The downstream ``zero-parameter'' numbers ($2/45$, $0.8761$, $\sqrt{10}$) were not recomputed under a changed profile.
+  \item The $d$-dimensional Hessian statement, the Lean files of the clock theorems, and the hardware analysis of \texttt{Dialog~01} were not examined.
+  \item \texttt{Spacetime\_From\_Ignorance.pdf} and \texttt{The\_Unnormalized\_Droplet\_Lightcone.pdf} were not read.
+\end{enumerate}
+
+\begin{thebibliography}{16}
+
+\bibitem{aav1988}
+Y.\ Aharonov, D.\ Z.\ Albert and L.\ Vaidman,
+``How the result of a measurement of a component of the spin of a spin-$\frac12$ particle can turn out to be 100,''
+\emph{Physical Review Letters} \textbf{60}, 1351--1354 (1988).
+
+\bibitem{berger1996}
+J.\ O.\ Berger and L.\ R.\ Pericchi,
+``The intrinsic Bayes factor for model selection and prediction,''
+\emph{Journal of the American Statistical Association} \textbf{91}, 109--122 (1996).
+
+\bibitem{berk1966}
+R.\ H.\ Berk,
+``Limiting behavior of posterior distributions when the model is incorrect,''
+\emph{Annals of Mathematical Statistics} \textbf{37}, 51--58 (1966).
+
+\bibitem{bonsall1971}
+F.\ F.\ Bonsall and J.\ Duncan,
+\emph{Numerical Ranges of Operators on Normed Spaces and of Elements of Normed Algebras},
+London Mathematical Society Lecture Note Series~2, Cambridge University Press, 1971.
+
+\bibitem{dialog0}
+C.\ C.\ Rodr\'iguez and Antigravity,
+\emph{Dialog~0: First-Principles Derivation of the Droplet from the Banach Embedding of Finite Measures},
+December 22--24, 2026, \texttt{omega0.xyz/omega8008/dialog0.pdf}; and \emph{Dialog~01: Where Epistemic Time Stands Experimentally}, December 25, 2026.
+
+\bibitem{fleming2003}
+R.\ J.\ Fleming and J.\ E.\ Jamison,
+\emph{Isometries on Banach Spaces: Function Spaces},
+Chapman \& Hall/CRC, 2003.
+
+\bibitem{giles1967}
+J.\ R.\ Giles,
+``Classes of semi-inner-product spaces,''
+\emph{Transactions of the American Mathematical Society} \textbf{129}, 436--446 (1967).
+
+\bibitem{hardy2001}
+L.\ Hardy,
+``Quantum theory from five reasonable axioms,''
+arXiv:quant-ph/0101012 (2001).
+
+\bibitem{lamperti1958}
+J.\ Lamperti,
+``On the isometries of certain function-spaces,''
+\emph{Pacific Journal of Mathematics} \textbf{8}, 459--466 (1958).
+
+\bibitem{lumer1961}
+G.\ Lumer,
+``Semi-inner-product spaces,''
+\emph{Transactions of the American Mathematical Society} \textbf{100}, 29--43 (1961).
+
+\bibitem{lumer1963}
+G.\ Lumer,
+``On the isometries of reflexive Orlicz spaces,''
+\emph{Annales de l'Institut Fourier} \textbf{13}, 99--109 (1963).
+
+\bibitem{penrose1984}
+R.\ Penrose and W.\ Rindler,
+\emph{Spinors and Space-Time}, Vol.~1,
+Cambridge University Press, 1984.
+
+\bibitem{weizsacker1985}
+C.\ F.\ von Weizs\"acker,
+\emph{Aufbau der Physik},
+Hanser, M\"unchen, 1985.
+
+\end{thebibliography}
+
+\end{document}
