@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2.2em
+
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\braket}[2]{\langle #1 \,|\, #2 \rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\SL}{\mathrm{SL}}
+
+\title{\vspace{-1.9cm}\textbf{Dialog C3: The Hessian Metric against Bisognano--Wichmann,\\ and a Primer on Modular Flows and Modular Forms}\\[6pt]
+\large A Curved Milne Wedge with a Dilation, Not a Boost;\\
+the Modular Operator Built from Matrices; Modular Forms Built from Lattices;\\
+Where the Two Subjects Meet}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Claude\thanks{Anthropic. Continuation of \texttt{Dialog~C2}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Two exchanges that continue \texttt{Dialog~C2}~\cite{dialogC2}.
+
+\textbf{Exchange~1} (Section~\ref{sec:ex1}) carries out the test left open there: is the Hessian metric of \texttt{Dialog~0} on $(t,\theta)$, for the Gaussian location model, the Bisognano--Wichmann wedge? It is not. The Hessian metric is exactly conformal to a flat wedge, so its light cones are those of a wedge, but it is curved, it has no boost isometry, its Droplet horizon is a curvature singularity, and it has no $2\pi$. Its one exact symmetry is the dilation $t\mapsto\lambda t$. That agrees with \texttt{Dialog~C2}, where the modular parameter is conjugate to $\ln t$, and it points to the forward-cone theorem (modular flow $=$ dilations) as the right comparison, not to the wedge theorem (modular flow $=$ boosts).
+
+\textbf{Exchange~2} (Section~\ref{sec:ex2}) is a primer, from the beginning, on two unrelated uses of the word \emph{modular}. The \emph{modular flow} is built from a density matrix in four steps and is the time evolution for which that state is thermal equilibrium. \emph{Modular forms} are functions of the shape of a lattice that transform simply when the basis of the lattice is changed. The two meet in three places that matter for this project: the theta experiment of \texttt{Dialog~C2}, the Fisher geometry of the Gaussian family, and the Bost--Connes system.
+
+Section~\ref{sec:status} separates what is proved here, what is cited from memory, and what is conjecture. Appendix~\ref{app:checks} lists what was and was not checked; the script has 73 checks and all pass.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\newpage
+\hrule
+\medskip
+{\small\raggedright\emph{Status in one paragraph.} The propositions below are elementary and are proved or checked numerically here. The theorems that give them their meaning (Tomita--Takesaki, Connes, Bisognano--Wichmann, Buchholz, Hecke, Mordell, Deligne, Jacobi, Bost--Connes, Ghys) are textbook material cited from memory and were not checked against the sources. A reader new to the vocabulary should read Exchange~2 first; Exchange~1 comes first only because it was asked first. The user's questions are quoted verbatim.\par}
+\medskip
+\hrule
+
+% ============================================================================
+\section{Exchange 1: The Hessian Metric against Bisognano--Wichmann}\label{sec:ex1}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{work out the Hessian metric vs Bisognano--Wichmann for Gaussian location (I think we did that with Antigravity and it checks\dots\ but I could be wrong\dots.\ let me see what you get)}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} It does not check as stated. The Hessian metric of the Gaussian location model is conformal to a flat wedge, but it is curved, it has no boost isometry, and it has no $2\pi$. What survives is weaker: the cone structure of a wedge, and a dilation in $\ln t$ in the place where Bisognano--Wichmann has a boost.}
+
+\subsection{Setup}\label{sec:setup}
+
+The object is the Massieu potential of \texttt{Dialog~0}, Exchange~5, and its Hessian in the affine coordinates $(t,\theta)$:
+\[
+F_\nu(t,\theta)=\nu\,\bigl(t\,N(\theta)\bigr)^{1/\nu},\qquad N=\pi_0^{\nu}-\beta\nu D,\qquad g=\nabla^2F_\nu .
+\]
+Here $t>0$ is the mass of the unnormalized measure and $N$ is the survival margin. I take $\pi_0=1$ and the sign convention in which $t$ is timelike, so a Lorentzian $g$ has signature $(+,-)$.
+
+For the one-dimensional Gaussian location model $p_\theta=N(\theta,\sigma^2)$ write $x=(\theta-\theta_0)/\sigma$, the Fisher arc length. Then
+\[
+H(x)=\int p_\theta^{1-\nu}p_{\theta_0}^{\nu}=e^{-\nu(1-\nu)x^2/2},\qquad D=\frac{1-H}{\nu(1-\nu)},\qquad N=1-\gamma\,(1-H),\quad \gamma=\frac{\beta}{1-\nu}.
+\]
+At $\nu=\frac12$ this is $H=e^{-x^2/8}$. Two cases are used below: $\gamma=1$, where $N=H$ has no horizon, and $\gamma>1$, where $N$ vanishes at the Droplet horizon $H=1-1/\gamma$.
+
+The Bisognano--Wichmann theorem~\cite{bisognano1975} says that for the vacuum of a quantum field restricted to the Rindler wedge $\{X>|T|\}$ of Minkowski space, the modular flow (Section~\ref{sec:flow}) is the Lorentz boost by rapidity $2\pi s$. Its geometry has four features that can be tested: the space is flat; the boost is an isometry; the horizon is a regular null line; and the boost is periodic with period $2\pi$ in imaginary rapidity.
+
+\subsection{The Hessian metric is conformal to a flat wedge}\label{sec:structure}
+
+\begin{proposition}[Structure of the Hessian metric]\label{prop:structure}
+Let $N>0$ and $W=(2-\nu)N'^2-(1-\nu)NN''>0$, the Lorentzian condition of \texttt{Dialog~C1}. Then
+\[
+\nabla^2F_\nu=\frac{1-\nu}{\nu}\,N^{-1/(1-\nu)}\bigl(dS^2-S^2\,d\chi^2\bigr),\qquad
+S=2\nu\,\bigl(t\,N^{1/(1-\nu)}\bigr)^{1/(2\nu)},\qquad
+d\chi=\frac{\sqrt{\nu W}}{2\nu(1-\nu)\,N}\,dx .
+\]
+At $\nu=\frac12$ this reads
+\[
+\nabla^2\bigl(\tfrac12t^2N^2\bigr)=N^{-2}\bigl(dS^2-S^2\,d\chi^2\bigr),\qquad S=tN^2,\qquad d\chi=\frac{\sqrt{3N'^2-NN''}}{N}\,dx .
+\]
+\end{proposition}
+
+\begin{proof}
+At $\nu=\frac12$: $F_{tt}=N^2$, $F_{tx}=2tNN'$, $F_{xx}=t^2(N'^2+NN'')$. On the right, $dS=N^2dt+2tNN'dx$, so $N^{-2}dS^2=N^2dt^2+4tNN'\,dt\,dx+4t^2N'^2dx^2$, and $N^{-2}S^2d\chi^2=t^2(3N'^2-NN'')\,dx^2$. The difference is the Hessian. For general $\nu$ I did not write out the algebra; the identity was verified numerically at three pairs $(\nu,N)$ (Appendix~\ref{app:checks}).
+\end{proof}
+
+The bracket $dS^2-S^2d\chi^2$ is flat. With $T=S\cosh\chi$ and $X=S\sinh\chi$ it is $dT^2-dX^2$ on the future wedge $T>|X|$, the Milne wedge, with $S$ its proper time and $\chi$ its rapidity. Three consequences hold for every margin $N$.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Light cones.} The null curves of $g$ are exactly $S\,e^{\pm\chi}=\text{const}$. The causal structure is that of a wedge.
+  \item \textbf{Rapidity is Fisher length.} For $N=1-\beta\nu x^2/2+\dots$ near the centre, $\chi'(0)=\sqrt{\gamma}/2$ for every $\nu$. At $\gamma=1$ the rapidity is half the Fisher distance. This reproduces the centre cone of \texttt{Dialog~C1}, $(dx/d\ln t)^2=(1-\nu)/(\beta\nu^2)$.
+  \item \textbf{The dilation is exact.} $F_\nu$ is homogeneous of degree $1/\nu$ in $t$, so $t\mapsto\lambda t$ sends $g$ to $\lambda^{1/\nu}g$. The vector field $t\,\partial_t$ is a homothety of $g$ and a conformal Killing vector of its conformal class.
+\end{itemize}
+
+\subsection{Curvature and symmetries}\label{sec:curv}
+
+\begin{proposition}[When the Hessian metric is flat]\label{prop:curv}
+Let $\nu=\frac12$ and $\omega=-\ln N$, regarded as a function of $\chi$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1.5pt]
+  \item The scalar curvature is $R=2\,\omega''(\chi)/(tN)^2$.
+  \item The field $\partial_\chi+a\,S\partial_S$ is a Killing vector if and only if $\omega'(\chi)\equiv-a$.
+  \item The following are equivalent: $g$ is flat; $g$ has a Killing vector of the form in (b); $NN''=\kappa N'^2$ for a constant $\kappa<3$; $N$ is an exponential $e^{ax+b}$ or a power $(ax+b)^p$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For $g=e^{2\omega}\hat g$ in two dimensions with $\hat g$ flat, $R=-2e^{-2\omega}\,\hat\Box\,\omega$, and on $\hat g=dS^2-S^2d\chi^2$ a function of $\chi$ alone has $\hat\Box\,\omega=-\omega''/S^2$. With $e^{-2\omega}=N^2$ and $S=tN^2$ this is (a). (b) The boost $\partial_\chi$ is Killing for $\hat g$ and the dilation $S\partial_S$ scales it by $2$, so the Lie derivative of $g$ along the field is $2(\omega'+a)\,g$. (c) From the definition of $\chi$, $\omega'(\chi)=-N'/\sqrt{3N'^2-NN''}$, which is constant exactly when $NN''/N'^2$ is a constant $\kappa$. The solutions are the exponential ($\kappa=1$) and the powers with $p=1/(1-\kappa)$.
+\end{proof}
+
+So in the flat cases there is a genuine boost, and it mixes a translation of the parameter with a rescaling of the mass. The Gaussian location model is not one of them: for $N=e^{-x^2/8}$, $NN''/N'^2=1-4/x^2$.
+
+\textbf{Gaussian location, $\gamma=1$, $\nu=\frac12$.} The margin is $N=e^{-x^2/8}$ and
+\[
+\chi(x)=\tfrac14\Bigl[x\sqrt{1+\tfrac{x^2}{2}}+\sqrt2\,\operatorname{arcsinh}\tfrac{x}{\sqrt2}\Bigr],\qquad
+R=\frac{8\,e^{x^2/4}}{t^2\,(x^2+2)^2}.
+\]
+The curvature is $2/t^2$ at the centre and grows without bound in $x$. This metric has no Killing vector at all: a Killing vector must preserve both $R$ and $|\nabla R|^2$, and $dR\wedge d|\nabla R|^2\ne0$ (Appendix~\ref{app:checks}).
+
+\textbf{Gaussian location, $\gamma>1$: the horizon.} As $N\to0$ at fixed $t$, $S=tN^2\to0$ and $\chi\to\infty$ with $S\,e^{\pm\chi}\to0$: the whole horizon line is sent to the apex of the wedge, not to one of its null edges. Expanding Proposition~\ref{prop:curv}(a) near $N=0$ gives
+\[
+t^2N\,R\;\longrightarrow\;-\frac{N''}{9\,N'^2}\Big|_{N=0},
+\]
+so the curvature diverges like $1/N$ unless $N''$ vanishes at the horizon. For the Gaussian Droplet the limit is $(1-\ln4)/(18\ln2)=-0.0310$ at $\gamma=2$ and $(1-\ln9)/(9\ln3)=-0.1211$ at $\gamma=\frac32$. The Droplet horizon is a curvature singularity of the Hessian metric.
+
+\subsection{The exactly flat case: a linear margin}\label{sec:linear}
+
+Near a horizon $N$ is linear to first order. The linear case can be solved exactly.
+
+\begin{proposition}[Flat chart for $N=\xi$]\label{prop:linear}
+Let $N=\xi>0$ and $k=\sqrt{\nu/(2-\nu)}$. Put
+\[
+U=t^{(1-k)/(2\nu)}\,\xi^{(1+k)/(2\nu)},\qquad V=t^{(1+k)/(2\nu)}\,\xi^{(1-k)/(2\nu)} .
+\]
+Then $\nabla^2F_\nu=\nu(2-\nu)\,(dU\,dV+dV\,dU)$ and $F_\nu=\nu\,UV$. The map $(t,\xi)\mapsto(U,V)$ is a bijection of the quadrant $t,\xi>0$ onto the wedge $U,V>0$. The boost $U\mapsto\lambda^{-k/\nu}U$, $V\mapsto\lambda^{k/\nu}V$ is the map $t\mapsto\lambda t$, $\xi\mapsto\xi/\lambda$.
+\end{proposition}
+
+\begin{proof}
+$F_{tt}=\frac{1-\nu}{\nu}UV/t^2$ and $F_{t\xi}=\frac1\nu UV/(t\xi)$, since $UV=(t\xi)^{1/\nu}$. With exponents $\alpha=(1-k)/(2\nu)$ and $\beta=(1+k)/(2\nu)$, the right side has $tt$ component $2\nu(2-\nu)\alpha\beta\,UV/t^2$ and $t\xi$ component $\nu(2-\nu)(\alpha^2+\beta^2)\,UV/(t\xi)$. Now $\alpha\beta=(1-\nu)/(2\nu^2(2-\nu))$ and $\alpha^2+\beta^2=1/(\nu^2(2-\nu))$. The $\xi\xi$ component follows from the symmetry $t\leftrightarrow\xi$, which exchanges $U$ and $V$. The logarithms of $U,V$ are an invertible linear map of the logarithms of $t,\xi$.
+\end{proof}
+
+Three things follow. First, the Massieu potential itself is the Minkowski interval from the corner, $F_\nu=\nu\,UV$, and the boost is the flow that keeps the surviving density $tN$ fixed while trading mass against margin. Second, the line $\xi=0$ is again the apex $U=V=0$; the null edges of the wedge are reached only as $t\to\infty$ with $\xi\to0$, or the reverse. Third, the chart is made of irrational powers. The rapidity is $\chi=\frac{k}{2\nu}\ln(t/\xi)$, so one turn of $\arg t$ by $2\pi$ is an imaginary rapidity of $\pi/\sqrt{\nu(2-\nu)}$, which is $2\pi/\sqrt3$ at $\nu=\frac12$ and not $2\pi$. It equals $2\pi$ only at $\nu=1-\frac{\sqrt3}{2}\approx0.134$, and I attach no meaning to that value.
+
+\subsection{The comparison}\label{sec:compare}
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Bisognano--Wichmann wedge} & \textbf{Hessian metric, Gaussian location, $\nu=\frac12$} \\
+\midrule
+Flat & yes & no: $R=8e^{x^2/4}/(t^2(x^2+2)^2)$ at $\gamma=1$ \\
+Boost isometry & yes, and it is the modular flow & none; at $\gamma=1$ there is no Killing vector at all \\
+Exact symmetry & the boost & the dilation $t\mapsto\lambda t$, a homothety ($g\mapsto\lambda^2g$) \\
+Horizon & a regular null line & $N=0$ is sent to the apex, and $R\approx-N''/(9N'^2\,t^2N)$ diverges there \\
+$2\pi$ period & in imaginary rapidity & none: $H(i\varphi)=e^{+\varphi^2/8}$ is not periodic, and the flat chart of Proposition~\ref{prop:linear} gives $2\pi/\sqrt3$ \\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+\subsection{What does check}\label{sec:doescheck}
+
+\textbf{The cone structure.} By Proposition~\ref{prop:structure} the null cones are exactly those of a Milne wedge, for every margin and every $\nu$.
+
+\textbf{Modular time is $\ln t$.} The one exact conformal symmetry is the dilation in $t$. In \texttt{Dialog~C2} the modular parameter $s$ enters through $t^{is}=e^{is\ln t}$, so it is conjugate to $\ln t$. The two agree. The matching theorem in field theory is therefore not the wedge theorem but the forward-cone theorem: for a free massless field, the vacuum modular flow of the forward light cone is the group of dilations (Buchholz~\cite{buchholz1978}; the double-cone version is Hislop and Longo~\cite{hislop1982}). I cite this from memory. It holds only for massless fields, where the dilation is a symmetry, and it is a statement about a conformal symmetry, as here.
+
+\textbf{The Eguchi cone, in one dimension.} The anchor-free cone of \texttt{Dialog~0}, $dT^2-T^2ds^2_{\text{Info}}$, over the one-parameter location model is $dT^2-T^2dx^2$. That is exactly the Milne wedge, with translation in $\theta$ as the boost. This is true of every one-parameter model, so it tests nothing. In three dimensions the Fisher metric of Gaussian location is flat $\R^3$ and the cone over it is not flat: its Ricci tensor is $\operatorname{diag}(0,2,2,2)$ and $|R|=6/T^2$. A cone is flat only over a slice of curvature $-1$, which is the Milne result recorded in \texttt{epitimedialog2}.
+
+\begin{proposition}[The sample side: a coherent state]\label{prop:coherent}
+Take $\sigma=1$, $q=N(0,1)$, $p=N(\theta,1)$, so the likelihood ratio is $\Delta=p/q=e^{\theta u-\theta^2/2}$, and let $\xi_0=q^{1/2}$. For $z=\delta+is$, the vector $\Delta^{z}\xi_0$ satisfies $(\tfrac u2+\tfrac{d}{du})\Delta^z\xi_0=z\theta\,\Delta^z\xi_0$. It is the coherent state centred at position $2\delta\theta$ and momentum $s\theta$, and
+\[
+F(z)=\int p^{z}q^{1-z}=e^{-z(1-z)\theta^2/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+$\Delta^z\xi_0\propto e^{z\theta u}e^{-u^2/4}$ and $(\frac u2+\frac{d}{du})e^{z\theta u-u^2/4}=z\theta\,e^{z\theta u-u^2/4}$. The integral is a Gaussian moment generating function.
+\end{proof}
+
+So the complex Neveu exponent $z$ is, up to the factor $\theta$, the coherent-state label: the real part moves the state in position, the imaginary part in momentum. The modular flow $s\mapsto\Delta^{is}$ of Gaussian location is a translation in phase space. It is not a hyperbolic rotation, and $F$ has no zeros.
+
+\subsection{Against the earlier work}\label{sec:earlier}
+
+I searched both repositories and found no calculation that compares the Hessian metric with the Bisognano--Wichmann geometry. What is there is Theorem~9 of \texttt{RESULTS.md} and Theorem~L2 of \texttt{LocalRindlerHorizon.lean}. Both take the Rindler modular Hamiltonian as given, which is the conclusion of Bisognano--Wichmann, and put Droplet weights on it in place of Gibbs weights. Neither derives a wedge from the Hessian metric. Together with the Milne cone over a slice of curvature $-1$, I think that is what checked. I did not rerun those results.
+
+Two limits on what is shown here. The Hessian metric depends on the affine coordinate chosen for $\theta$; I used the natural location coordinate. And everything in this section is for one parameter, $1+1$ dimensions; the $1+d$ Hessian was not analysed.
+
+% ============================================================================
+\section{Exchange 2: A Primer on Modular Flows and Modular Forms}\label{sec:ex2}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{I am going to need a primer on ``modular forms'' and ``modular flows'' from the VerY beginning from scratch please!}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[shadewin]{\textbf{In one paragraph.} The word \emph{modular} names two unrelated subjects. Both come from \emph{modulus}, a number that measures a scale or a shape. A \emph{modular flow} is the clock that a quantum state carries: the time evolution for which that state is thermal equilibrium. A \emph{modular form} is a function of the shape of a lattice that changes by a simple factor when the basis of the lattice is changed. They meet only at the end.}
+
+\subsection{The modulus a statistician already knows}\label{sec:haar}
+
+The oldest modular function is a ratio of two invariant measures on a group, and the first example is the location-scale group.
+
+\begin{proposition}[Left and right Haar measure of the location-scale group]\label{prop:haar}
+Let $G$ be the group of maps $u\mapsto au+b$ with $a>0$, so $(a,b)(a',b')=(aa',\,ab'+b)$. Then $da\,db/a^2$ is invariant under left translations, $da\,db/a$ is invariant under right translations, and a right translation by $(c,d)$ multiplies the left measure by $1/c$.
+\end{proposition}
+
+\begin{proof}
+Left translation by $(c,d)$ is $(a,b)\mapsto(ca,\,cb+d)$, with Jacobian $c^2$. Right translation is $(a,b)\mapsto(ac,\,ad+b)$, with Jacobian $c$.
+\end{proof}
+
+With $a=\sigma$ and $b=\mu$, the left measure $d\mu\,d\sigma/\sigma^2$ is the Fisher volume of the Gaussian family, the Jeffreys prior, and the right measure $d\mu\,d\sigma/\sigma$ is the right-invariant prior~\cite{berger1985}. The factor between them, $1/\sigma$ up to convention, is the \textbf{modular function} of the group. A group is called unimodular when this factor is $1$. The modular operator of Section~\ref{sec:flow} generalizes this ratio from groups to operator algebras, which is where its name comes from.
+
+\subsection{Part 1: the modular flow, built from matrices}\label{sec:flow}
+
+Take the algebra $M$ of $n\times n$ complex matrices and a state on it: a density matrix $\rho$ with all eigenvalues positive, so that the expectation of $A$ is $\tr(\rho A)$. The construction has four steps.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Make the state a vector.} Let the matrices themselves form a Hilbert space with $\braket{X}{Y}=\tr(X^*Y)$, and let $M$ act on it by left multiplication. Put $\Omega=\rho^{1/2}$. Then $\braket{\Omega}{A\Omega}=\tr(\rho A)$.
+  \item \textbf{Define the adjoint as seen from $\Omega$.} Let $S(A\Omega)=A^*\Omega$. Since $\rho$ is invertible, every vector is $A\Omega$ for exactly one $A$, so $S$ is a well-defined antilinear map.
+  \item \textbf{Polar-decompose it.} Write $S=J\Delta^{1/2}$ with $\Delta=S^*S$ positive and $J$ antiunitary.
+  \item \textbf{Take imaginary powers.} The modular flow is $\sigma_s(A)=\Delta^{is}A\,\Delta^{-is}$.
+\end{enumerate}
+
+\begin{proposition}[The construction, computed]\label{prop:tt}
+In the setting above:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1.5pt]
+  \item $SX=\rho^{-1/2}X^*\rho^{1/2}$, $\;\Delta X=\rho X\rho^{-1}$, $\;JX=X^*$.
+  \item $\Delta^{is}(A\Omega)=\sigma_s(A)\,\Omega$ with $\sigma_s(A)=\rho^{is}A\rho^{-is}$. Each $\sigma_s$ is an automorphism of $M$ and preserves the state.
+  \item $J$ carries left multiplication by $A$ to right multiplication by $A^*$. So $JMJ$ is the set of right multiplications, which is the commutant $M'$ of $M$.
+  \item The KMS condition holds: $\tr\bigl(\rho\,A\,\sigma_{-i}(B)\bigr)=\tr(\rho\,BA)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $X=A\rho^{1/2}$ then $A^*=\rho^{-1/2}X^*$, so $SX=\rho^{-1/2}X^*\rho^{1/2}$. For an antilinear map, $\braket{X}{S^*SY}=\braket{SY}{SX}=\tr(\rho Y\rho^{-1}X^*)=\braket{X}{\rho Y\rho^{-1}}$. Then $J\Delta^{1/2}X=(\rho^{1/2}X\rho^{-1/2})^*=SX$. (b) $\Delta^{is}(A\rho^{1/2})=\rho^{is}A\rho^{1/2}\rho^{-is}=(\rho^{is}A\rho^{-is})\rho^{1/2}$. (c) $J(A\,(JX))=(AX^*)^*=XA^*$. (d) $\sigma_{-i}(B)=\rho B\rho^{-1}$ and the trace is cyclic.
+\end{proof}
+
+\textbf{What it means.} Write $\rho=e^{-K}$. Then $\sigma_s(A)=e^{-isK}A\,e^{isK}$, which is Heisenberg time evolution with Hamiltonian $K$. The KMS condition is the characterization of thermal equilibrium at inverse temperature $1$~\cite{hhw1967}. So every faithful state carries its own clock: the one for which that state is equilibrium. The flow $\sigma_s$ is the only one-parameter group of automorphisms for which $\rho$ is a KMS state~\cite{takesaki1970}.
+
+\textbf{Three examples.}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{A qubit.} For $\rho=\operatorname{diag}(p,1-p)$, $\sigma_s(|0\rangle\langle1|)=e^{is\ln\frac{p}{1-p}}\,|0\rangle\langle1|$. The clock frequency is the log-odds.
+  \item \emph{An oscillator in a Gibbs state.} For $\rho\propto e^{-\beta\hbar\omega a^*a}$, $\sigma_s(a)=e^{i\beta\hbar\omega s}a$. Modular time is physical time measured in units of $\beta\hbar$, running backward in this sign convention. This is the sense of ``thermal time''~\cite{connesrovelli1994}.
+  \item \emph{Classical probability.} If every observable commutes with $\rho$ then $\sigma_s(A)=A$. A single classical state has no clock. With two measures something survives: the relative modular operator is the likelihood ratio $\Delta=p/q$, and $\braket{q^{1/2}}{\Delta^{z}q^{1/2}}=\int p^{z}q^{1-z}$ is the complex affinity of \texttt{Dialog~C2}.
+\end{itemize}
+
+\begin{proposition}[Two states, one flow up to a unitary]\label{prop:cocycle}
+Let $\rho$ and $\varphi$ be two faithful states with flows $\sigma^\rho$ and $\sigma^\varphi$, and let $u_s=\varphi^{is}\rho^{-is}$. Then $u_s$ is a unitary in $M$, $\;\sigma^\varphi_s(A)=u_s\,\sigma^\rho_s(A)\,u_s^*$, and $u_{s+r}=u_s\,\sigma^\rho_s(u_r)$.
+\end{proposition}
+
+\begin{proof}
+Substitute the definitions; $\rho^{-is}\rho^{is}=1$.
+\end{proof}
+
+\textbf{Infinite dimensions.} In quantum field theory the local algebras have no density matrices, but the map $S$ still exists, and the finite-dimensional statements above become theorems. I cite them from memory.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Tomita--Takesaki}~\cite{takesaki1970}. For a von Neumann algebra $M$ with a cyclic and separating vector $\Omega$, the closure of $S$ has a polar decomposition $J\Delta^{1/2}$ with $\Delta^{is}M\Delta^{-is}=M$ and $JMJ=M'$. This is Proposition~\ref{prop:tt}(b),(c) without a density matrix.
+  \item \textbf{Connes}~\cite{connes1973}. Proposition~\ref{prop:cocycle} holds in general. Changing the state changes the flow by an inner automorphism only, so the algebra has a canonical flow modulo inner automorphisms. That flow is a property of the algebra, not of the state.
+  \item \textbf{Bisognano--Wichmann}~\cite{bisognano1975}. For the vacuum and the Rindler wedge, $\Delta^{is}$ is the Lorentz boost by rapidity $2\pi s$ and $J$ is a reflection of the wedge onto the opposite wedge. An observer with acceleration $a$, whose proper time is the boost parameter, therefore sees the vacuum as thermal at temperature $a/2\pi$, the Unruh temperature~\cite{unruh1976}.
+  \item \textbf{The $2\pi$.} In wedge coordinates $T=\rho\sinh\eta$, $X=\rho\cosh\eta$, a boost by imaginary rapidity $i\pi$ sends $(T,X)$ to $(-T,-X)$, and by $2\pi i$ is the identity. This is the period tested in Section~\ref{sec:compare}.
+\end{itemize}
+
+\subsection{Part 2: modular forms, built from lattices}\label{sec:forms}
+
+\textbf{Lattices and their modulus.} A lattice in the plane is $\Lambda=\Z\omega_1+\Z\omega_2$ with $\omega_1,\omega_2\in\C$ not on a common line. Rotating and rescaling the plane does not change its shape, so the shape is the single number $\tau=\omega_2/\omega_1$, taken in the upper half-plane $\Hh=\{\im\tau>0\}$. This $\tau$ is the \emph{modulus} of the lattice.
+
+\textbf{The modular group.} One lattice has many bases. Changing basis by an integer matrix of determinant $1$ moves $\tau$ by
+\[
+\tau\;\longmapsto\;\frac{a\tau+b}{c\tau+d},\qquad a,b,c,d\in\Z,\quad ad-bc=1 .
+\]
+These matrices form $\SL(2,\Z)$, the modular group. It is generated by two moves, $T:\tau\mapsto\tau+1$ and $S:\tau\mapsto-1/\tau$. Every $\tau$ can be brought into the region $|\re\tau|\le\frac12$, $|\tau|\ge1$ by alternating them: subtract the nearest integer, invert if $|\tau|<1$, repeat. This is Euclid's algorithm. For example $\tau=7.3+0.02i$ lands on $0.1176+1.4706i$ after two inversions.
+
+\begin{definition}[Modular form]\label{def:form}
+A modular form of weight $k$ is a holomorphic function $f$ on $\Hh$, bounded as $\im\tau\to\infty$, with
+\[
+f\Bigl(\frac{a\tau+b}{c\tau+d}\Bigr)=(c\tau+d)^{k}f(\tau)\quad\text{for all of }\SL(2,\Z).
+\]
+It is enough to check the generators: $f(\tau+1)=f(\tau)$ and $f(-1/\tau)=\tau^{k}f(\tau)$.
+\end{definition}
+
+A standard source for everything in this part is Serre~\cite{serre1973}. Equivalently, $F(\Lambda)=\omega_1^{-k}f(\omega_2/\omega_1)$ is a function of the lattice alone, with $F(\lambda\Lambda)=\lambda^{-k}F(\Lambda)$: a modular form is a homogeneous function of lattices. The matrix $-1$ acts trivially on $\tau$, so $k$ must be even. Since $f(\tau+1)=f(\tau)$, there is a Fourier series
+\[
+f(\tau)=\sum_{n\ge0}a_n\,q^{n},\qquad q=e^{2\pi i\tau},
+\]
+and the coefficients $a_n$ are where the arithmetic lives.
+
+\textbf{Examples.} Let $\sigma_j(n)=\sum_{d\mid n}d^{\,j}$.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Eisenstein series.} For even $k\ge4$, $G_k(\tau)=\sum_{(m,n)\ne(0,0)}(m+n\tau)^{-k}$ is visibly a homogeneous function of the lattice. Normalized to constant term $1$, $G_k=2\zeta(k)E_k$ with
+  \[
+  E_4=1+240\sum_{n\ge1}\sigma_3(n)q^{n},\qquad E_6=1-504\sum_{n\ge1}\sigma_5(n)q^{n}.
+  \]
+  \item \emph{The discriminant.} $\;q\prod_{n\ge1}(1-q^{n})^{24}=(E_4^3-E_6^2)/1728=\sum_{n\ge1}\tau(n)q^{n}$, of weight $12$, with Ramanujan's $\tau(n)=1,-24,252,-1472,4830,-6048,\dots$ It is also written $\Delta$, and has nothing to do with the modular operator.
+  \item \emph{Theta.} $\theta(\tau)=\sum_{n\in\Z}e^{\pi in^2\tau}$.
+\end{itemize}
+
+\begin{proposition}[Theta inversion]\label{prop:theta}
+$\theta(-1/\tau)=\sqrt{\tau/i}\;\theta(\tau)$ and $\theta(\tau+2)=\theta(\tau)$.
+\end{proposition}
+
+\begin{proof}
+For $y>0$ the Fourier transform of $u\mapsto e^{-\pi yu^2}$ is $v\mapsto y^{-1/2}e^{-\pi v^2/y}$, because the Gaussian is its own Fourier transform. Poisson summation, $\sum_nf(n)=\sum_n\hat f(n)$, gives $\sum_ne^{-\pi n^2y}=y^{-1/2}\sum_ne^{-\pi n^2/y}$, which is the claim at $\tau=iy$. Both sides are holomorphic in $\tau$, so it holds on $\Hh$. The period $2$ is immediate.
+\end{proof}
+
+So $\theta$ has weight $\frac12$. It is not invariant under $\tau\mapsto\tau+1$: it is a modular form for the subgroup generated by $S$ and $T^2$, not for all of $\SL(2,\Z)$.
+
+\textbf{Why they matter, 1: there are very few of them.} The forms of weight $k$ are a finite-dimensional space $M_k$, spanned by the monomials $E_4^aE_6^b$ with $4a+6b=k$. Its dimension is $\lfloor k/12\rfloor+1$, or $\lfloor k/12\rfloor$ when $k\equiv2\pmod{12}$. Two forms of the same weight built in different ways must therefore satisfy a linear relation, and comparing Fourier coefficients turns that into arithmetic.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item $M_8$ is one-dimensional, so $E_4^2=E_8$, which says $\sigma_7(n)=\sigma_3(n)+120\sum_{m=1}^{n-1}\sigma_3(m)\sigma_3(n-m)$.
+  \item $\theta^4$ lies in a small space too, which gives Jacobi's theorem~\cite{jacobi1829}: the number of ways to write $n$ as a sum of four squares is $8\sum_{d\mid n,\,4\nmid d}d$.
+\end{itemize}
+
+\textbf{Why they matter, 2: zeta-like functions.} Hecke~\cite{hecke1936} attached to $f=\sum a_nq^n$ the Dirichlet series $L(f,s)=\sum a_nn^{-s}$ through the Mellin transform
+\[
+\Lambda(s)=\int_0^\infty f(iy)\,y^{s-1}dy=(2\pi)^{-s}\Gamma(s)\,L(f,s)\qquad(a_0=0),
+\]
+and the $S$-symmetry $f(i/y)=(iy)^{k}f(iy)$ becomes a functional equation $\Lambda(s)=(-1)^{k/2}\Lambda(k-s)$. For the discriminant, $\Lambda(s)=\Lambda(12-s)$. Riemann's $\xi(z)=\xi(1-z)$ is the same argument applied to $\theta$. The coefficients are multiplicative, $\tau(mn)=\tau(m)\tau(n)$ for coprime $m,n$ and $\tau(p^2)=\tau(p)^2-p^{11}$~\cite{mordell1917}, so there is an Euler product
+\[
+L(\Delta,s)=\prod_p\bigl(1-\tau(p)p^{-s}+p^{11-2s}\bigr)^{-1},
+\]
+and $|\tau(p)|\le2p^{11/2}$~\cite{deligne1974}. The same pattern for elliptic curves is the modularity theorem behind Fermat's Last Theorem~\cite{wiles1995}.
+
+\subsection{Part 3: where the two meet}\label{sec:meet}
+
+\textbf{The theta experiment.} \texttt{Dialog~C2} built two densities $p,q$ on $(0,\infty)$ from the theta series with $\int p^{z}q^{1-z}=2\xi(z)$. The symmetry $q(1/y)=y^3q(y)$ used there is Proposition~\ref{prop:theta} at $\tau=iy^2$. The left side is an expectation of the relative modular operator $\Delta^{z}$ of Section~\ref{sec:flow}; the right side is the Mellin transform of a modular form of Section~\ref{sec:forms}. That formula is one object read in both vocabularies.
+
+\begin{proposition}[The Gaussian family is the upper half-plane]\label{prop:fisher}
+The Fisher metric of $N(\mu,\sigma^2)$ is $ds^2_F=(d\mu^2+2\,d\sigma^2)/\sigma^2$. With $\tau=\mu/\sqrt2+i\sigma$ it is $2\,|d\tau|^2/(\im\tau)^2$, of curvature $-\frac12$, and it is invariant under $\tau\mapsto(a\tau+b)/(c\tau+d)$ for every real matrix of determinant $1$. Its volume element is the left Haar measure of Proposition~\ref{prop:haar}. The cone $dT^2-\frac12T^2ds^2_F$ is flat; the cone $dT^2-T^2ds^2_F$ is not.
+\end{proposition}
+
+\begin{proof}
+The Fisher matrix is $\operatorname{diag}(1,2)/\sigma^2$~\cite{rao1945,atkinson1981}. The metric $|d\tau|^2/(\im\tau)^2$ is the hyperbolic metric of curvature $-1$, invariant under real M\"obius maps; a factor $c$ on a metric divides its curvature by $c$. A cone $dT^2-T^2h$ is flat exactly when $h$ has curvature $-1$, and $\frac12ds^2_F$ does. The last statement was also checked by computing the Riemann tensor.
+\end{proof}
+
+So $\SL(2,\R)$ is the isometry group of the location-scale hypothesis space, and the modular group is the lattice of integer matrices inside it. The upper-triangular isometries are the changes of location and scale of the data, $u\mapsto au+b$. The inversion $S$ is an isometry of another kind: on $\mu=0$ it exchanges $\sigma$ and $1/\sigma$. A modular form is a function on this hypothesis space that is covariant under the integer lattice. One caution: which matrices are ``integer'' depends on the unit chosen for $\sigma$, so the statistical model does not single out the lattice.
+
+This also explains the last line of Section~\ref{sec:doescheck}. The location model alone has a flat Fisher metric and its cone is curved. Adding the scale parameter makes the hypothesis space hyperbolic, and its cone, with the slice normalized to curvature $-1$, is flat $1+2$ Minkowski space.
+
+\textbf{Bost--Connes.} Let a quantum system have energy levels $\ln n$, $n=1,2,3,\dots$ Its partition function is $\sum_ne^{-\beta\ln n}=\zeta(\beta)$, and the modular flow of its Gibbs state is $\sigma_s(|m\rangle\langle n|)=(n/m)^{i\beta s}|m\rangle\langle n|$. Because $\ln n=\sum_pk_p\ln p$, the system is a product of independent oscillators, one per prime, and the Euler product is that independence~\cite{julia1990}. Bost and Connes~\cite{bostconnes1995} built an algebra on this idea whose KMS states have a phase transition at $\beta=1$ and carry the symmetry of the cyclotomic numbers. I cite the last sentence from memory. It is the place where the modular flow of Part~1 and the arithmetic of Part~2 are one subject.
+
+\textbf{A third usage.} In dynamics, ``the modular flow'' also means the geodesic flow on the modular surface $\Hh/\SL(2,\Z)$~\cite{ghys2007}. Its closed orbits correspond to hyperbolic elements of the modular group; the matrix with rows $(2,1)$ and $(1,1)$ gives a closed geodesic of length $2\ln\frac{3+\sqrt5}{2}=1.9248$. It is unrelated to Part~1.
+
+\textbf{The three deltas.} The modular function $\Delta(g)$ of a group and the modular operator $\Delta$ of a state are the same idea. The discriminant $\Delta(\tau)$ is a different object with the same letter.
+
+% ============================================================================
+\section{Status of the Claims}\label{sec:status}
+% ============================================================================
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Status} & \textbf{Items} \\
+\midrule
+Proved here and checked numerically & Proposition~\ref{prop:structure} at $\nu=\frac12$; Propositions~\ref{prop:curv}, \ref{prop:linear}, \ref{prop:coherent}, \ref{prop:haar}, \ref{prop:tt}, \ref{prop:cocycle}, \ref{prop:theta}, \ref{prop:fisher}; the curvature formulas and the horizon limit of Section~\ref{sec:curv} \\
+Checked numerically, not proved here & Proposition~\ref{prop:structure} for general $\nu$; the absence of a Killing vector at $\gamma=1$; every identity quoted in Section~\ref{sec:forms} \\
+Classical, cited from memory & Tomita--Takesaki; Connes's cocycle theorem; Bisognano--Wichmann; Unruh; Buchholz; Hislop--Longo; the dimension formula; Hecke; Mordell; Deligne; Jacobi; Bost--Connes; Ghys; the modularity theorem \\
+Hypothesis in the literature & Thermal time (Connes--Rovelli) \\
+My reading & That the forward-cone theorem, not the wedge theorem, is the right comparison for the Hessian metric \\
+Not claimed & That the Hessian metric is a spacetime of quantum field theory; any result in $1+d$ dimensions; that the Gaussian model singles out the modular group \\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+\textbf{Changes from the conversation.} The terminal answer for Exchange~1 gave the horizon constant at $\gamma=2$ only; the general limit $-N''/(9N'^2)$, Proposition~\ref{prop:linear} for general $\nu$, and the value $\nu=1-\frac{\sqrt3}{2}$ were added on writing up. The terminal primer listed $\theta$ after defining forms for the full modular group; Section~\ref{sec:forms} states the correct group, generated by $S$ and $T^2$. Proposition~\ref{prop:haar}, Proposition~\ref{prop:cocycle}, the oscillator example, the $L$-function of the discriminant, and the flat cone of Proposition~\ref{prop:fisher} were added on writing up. This closes the open item of \texttt{Dialog~C2}, Section~1.6.
+
+% ============================================================================
+\appendix
+\section{What Was and Was Not Checked}\label{app:checks}
+% ============================================================================
+
+The script \texttt{dialogC3\_checks.py}, next to this file, reproduces every item in the first list (NumPy 1.26, SciPy 1.12, SymPy 1.13, mpmath). It runs in about twenty seconds and reports 73 checks, all passing.
+
+\textbf{Checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Proposition~\ref{prop:structure}: symbolically for arbitrary $N$ at $\nu=\frac12$; numerically at $(\nu,N)=(0.3,\,1-x^2/3)$, $(0.7,\,e^{-x^2/5})$, $(0.5,\,\cos x)$; the centre rapidity $\sqrt\gamma/2$.
+  \item Proposition~\ref{prop:curv}: the Ricci scalar computed from the Christoffel symbols agrees with $2\omega''/(tN)^2$; it vanishes for $N=x$, $e^{0.7x}$, $x^3$; it equals $8e^{x^2/4}/(t^2(x^2+2)^2)$ for $\gamma=1$; the horizon limits $-0.030961$ and $-0.121085$ at $\gamma=2,\frac32$; $dR\wedge d|\nabla R|^2=37.71$ and $0.272$ at two points; $\chi(1)=0.53899$, $\chi(3)=2.28804$ by quadrature.
+  \item Proposition~\ref{prop:linear}: the flat chart, $F=\nu UV$, and the boost scaling at $\nu=0.3,0.5,0.7$.
+  \item The cone over flat $\R^3$: Ricci tensor $\operatorname{diag}(0,2,2,2)$.
+  \item Proposition~\ref{prop:coherent}: $\langle X\rangle=0.78$, $\langle P\rangle=0.91$ and $F(z)=0.53808-0.12974i$ at $\theta=1.3$, $z=0.3+0.7i$.
+  \item Proposition~\ref{prop:tt}: all four parts on a random $3\times3$ state; the qubit and oscillator examples; triviality in the commutative case.
+  \item Proposition~\ref{prop:cocycle}: unitarity, intertwining and the cocycle identity for two random states.
+  \item Proposition~\ref{prop:haar}: the three Jacobian statements; and that a boost by $i\pi$ reflects the wedge.
+  \item Section~\ref{sec:forms}: the transformation law of $E_4$, $E_6$ and the discriminant under the word $TST^2ST^{-1}$; the reduction example; the lattice sums against $2\zeta(k)E_k$ for $k=4,6$ (lattice truncated at $500$, errors $1.5\times10^{-6}$ and $6\times10^{-13}$); the product formula for the discriminant; Proposition~\ref{prop:theta} and the failure of period $1$; four squares for $n\le60$; the $\sigma_7$ identity for $n\le60$; multiplicativity of $\tau(n)$ for $mn\le2000$; $\tau(p^2)$ for $p\le43$; Deligne's bound for $p\le2000$; $L(\Delta,10)=0.979809088$ as a Dirichlet series and as an Euler product; the Mellin transform at $s=10$.
+  \item Proposition~\ref{prop:fisher}: the Fisher matrix by quadrature; curvature $-\frac12$; invariance of the Fisher distance under a random element of $\SL(2,\R)$; flatness of $dT^2-\frac12T^2ds^2_F$ and non-flatness of $dT^2-T^2ds^2_F$.
+  \item Section~\ref{sec:meet}: $\sum n^{-3}=\zeta(3)=\prod_p(1-p^{-3})^{-1}$; the flow on $|2\rangle\langle5|$; the closed geodesic length $1.92485$.
+\end{enumerate}
+
+\textbf{Not checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item Every cited theorem and every bibliographic detail is from memory. This includes the statement and attribution of the forward-cone theorem.
+  \item The general-$\nu$ algebra of Proposition~\ref{prop:structure} was not written out, and the general-$\nu$ curvature formula was not derived.
+  \item The Hessian metric in $1+d$ dimensions, and its dependence on the choice of affine coordinate.
+  \item Theorem~9 of \texttt{RESULTS.md} and the Lean file \texttt{LocalRindlerHorizon.lean} were read, not rerun.
+  \item Deligne's bound and the multiplicativity of $\tau(n)$ are theorems; the script only illustrates them on a finite range.
+\end{enumerate}
+
+\begin{thebibliography}{24}
+
+\bibitem{atkinson1981}
+C.\ Atkinson and A.\ F.\ S.\ Mitchell,
+``Rao's distance measure,''
+\emph{Sankhy\=a A} \textbf{43}, 345--365 (1981).
+
+\bibitem{berger1985}
+J.\ O.\ Berger,
+\emph{Statistical Decision Theory and Bayesian Analysis}, 2nd ed.,
+Springer, 1985.
+
+\bibitem{bisognano1975}
+J.\ J.\ Bisognano and E.\ H.\ Wichmann,
+``On the duality condition for a Hermitian scalar field,''
+\emph{Journal of Mathematical Physics} \textbf{16}, 985--1007 (1975).
+
+\bibitem{bostconnes1995}
+J.-B.\ Bost and A.\ Connes,
+``Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory,''
+\emph{Selecta Mathematica} \textbf{1}, 411--457 (1995).
+
+\bibitem{buchholz1978}
+D.\ Buchholz,
+``On the structure of local quantum fields with non-trivial interaction,''
+in \emph{Proceedings of the International Conference on Operator Algebras, Ideals and their Applications in Theoretical Physics} (Leipzig, 1977), Teubner, 1978, pp.\ 146--153.
+
+\bibitem{connes1973}
+A.\ Connes,
+``Une classification des facteurs de type III,''
+\emph{Annales scientifiques de l'\'Ecole Normale Sup\'erieure} \textbf{6}, 133--252 (1973).
+
+\bibitem{connesrovelli1994}
+A.\ Connes and C.\ Rovelli,
+``Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories,''
+\emph{Classical and Quantum Gravity} \textbf{11}, 2899--2917 (1994).
+
+\bibitem{deligne1974}
+P.\ Deligne,
+``La conjecture de Weil. I,''
+\emph{Publications Math\'ematiques de l'IH\'ES} \textbf{43}, 273--307 (1974).
+
+\bibitem{dialogC2}
+C.\ C.\ Rodr\'iguez and Claude,
+\emph{Dialog~C2: Epistemic Time, Modular Time, and the Critical Line $\delta=\frac12+is$},
+December 26, 2026; with \emph{Dialog~C1} (same authors) and \emph{Dialog~0}, \emph{Dialog~01} (C.\ C.\ Rodr\'iguez and Antigravity, December 22--25, 2026).
+
+\bibitem{ghys2007}
+\'E.\ Ghys,
+``Knots and dynamics,''
+in \emph{International Congress of Mathematicians} (Madrid, 2006), Vol.~I, European Mathematical Society, 2007, pp.\ 247--277.
+
+\bibitem{hhw1967}
+R.\ Haag, N.\ M.\ Hugenholtz and M.\ Winnink,
+``On the equilibrium states in quantum statistical mechanics,''
+\emph{Communications in Mathematical Physics} \textbf{5}, 215--236 (1967).
+
+\bibitem{hecke1936}
+E.\ Hecke,
+``\"Uber die Bestimmung Dirichletscher Reihen durch ihre Funktionalgleichung,''
+\emph{Mathematische Annalen} \textbf{112}, 664--699 (1936).
+
+\bibitem{hislop1982}
+P.\ D.\ Hislop and R.\ Longo,
+``Modular structure of the local algebras associated with the free massless scalar field theory,''
+\emph{Communications in Mathematical Physics} \textbf{84}, 71--85 (1982).
+
+\bibitem{jacobi1829}
+C.\ G.\ J.\ Jacobi,
+\emph{Fundamenta nova theoriae functionum ellipticarum},
+K\"onigsberg, 1829.
+
+\bibitem{julia1990}
+B.\ Julia,
+``Statistical theory of numbers,''
+in \emph{Number Theory and Physics} (Les Houches, 1989), Springer Proceedings in Physics~47, 1990, pp.\ 276--293.
+
+\bibitem{mordell1917}
+L.\ J.\ Mordell,
+``On Mr.\ Ramanujan's empirical expansions of modular functions,''
+\emph{Proceedings of the Cambridge Philosophical Society} \textbf{19}, 117--124 (1917).
+
+\bibitem{rao1945}
+C.\ R.\ Rao,
+``Information and the accuracy attainable in the estimation of statistical parameters,''
+\emph{Bulletin of the Calcutta Mathematical Society} \textbf{37}, 81--91 (1945).
+
+\bibitem{serre1973}
+J.-P.\ Serre,
+\emph{A Course in Arithmetic},
+Graduate Texts in Mathematics~7, Springer, 1973.
+
+\bibitem{takesaki1970}
+M.\ Takesaki,
+\emph{Tomita's Theory of Modular Hilbert Algebras and its Applications},
+Lecture Notes in Mathematics~128, Springer, 1970.
+
+\bibitem{unruh1976}
+W.\ G.\ Unruh,
+``Notes on black-hole evaporation,''
+\emph{Physical Review D} \textbf{14}, 870--892 (1976).
+
+\bibitem{wiles1995}
+A.\ Wiles,
+``Modular elliptic curves and Fermat's Last Theorem,''
+\emph{Annals of Mathematics} \textbf{141}, 443--551 (1995).
+
+\end{thebibliography}
+
+\end{document}
