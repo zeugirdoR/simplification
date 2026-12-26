@@ -1,0 +1,1066 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{ink}{HTML}{18334A}
+\definecolor{accent}{HTML}{276B78}
+\definecolor{crimson}{HTML}{B03038}
+\definecolor{amber}{HTML}{C67D1B}
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2.2em
+
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Ptilde}{\tilde{\mathcal{P}}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Info}{\mathrm{Info}}
+\newcommand{\approxerr}{\mathcal{E}_{\mathrm{approx}}}
+\newcommand{\supp}{\operatorname{supp}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{\textbf{Dialog 0: First-Principles Derivation of the Droplet and\\
+the $(1, d)$ Epistemic Spacetime from the Banach Embedding}\\[6pt]
+\large Intrinsic Neveu Spaces, the Joint Chain Rule on $\Xcal \times M$,\\
+Massieu Dual-Potential Hessian Geometry, General Banach Theory--Data Duality,\\
+Operational Planck Scales, and the Experimental Program}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Antigravity\thanks{Google DeepMind. Foundational functional-analytic audit and first-principles proof companion to \emph{The Theory of Ignorance: The Droplet}.}}
+\date{December 22--24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Before invoking static causal horizons or emergent Einstein--Hilbert actions, the entire edifice of \emph{The Theory of Ignorance} (\texttt{TOI}) rests on two ground-floor questions: (1)~\emph{Why is the unnormalized Droplet $d\Pi^*(\theta) = [1 - \beta\nu\,I_{1-\nu}(p_\theta : p_0)]_+^{1/\nu}\,d\Pi_0(\theta)$ mathematically forced as the prior of maximal ignorance?} and (2)~\emph{Why does the covariant Hessian of its on-shell potential $F_\nu(t, \theta) = \nu(t N(\theta))^{1/\nu}$ endow the unnormalized $(t, \theta)$ cone with a Lorentzian $(1, d)$ epistemic spacetime metric?} This foundational dialog---designated \texttt{Dialog~0} because every subsequent physics and inference dialog builds atop it, harmonized throughout to the corpus notation $(\delta, \nu)$, $(u, w)$ (avoiding any visual collision between $\nu$ and $v$), and $I_{1-\nu}(\Pi : \Pi_0)$, and stripped of second-class ``escort'' terminology---tracks the complete derivation across five exchanges.
+
+\textbf{Exchange~1} (Sections~\ref{sec:exchange1}--\ref{sec:deduction}) audits seven functional-analytic checkpoints on intrinsic Neveu Banach spaces $\Lcal_\delta(\Xcal) = L^{1/\delta}(\Xcal)$ and delivers the Droplet via reflexive Banach KKT cone projection and an elementary three-line Generalized Pythagorean Theorem. \textbf{Exchange~2} (Sections~\ref{sec:dual-norm}--\ref{sec:parameters}) analyzes dual-cone normalization $E_{1-\nu}[1] = \langle u \mid \mathbf{1}_\nu\rangle = C_0$ (canonical vs.\ grand-canonical Droplets, recovering Jaynes's $Z^{-1} = e^{-\alpha}$ as $\nu \to 0^+$) and accounts for every parameter. \textbf{Exchange~3} (Sections~\ref{sec:general-1d}--\ref{sec:experiments}) separates Tier-1 dimensionless fixings surviving in every $1+d$ dimension from Tier-2 $1+3$ locks; maps general $(1+d)$ Lovelock gravity, principal-bundle gauge fields, regular Droplet black holes, and the exact operational Planck length $\ell_P^{(D)}(\beta) \sim \bigl(V_{\mathrm{Drop}}(D; r_H)\bigr)^{1/D} \sim \sqrt{2\pi e/D}\,r_H$; and lays out the four-pillar experimental program.
+
+\textbf{Exchange~4} (Section~\ref{sec:chain-rule}) delivers the non-circular foundation of the Droplet: separating Riesz--Fr\'echet (1907) from 1910 Riesz $L^p$ duality and proving the \textbf{Exact Joint Chain Rule on $\Xcal \times M$},
+\[
+  I_{1-\nu}\bigl(p_\theta\,\Pi \;:\; p_0\,\Pi_0\bigr) \;=\; I_{1-\nu}(\Pi : \Pi_0) \;+\; \int_M I_{1-\nu}(p_\theta : p_0)\,d\Pi^{1-\nu}\,d\Pi_0^\nu,
+\]
+showing that the Droplet constraint is the exact conditional data divergence $I_{1-\nu}(p_\theta : p_0 \mid \Pi, \Pi_0)$, collapsing the axiomatic input to just \textbf{two} postulates and pinning the confinement threshold $\beta_{\mathrm{th}} = 1 - \nu$ to the exact $1$-datum joint minimum $\gamma = 1$.
+
+\textbf{Exchange~5} (Section~\ref{sec:massieu-lorentz}) completes the second ground-floor bridge: giving a Calculus-I primer on primal/dual potentials $\phi'(u) = w(u)$, $\phi^{*\prime}(w) = u(w)$ (showing why $\phi(u) = \frac{u^2}{2}$ is literally a right-triangle area at $\nu = \tfrac{1}{2}$ and why $F_\nu = \nu(1-\nu)\phi^*(w(t, \theta))$ is the exact Massieu / on-shell dual potential); proving via the exact chain-rule split $\nabla^2_{t,\theta}[\phi^*(w)] = \phi^{*\prime\prime}(w)(dw)^2 + \phi^{*\prime}(w)\nabla^2_{t,\theta} w$ how Banach-ray convexity along the unique flat coordinate $t$ ($+$) collides with survival-basin concavity along $M$ ($-$) to generate Lorentzian $(1, d)$ spacetime while reconciling with \texttt{ometric} (2000) and Eguchi's construction; and confirming that Pollard's Theory--Data operator $PX$ generalizes to the $(1-\delta)\leftrightarrow\delta$ Banach duality product $\langle \ell_{1-\delta}(P) \mid X\,\Lambda^\delta\rangle$ for \emph{every} $0 < \delta < 1$, with zero Hilbert assumption.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+\hrule
+\medskip
+{\small\raggedright\emph{Ground-floor mathematical companion to \upshape\texttt{Spacetime\_From\_Ignorance.pdf}\itshape, \upshape\texttt{The\_Unnormalized\_Droplet\_Lightcone.pdf}\itshape, \upshape\texttt{NanosphereDropletCliffNote.pdf}\itshape, and the subsequent foundational dialogs (\upshape\texttt{epitimedialog.pdf}, \texttt{epitimedialog2.pdf}, \texttt{HestenesSTAdialog1.pdf}, \texttt{HestenesSTAdialog2.pdf}, \texttt{HigherDimGRdialog.pdf}, \texttt{TOIAblationDialog.pdf}, \texttt{QEDToGravityDialog.pdf}\itshape).}\par}
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% EXCHANGE 1
+% ============================================================================
+\section{Exchange 1: The Ground-Floor Question}\label{sec:exchange1}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 22, 2026)}
+\begin{quote}
+\emph{I need to totally justify the derivation of the Droplet from first principles, crossing all the t's and dotting all the i's. I need to have a watter tight explanation of why the Droplet comes as absolutely necessary as the unnormalized prior of maximal ignorance when we respect the Banach embedding of finite measures. I will present how I see it and you should endorse it or comment on how to improve the reasoning please. Given a regular parametric model $M$ of probability distributions over some set $X$ of symbols with a topology so that we can talk about Borel sets of those symbols and finite measures on those symbols. Finite measures $\mu$ are cannonically embeded as vectors in Banach spaces $L_d$ for $0 < d < 1$ as $p^d/d$ where $p$ = Radom-Nikodyn derivative of $\mu$ w.r.t.\ some fix dominating sigma-finite measure and we can think of $p^d/d$ as the infinite dim coordinates of $\mu$ in the Banach space $L_d$. These $L_d$ spaces are Banach with topological dual $L_{1-d}$, in other words every continuous linear scalar functional defined on $L_d$ taking values in ($\R$ or $\C$ for later?) comes from the duality product $\langle q \mid p \rangle$ where $\langle q |$ is a fixed element of $L_{1-d}$ and $|p\rangle$ is any element in $L_d$ (just like Dirac notation) \dots\ $I_d(p:q) = \int [(1-d)p + dq - p^{1-d}q^d]$ and we can show non-negativity invariance under sufficient transformations etc.\ \dots\ Now we want to find $\pi$ the finite measure on $M$ worth of the title ``maximally ignorant'' by requiring $\pi = \arg\min I_n(\pi : \pi_0)$ min over $\pi > 0$ s.t.\ ``on the average'' the $I_d$ separation between $p \sim \pi$ and $p_0 =$ ``true $p$'' is bounded above by some amount say $C > 0$. Now the Expected value operator ``$E$'' is linear and continuous $E[I_d(p:p_0)]$ when $p \sim \pi$ must come from the duality product if we assume $I_d$ in $L_n$ as a function of $p$. Hence, the constraint should be $\langle \pi \mid I_d \rangle \le C$ together with the normalization constraint $\int \pi < \infty$. Now using this (or correct me if I am wrong somewhere) DEDUCE the Droplet.}
+\end{quote}
+
+\noindent\emph{Editorial Harmony Note (incorporating Exchanges~2 and~4):} Throughout the exposition below, we transcribe your typing shorthand $(d, n)$ into the standard corpus notation $(\delta, \nu) \in (0, 1)^2$ of \texttt{Spacetime\_From\_Ignorance.pdf} and \texttt{The\_Unnormalized\_Droplet\_Lightcone.pdf}, using
+\[
+  I_\delta(\tilde{p} : \tilde{q}) \;=\; \frac{1}{\delta(1-\delta)}\int_\Xcal \Bigl[\delta\,\tilde{p} + (1-\delta)\,\tilde{q} - \tilde{p}^\delta \tilde{q}^{1-\delta}\Bigr],
+\]
+so that on the hypothesis manifold $M$, minimizing $I_{1-\nu}(\Pi : \Pi_0)$ places $\Pi$ in $\Lcal_{1-\nu}^+(M)$ via its canonical Neveu representation $\ell_{1-\nu}(\Pi) = \frac{1}{1-\nu}\Pi^{1-\nu}$ and places $\Pi_0$ (and the dual observable) in $\Lcal_\nu^+(M)$ via $\ell_\nu(\Pi_0) = \frac{1}{\nu}\Pi_0^\nu$. Furthermore, following Exchange~4, we discard the misleading Tsallis-thermodynamics label ``escort'' everywhere and distinguish the 1910 Riesz $L^p$ Duality Theorem accurately from the 1907 Riesz--Fr\'echet Hilbert theorem.
+
+\subsection*{Antigravity}
+
+\statusbox[shadewin]{\textbf{Executive Verdict:} Your Banach-embedding derivation is \textbf{mathematically right}---and in fact \emph{even stronger} than it first appears. Working directly in the primal Neveu coordinate $u = \ell_{1-\nu}(\Pi) \in \Lcal_{1-\nu}^+(M)$ simultaneously:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item converts a \textbf{non-convex constraint} (in the raw density $\eta$) with a \textbf{singular boundary gradient} ($\eta^{-\nu} \to \infty$ as $\eta \to 0^+$) into a \textbf{globally strictly convex, coercive, linearly constrained} variational problem on a \textbf{reflexive} Banach space with a smooth gradient at $u = 0$;
+  \item guarantees \textbf{Slater's constraint qualification automatically} at $u = 0$ for every $C > 0$ (zero duality gap);
+  \item reveals the Droplet as the exact \textbf{Fenchel--Bregman projection} onto the dual positive cone $\Lcal_\nu^+(M)$, explaining geometrically why clipping is \emph{inevitable} for every $0 < \nu < 1$ and absent only at the degenerate limit $\nu \to 0^+$; and
+  \item yields an elementary three-line \textbf{Generalized Pythagorean Theorem} and one-line \textbf{On-Shell Dual Cancellation} $\mathcal{L}^* = (t_0 - t_\nu)/(1-\nu)$.
+\end{enumerate}
+And as Exchange~4 will prove, the final conceptual itch (``why constrain $\langle \ell_{1-\nu}(\Pi) \mid \tilde{D}\rangle$ when it is not Pollard's average $\Pi D$?'') dissolves completely once we evaluate the \textbf{exact Chain Rule of $I_{1-\nu}$ on $\Xcal \times M$}.}
+
+% ============================================================================
+% SECTION 2: SEVEN REFINEMENTS
+% ============================================================================
+\section{Crossing the \texorpdfstring{$t$}{t}'s and Dotting the \texorpdfstring{$i$}{i}'s: Seven Essential Refinements}\label{sec:seven-fixes}
+
+\subsection{Banach Exponent (\texorpdfstring{$L^{1/\delta}$}{L\^{}(1/delta)}, Not \texorpdfstring{$L^\delta$}{L\^{}delta}), Intrinsic Neveu Spaces, and \texorpdfstring{$\R$ vs.\ $\C$}{R vs. C}}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Exponent notation ($L^{1/\delta}$ vs.\ $L^\delta$):} If $p = d\mu/d\lambda \in L^1(\Xcal,\lambda)$ is a finite-measure density, then
+  \[
+    \int_\Xcal \left|\frac{p^\delta}{\delta}\right|^{1/\delta} d\lambda \;=\; \frac{1}{\delta^{1/\delta}} \int_\Xcal p\,d\lambda \;=\; \frac{\mu(\Xcal)}{\delta^{1/\delta}} \;<\; \infty,
+  \]
+  so $p^\delta/\delta$ lies in $L^{1/\delta}(\Xcal,\lambda)$ with exponent $r = 1/\delta \in (1,\infty)$---whose H\"older conjugate is $r^* = \frac{1}{1-\delta} \in (1,\infty)$ since $\frac{1}{r} + \frac{1}{r^*} = \delta + (1-\delta) = 1$. \emph{Never} confuse the symbol $\Lcal_\delta$ with the classical quasi-Banach space $L^\delta(\Xcal,\lambda)$ ($0 < \delta < 1$): by Day's theorem (1940), classical $L^\delta$ on an atomless space is not locally convex and has trivial continuous dual $\{0\}$! Writing $\Lcal_\delta(\Xcal) := L^{1/\delta}(\Xcal)$ (the intrinsic space of fractional $\delta$-th powers of measures) eliminates this trap instantly.
+  \item \textbf{Eliminating the global dominating measure $\lambda$:} On an uncountable topological space $\Xcal$ (such as $\R$), no single $\sigma$-finite measure $\lambda$ dominates all finite Borel measures $\Ptilde(\Xcal)$ (Dirac masses $\{\delta_x\}$ are mutually singular). Neveu's inductive-limit construction~\cite{neveu1965} works for \emph{all} of $\Ptilde(\Xcal)$ with zero choice of $\lambda$: define $\Lcal_\delta(\Xcal)$ as equivalence classes of pairs $(f, \lambda)$ ($\lambda \in \Ptilde(\Xcal)$, $f \in L^{1/\delta}(\Xcal,\lambda)$) modulo $(f,\lambda) \sim \bigl(f\,(d\lambda/d\gamma)^\delta, \gamma\bigr)$ whenever $\lambda \ll \gamma$. Elements are intrinsic fractional measure powers $f\,(d\lambda)^\delta$, \emph{not} bare functions. By Proposition~\ref{prop:neveu-reflexive}, $\Lcal_\delta(\Xcal)$ is uniformly convex (hence reflexive), and by the \textbf{1910 Riesz $L^p$ Duality Theorem}~\cite{riesz1910} (which requires no inner product, unlike the 1907 Riesz--Fr\'echet Hilbert theorem), its continuous topological dual is isometrically isomorphic to the companion Banach space $\Lcal_{1-\delta}(\Xcal)$.
+  \item \textbf{Real vs.\ complex scalars ($\R$ or $\C$ for later?):} Real Banach spaces $\Lcal_\delta(\Xcal;\R)$ suffice completely for the positive measure cone $\Ptilde(\Xcal)$. Complexification $\Lcal_\delta(\Xcal;\C)$ preserves Banach duality $(\Lcal_\delta(\Xcal;\C))^* \cong \Lcal_{1-\delta}(\Xcal;\C)$ via the sesquilinear pairing $\int \bar{f}\,g$, but \emph{isometric self-duality} ($\Lcal_\delta = \Lcal_{1-\delta}$, supplying an inner product and Hilbert Riesz--Fr\'echet identification that supports unitary $U(1)$ or real $\mathcal{C}\ell^+(1,3)$ phase rotations) holds \textbf{uniquely at the midpoint $\delta = \tfrac{1}{2}$} (and $\nu = \tfrac{1}{2}$ on $M$).
+\end{itemize}
+
+\subsection{Why the \texorpdfstring{$\frac{1}{\delta(1-\delta)}$}{1/[delta(1-delta)]} Factor Is Mandatory, and Harmonizing Bra--Ket Slots}
+
+Harmonizing the bra--ket pairing with \texttt{Spacetime\_From\_Ignorance.pdf} gives:
+\begin{equation}\label{eq:Id-canonical}
+  I_\delta(\mu_1 : \mu_2) \;:=\; \frac{1}{\delta(1-\delta)}\int_\Xcal \Bigl[\delta\,p_1 + (1-\delta)\,p_2 - p_1^\delta p_2^{1-\delta}\Bigr]\,d\lambda, \qquad 0 < \delta < 1.
+\end{equation}
+Retaining $\frac{1}{\delta(1-\delta)}$ is mandatory for four independent reasons:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1.5pt,topsep=2pt]
+  \item The cross term is \emph{literally} the duality product $\bigl\langle \ell_\delta(\mu_1) \;\big|\; \ell_{1-\delta}(\mu_2) \bigr\rangle = \int_\Xcal \frac{p_1^\delta}{\delta}\,\frac{p_2^{1-\delta}}{1-\delta}\,d\lambda$, making $I_\delta$ the exact Fenchel--Young divergence of $(\Lcal_\delta, \Lcal_{1-\delta})$ (Theorem~\ref{thm:fenchel-young}).
+  \item The endpoint limits $\delta \to 1^-$ and $\delta \to 0^+$ exist and recover the two dual unnormalized Kullback--Leibler divergences:
+  \[
+    I_{1^-}(\mu_1 : \mu_2) = \int_\Xcal \Bigl[p_1\ln\frac{p_1}{p_2} - p_1 + p_2\Bigr]\,d\lambda,
+    \qquad
+    I_{0^+}(\mu_1 : \mu_2) = I_{1^-}(\mu_2 : \mu_1).
+  \]
+  Setting $\delta_M = 1 - \nu$ on $M$ sends $I_{1-\nu}(\Pi : \Pi_0) \to \int_M [\eta\ln(\eta/\pi_0) - \eta + \pi_0]\,d\Omega_g$ continuously as $\nu \to 0^+$.
+  \item The second-order expansion $I_\delta(p_\theta : p_{\theta+d\theta}) = \tfrac{1}{2}G_{ij}(\theta)\,d\theta^i d\theta^j + o(\|d\theta\|^2)$ yields the \textbf{exact same Information (Fisher) Metric} $G$ for every $\delta \in (0,1)$.
+  \item On $M$, $I_{1-\nu}(\Pi : \Pi_0)$ places the first argument $\Pi$ in $\Lcal_{1-\nu}(M)$ and the second argument $\Pi_0$ in $\Lcal_\nu(M)$---so any dual covector $\tilde{D} \in \Lcal_\nu(M)$ lives in the \emph{exact same space} as $\ell_\nu(\Pi_0)$.
+\end{enumerate}
+
+\subsection{The Density-Weight Catch: Lifting a Weight-\texorpdfstring{$0$}{0} Scalar into \texorpdfstring{$\Lcal_\nu(M)$}{L\_nu(M)}}
+
+\statusbox[warnbg]{\textbf{Crucial Geometric Catch (Fractional Measure Weight):}
+In $\Lcal_{1-\nu}(M)$, $\ell_{1-\nu}(\Pi) = \frac{1}{1-\nu}\Pi^{1-\nu}$ is a fractional $(1-\nu)$-th power of a finite measure. By contrast, $D(\theta) := I_\delta(p_\theta : p_0)$ is a \emph{weight-$0$ scalar field} on $M$, \textbf{not} a $\nu$-th measure power! Under a change of dominating measure $\lambda_M \mapsto w\,\lambda_M$ ($w > 0$), $\pi = d\Pi/d\lambda_M$ transforms as $\pi' = \pi/w$, so
+\[
+  \int_M D\,(\pi')^{1-\nu}\,d\lambda_M' \;=\; \int_M D\,w^\nu\,\pi^{1-\nu}\,d\lambda_M \;\neq\; \int_M D\,\pi^{1-\nu}\,d\lambda_M
+\]
+unless $D$ is paired with a canonical $\nu$-th measure power in $\Lcal_\nu(M)$.}
+
+There are \textbf{exactly two} canonical, reparameterization-invariant ways to lift $D(\theta)$ into $\Lcal_\nu(M)$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Information-Volume Lift (Regular Parametric Model $M$):} A regular parametric model carries the unique sufficient-invariant Riemannian volume form $d\Omega_g(\theta) := \sqrt{\det G(\theta)}\,d^d\theta$~\cite{amari1985,rodriguez1989metrics,rodriguez2015dataprior}. Writing $\eta := d\Pi/d\Omega_g$ and $\pi_0 := d\Pi_0/d\Omega_g$ (both genuine weight-$0$ scalars under $\mathrm{Diff}(\Theta)$) and lifting $D \mapsto \tilde{D} := D\,(d\Omega_g)^\nu \in \Lcal_\nu^+(M)$ gives
+  \begin{equation}\label{eq:lift-omega}
+    \bigl\langle \ell_{1-\nu}(\Pi) \;\big|\; \tilde{D} \bigr\rangle \;=\; \frac{1}{1-\nu}\int_M D(\theta)\,\eta(\theta)^{1-\nu}\,d\Omega_g(\theta)
+    \quad\Longrightarrow\quad
+    \eta^*(\theta) \;=\; \bigl[\pi_0(\theta)^\nu - \beta\nu\,D(\theta)\bigr]_+^{1/\nu}.
+  \end{equation}
+  \item \textbf{Reference-Measure Lift (Metric-Free / Arbitrary Borel Space --- and Automatic in the Chain Rule!):} Without any Riemannian metric on $M$, the reference measure $\Pi_0$ itself supplies the intrinsic $\nu$-th power $\Pi_0^\nu \in \Lcal_\nu^+(M)$. Lifting $D \mapsto \tilde{D}_{\Pi_0} := D\,\Pi_0^\nu \in \Lcal_\nu^+(M)$ gives
+  \begin{equation}\label{eq:lift-pi0}
+    \bigl\langle \ell_{1-\nu}(\Pi) \;\big|\; \tilde{D}_{\Pi_0} \bigr\rangle \;=\; \frac{1}{1-\nu}\int_M D(\theta)\,d\Pi^{1-\nu}\,d\Pi_0^\nu
+    \quad\Longrightarrow\quad
+    d\Pi^*(\theta) \;=\; \bigl[1 - \beta\nu\,D(\theta)\bigr]_+^{1/\nu}\,d\Pi_0(\theta).
+  \end{equation}
+\end{enumerate}
+As Exchange~4 (Theorem~\ref{thm:chain-rule}) proves, lift~(2) is not even a choice---it falls out \emph{automatically} from the exact Chain Rule of $I_{1-\nu}$ on $\Xcal \times M$. And for \textbf{maximal ignorance} ($\Pi_0 = \Omega_g$, i.e., $\pi_0 \equiv 1$), \textbf{both lifts coincide identically}.
+
+\subsection{The Structural Fork: \texorpdfstring{$\Lcal_{1-\nu}$}{L\_(1-nu)} Duality vs.\ \texorpdfstring{$L^1$}{L\^{}1} Duality}
+
+Because the map $\Pi \mapsto \ell_{1-\nu}(\Pi) = \frac{1}{1-\nu}\Pi^{1-\nu}$ is nonlinear for $0 < \nu < 1$, linearity in the raw $L^1$ measure $\Pi$ (Pollard's $\Pi D = \int D\,d\Pi$) and linearity in the primal Neveu coordinate $\ell_{1-\nu}(\Pi) \in \Lcal_{1-\nu}(M)$ are \textbf{mutually exclusive}, coinciding only at the degenerate limit $\nu \to 0^+$. Table~\ref{tab:duality-comparison} records the exact fork.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{\textbf{The Structural Fork:} Comparing mismatched $L^1$ expectation (Rodr\'iguez 2003, 2009~\cite{rodriguez2003ignorance,rodriguez2009beyond}), canonical Banach-dual / Chain-Rule constraint (The Droplet~\cite{rodriguez2026droplet}), and the degenerate Shannon--Gibbs limit (Jaynes 1957~\cite{jaynes1957}).}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Constraint Functional} & \textbf{Banach Compatibility} & \textbf{Observable Space} & \textbf{Exact Minimizer $\eta^*(\theta)$} & \textbf{Geometry \& Support Topology} \\
+\midrule
+Pollard $L^1$ $\int D\,\eta\,d\Omega_g$ (2003/2009~\cite{rodriguez2003ignorance,rodriguez2009beyond}) & Breaks $(\Lcal_{1-\nu}, \Lcal_\nu)$ duality & Requires $D \in L^\infty(M)$ & Student-$t$ tail: $\pi_0\,[1 + \beta\nu\,\pi_0^{-\nu}D]^{-1/\nu}$ & Everywhere positive ($\eta^* > 0$); no horizon; never Pythagorean-exact on active boundary \\
+\addlinespace[3pt]
+\textbf{Banach-dual / Chain Rule} $\langle \ell_{1-\nu}(\Pi) \mid \tilde{D} \rangle = \frac{1}{1-\nu}\int D\,\eta^{1-\nu}\,d\Omega_g$ & \textbf{Respects $(\Lcal_{1-\nu}, \Lcal_\nu)$ duality (Riesz 1910)} & \textbf{Only requires $\tilde{D} \in \Lcal_\nu(M)$} & \textbf{The Droplet:} $\bigl[\pi_0^\nu - \beta\nu\,D\bigr]_+^{1/\nu}$ & \textbf{Compact horizon $\partial M_H$; exact Pythagorean equality inside $M_H$; $(1,d)$ lightcone} \\
+\addlinespace[3pt]
+Shannon--Gibbs ($\nu \to 0^+$~\cite{jaynes1957}) & Degenerate non-reflexive $(L^1, L^\infty)$ & $D \in L^\infty$ & Gibbs exponential: $\pi_0\,e^{-\beta D} > 0$ & Everywhere positive; no horizon; Riemannian cone ($c_0 = \infty$) \\
+\bottomrule
+\end{tabularx}
+\label{tab:duality-comparison}
+\end{table}
+
+\subsection{Closed Cone \texorpdfstring{$\eta \ge 0$}{eta >= 0} vs.\ Open Cone \texorpdfstring{$\eta > 0$}{eta > 0}}
+
+Minimizing over the \emph{strictly positive} open cone $\{\eta > 0\text{ a.e.}\}$ fails to attain its infimum whenever the horizon activates, because minimizing sequences drive $\eta(\theta) \to 0^+$ on $\{\pi_0^\nu \le \beta\nu\,D\}$. One must minimize over the \textbf{closed positive cone} $\Ptilde(M) = \{\Pi \ge 0\text{ finite}\}$, whose image $\Lcal_{1-\nu}^+(M) = \{u \in \Lcal_{1-\nu}(M) : u \ge 0\}$ is closed and convex (hence weakly closed) in the reflexive space $\Lcal_{1-\nu}(M)$.
+
+\subsection{Finiteness \texorpdfstring{$\int_M \eta\,d\Omega_g < \infty$}{int eta < infinity} Is Membership in \texorpdfstring{$\Lcal_{1-\nu}(M)$}{L\_(1-nu)(M)}, Not a Second Multiplier}
+
+By definition of the norm on $\Lcal_{1-\nu}(M) = L^{\frac{1}{1-\nu}}(M,\Omega_g)$,
+\[
+  \|u\|_{\Lcal_{1-\nu}}^{\frac{1}{1-\nu}} \;=\; \int_M u^{\frac{1}{1-\nu}}\,d\Omega_g \;=\; \frac{1}{(1-\nu)^{\frac{1}{1-\nu}}}\int_M \eta\,d\Omega_g \;=\; \frac{\Pi(M)}{(1-\nu)^{\frac{1}{1-\nu}}}.
+\]
+Thus $\int_M \eta\,d\Omega_g < \infty$ is \textbf{equivalent} to $u \in \Lcal_{1-\nu}^+(M)$; it is the domain of optimization, not an equality constraint generating a second Lagrange multiplier. (See Section~\ref{sec:dual-norm} for Banach-consistent dual-cone normalization $E_{1-\nu}[1] = \langle u \mid \mathbf{1}_\nu \rangle = C_0$.)
+
+\subsection{Automatic Integrability on Finite Volume, and the Condensation Threshold on Infinite Volume}
+
+For any two normalized probability distributions $p_\theta, p_0 \in \Pcal(\Xcal)$ and any $0 < \delta < 1$,
+\begin{equation}\label{eq:Id-bound}
+  0 \;\le\; I_\delta(p_\theta : p_0) \;=\; \frac{1}{\delta(1-\delta)}\left(1 - \int_\Xcal p_\theta^\delta p_0^{1-\delta}\right) \;\le\; \frac{1}{\delta(1-\delta)} \;<\; \infty.
+\end{equation}
+Hence whenever $\Omega_g(M) < \infty$ (or $\Pi_0(M) < \infty$ under the $\Pi_0$-lift), $\tilde{D} \in \Lcal_\nu^+(M)$ holds \textbf{automatically} for all $0 < \nu < 1$. When $\Pi_0 = \Omega_g$ has infinite volume ($\Omega_g(M) = \infty$, e.g.\ the Gaussian half-plane), dropping the $\Pi$-independent infinite constant yields a strictly convex renormalized free energy on $\Lcal_{1-\nu}^+(M,\Omega_g)$ whose minimizer condenses into a compactly supported, finite-mass Droplet as soon as $\beta$ crosses the sharp \textbf{confinement threshold} $\beta > \beta_{\mathrm{th}} := \frac{\delta(1-\delta)}{\nu}$ (Proposition~\ref{prop:infinite-volume}).
+
+% ============================================================================
+% SECTION 3: COMPLETE FIRST-PRINCIPLES DEDUCTION
+% ============================================================================
+\section{Complete First-Principles Deduction of the Unnormalized Droplet}\label{sec:deduction}
+
+\subsection{Intrinsic Neveu Banach Spaces and Fenchel--Young Emergence of \texorpdfstring{$I_\delta$}{I\_delta}}
+
+\begin{definition}[Intrinsic Neveu Banach Space $\Lcal_\delta(\Xcal)$~\cite{neveu1965,zhu1998}]\label{def:neveu}
+Let $(\Xcal, \Bcal(\Xcal))$ be a Borel measurable space and $0 < \delta < 1$. Consider pairs $(f, \lambda)$ with $\lambda \in \Ptilde(\Xcal)$ and $f \in L^{1/\delta}(\Xcal,\lambda)$, modulo
+\[
+  (f_1, \lambda_1) \sim (f_2, \lambda_2)
+  \quad\Longleftrightarrow\quad
+  f_1\left(\frac{d\lambda_1}{d\gamma}\right)^\delta = f_2\left(\frac{d\lambda_2}{d\gamma}\right)^\delta \quad \gamma\text{-a.e.}
+\]
+for any finite measure $\gamma$ dominating $\lambda_1 + \lambda_2$. Denote the equivalence class of $(f,\lambda)$ by $f\,(d\lambda)^\delta$, and equip $\Lcal_\delta(\Xcal)$ with norm $\bigl\|f\,(d\lambda)^\delta\bigr\|_{\Lcal_\delta} := \left(\int_\Xcal |f|^{1/\delta}\,d\lambda\right)^\delta$ and positive cone $\Lcal_\delta^+(\Xcal) := \{f\,(d\lambda)^\delta : f \ge 0\;\lambda\text{-a.e.}\}$. The \emph{canonical Neveu $\delta$-representation} of $\Ptilde(\Xcal)$ into $\Lcal_\delta^+(\Xcal)$ is
+\begin{equation}\label{eq:embedding}
+  \ell_\delta(\mu) \;:=\; \frac{1}{\delta}\,\mu^\delta \;=\; \frac{1}{\delta}\left(\frac{d\mu}{d\lambda}\right)^\delta (d\lambda)^\delta \in \Lcal_\delta^+(\Xcal) \qquad (\mu \ll \lambda).
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Reflexivity and 1910 Riesz $L^p$ Duality]\label{prop:neveu-reflexive}
+For every $0 < \delta < 1$, $\Lcal_\delta(\Xcal)$ is a uniformly convex, reflexive Banach space whose continuous topological dual is isometrically isomorphic (via the 1910 Riesz $L^p$ Duality Theorem~\cite{riesz1910}, requiring no inner product) to the companion Banach space $\Lcal_{1-\delta}(\Xcal)$ under the $\lambda$-independent bilinear pairing
+\begin{equation}\label{eq:pairing}
+  \bigl\langle f\,(d\lambda_1)^\delta \;\big|\; g\,(d\lambda_2)^{1-\delta} \bigr\rangle
+  \;:=\;
+  \int_\Xcal f\,g\,\left(\frac{d\lambda_1}{d\gamma}\right)^\delta\left(\frac{d\lambda_2}{d\gamma}\right)^{1-\delta} d\gamma
+  \qquad (\lambda_1 + \lambda_2 \ll \gamma).
+\end{equation}
+Only at the self-dual midpoint $\delta = \tfrac{1}{2}$ do $\Lcal_\delta(\Xcal)$ and $\Lcal_{1-\delta}(\Xcal)$ coincide into a single Hilbert space $L^2(\Xcal)$ with inner product (Riesz--Fr\'echet 1907).
+\end{proposition}
+
+\begin{proof}
+Because any two elements $\xi, \zeta \in \Lcal_\delta(\Xcal)$ lie in a single classical space $L^r(\Xcal,\gamma)$ with $r = 1/\delta \in (1,\infty)$ ($\gamma = \lambda_1 + \lambda_2$), completeness follows along Cauchy sequences via $\sum_k 2^{-k}\lambda_k/\lambda_k(\Xcal)$, and Clarkson's uniform-convexity inequalities hold with modulus independent of $\gamma$, implying reflexivity by the Milman--Pettis theorem. By H\"older's inequality ($\delta + (1-\delta) = 1$), each $\zeta \in \Lcal_{1-\delta}(\Xcal)$ defines a continuous functional $\Lambda_\zeta(\xi) = \langle \xi \mid \zeta \rangle$ with $\|\Lambda_\zeta\| = \|\zeta\|_{\Lcal_{1-\delta}}$. Conversely, given $\Lambda \in (\Lcal_\delta(\Xcal))^*$, restricting $\Lambda$ to $L^r(\Xcal,\lambda)$ gives a unique $g_\lambda \in L^{r^*}(\Xcal,\lambda)$ ($r^* = 1/(1-\delta)$) with $\|g_\lambda\|_{r^*} \le \|\Lambda\|$ by the 1910 Riesz $L^p$ duality theorem~\cite{riesz1910}. Choosing $\lambda_k$ with $\|g_{\lambda_k}\|_{r^*} \uparrow \|\Lambda\|$ and setting $\lambda_\infty := \sum_{k=1}^\infty 2^{-k}\lambda_k/\lambda_k(\Xcal)$ forces $\|g_{\lambda_\infty}\|_{r^*} = \|\Lambda\|$; any nonzero action of $\Lambda$ on a singular measure $\mu \perp \lambda_\infty$ would yield $\|g_{\lambda_\infty+\mu}\|_{r^*}^{r^*} = \|g_{\lambda_\infty}\|_{r^*}^{r^*} + \|g_\mu\|_{r^*}^{r^*} > \|\Lambda\|^{r^*}$, a contradiction. Hence $\Lambda = \Lambda_{[g_{\lambda_\infty}, \lambda_\infty]}$ uniquely.
+\end{proof}
+
+\begin{theorem}[Fenchel--Young Emergence of $I_\delta$, Sufficiency Invariance, and Information Metric]\label{thm:fenchel-young}
+For $0 < \delta < 1$, define $\Phi_\delta : \Lcal_\delta^+(\Xcal) \to [0,\infty)$ and its Fenchel--Legendre conjugate on $\Lcal_{1-\delta}^+(\Xcal)$ by
+\begin{equation}\label{eq:potentials}
+  \Phi_\delta(\xi) \;:=\; \frac{1}{1-\delta}\int_\Xcal (\delta\xi)^{\frac{1}{\delta}},
+  \qquad
+  \Phi_\delta^*(\zeta) \;:=\; \sup_{\xi \in \Lcal_\delta^+}\bigl\{\langle \xi \mid \zeta \rangle - \Phi_\delta(\xi)\bigr\}
+  \;=\; \frac{1}{\delta}\int_\Xcal \bigl((1-\delta)\zeta\bigr)^{\frac{1}{1-\delta}}.
+\end{equation}
+Then for all $\mu_1, \mu_2 \in \Ptilde(\Xcal)$ (with densities $p_1, p_2$ w.r.t.\ any dominating $\lambda$):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Fenchel--Young Divergence:}
+  \begin{align*}
+    &\Phi_\delta\bigl(\ell_\delta(\mu_1)\bigr) + \Phi_\delta^*\bigl(\ell_{1-\delta}(\mu_2)\bigr) - \bigl\langle \ell_\delta(\mu_1) \;\big|\; \ell_{1-\delta}(\mu_2) \bigr\rangle \\
+    &\qquad =\; \frac{1}{\delta(1-\delta)}\int_\Xcal \Bigl[\delta\,p_1 + (1-\delta)\,p_2 - p_1^\delta p_2^{1-\delta}\Bigr]\,d\lambda \;=\; I_\delta(\mu_1 : \mu_2).
+  \end{align*}
+  \item \textbf{Faithfulness and Sufficiency Invariance:} $I_\delta(\mu_1 : \mu_2) \ge 0$ with equality iff $\mu_1 = \mu_2$; $I_\delta$ is independent of $\lambda$; and for every Markov kernel $T$, $I_\delta(T_*\mu_1 : T_*\mu_2) \le I_\delta(\mu_1 : \mu_2)$ with equality iff $T$ is sufficient for $\{\mu_1, \mu_2\}$.
+  \item \textbf{Canonical Information Metric:} On any regular parametric model $M = \{p_\theta : \theta \in \Theta\} \subset \Pcal(\Xcal)$, $I_\delta(p_\theta : p_{\theta+d\theta}) = \tfrac{1}{2}G_{ij}(\theta)\,d\theta^i d\theta^j + o(\|d\theta\|^2)$ independently of $\delta$, endowing $M$ with its canonical sufficient-invariant volume measure $d\Omega_g(\theta) = \sqrt{\det G(\theta)}\,d\theta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), $\Phi_\delta(\ell_\delta(\mu_1)) = \frac{1}{1-\delta}\mu_1(\Xcal)$. Maximizing $u w - \frac{1}{1-\delta}(\delta u)^{1/\delta}$ pointwise over $u \ge 0$ sets $\frac{1}{1-\delta}(\delta u)^{\frac{1-\delta}{\delta}} = w$, giving value $\left(\frac{1}{\delta(1-\delta)} - \frac{1}{1-\delta}\right)((1-\delta)w)^{\frac{1}{1-\delta}} = \frac{1}{\delta}((1-\delta)w)^{\frac{1}{1-\delta}}$, so $\Phi_\delta^*(\ell_{1-\delta}(\mu_2)) = \frac{1}{\delta}\mu_2(\Xcal)$. Subtracting $\langle \ell_\delta(\mu_1) \mid \ell_{1-\delta}(\mu_2) \rangle$ gives~\eqref{eq:Id-canonical}. Part~(b) follows from strict convexity and Csisz\'ar's $f$-divergence theorem~\cite{csiszar1975} for $f(t) = \frac{\delta t + (1-\delta) - t^\delta}{\delta(1-\delta)}$ ($f''(t) = t^{\delta-2} > 0$). Part~(c) expands $p^\delta(p + \delta p)^{1-\delta}$ to second order.
+\end{proof}
+
+\subsection{Deduction of the Unnormalized Droplet as a Reflexive Banach Cone Projection}
+
+Applying Theorem~\ref{thm:fenchel-young} on $(M, \Bcal(M))$ with primal exponent $1 - \nu$ ($0 < \nu < 1$) gives
+\[
+  I_{1-\nu}(\Pi : \Pi_0) \;=\; \frac{1}{\nu(1-\nu)}\int_M \Bigl[(1-\nu)\eta + \nu\pi_0 - \eta^{1-\nu}\pi_0^\nu\Bigr]\,d\Omega_g
+  \;=\; \Phi_{1-\nu}(u) + \Phi_{1-\nu}^*(w_0) - \langle u \mid w_0 \rangle,
+\]
+where $\Pi_0 = \pi_0\,d\Omega_g \in \Ptilde(M)$ ($\Omega_g(M) < \infty$; see Proposition~\ref{prop:infinite-volume} for $\Omega_g(M) = \infty$), $D(\theta) := I_\delta(p_\theta : p_0)$, $\tilde{D} := D\,(d\Omega_g)^\nu \in \Lcal_\nu^+(M)$ (or $D\,\Pi_0^\nu$ as in~\eqref{eq:lift-pi0}), $u := \ell_{1-\nu}(\Pi) \in \Lcal_{1-\nu}^+(M)$, and $w_0 := \ell_\nu(\Pi_0) \in \Lcal_\nu^+(M)$. The unnormalized variational problem reads:
+\begin{equation}\label{eq:primal-u}
+  \min_{u \in \Lcal_{1-\nu}^+(M)} \; J(u) \;:=\; \Phi_{1-\nu}(u) + \Phi_{1-\nu}^*(w_0) - \langle u \mid w_0 \rangle
+  \qquad\text{subject to}\qquad
+  \langle u \mid \tilde{D} \rangle \;\le\; C.
+\end{equation}
+
+\begin{theorem}[Existence, Uniqueness, Strong Duality, and Exact Deduction of the Droplet]\label{thm:droplet-deduction}
+For every $0 < \nu < 1$, $0 < \delta < 1$, and budget $C > 0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2.5pt]
+  \item \textbf{Existence, Uniqueness, and Strong Duality:} Problem~\eqref{eq:primal-u} is strictly convex, coercive, and linearly constrained over the closed convex cone $\Lcal_{1-\nu}^+(M)$ in the reflexive Banach space $\Lcal_{1-\nu}(M)$, satisfies Slater's condition strictly at $u = 0$, and admits a unique global minimizer $u^* \in \Lcal_{1-\nu}^+(M)$ together with a Lagrange multiplier $\beta \ge 0$ minimizing
+  \[
+    \mathcal{L}(u, \beta) \;=\; \Phi_{1-\nu}(u) - \langle u \mid w_0 - \beta\tilde{D} \rangle + \Phi_{1-\nu}^*(w_0) - \beta C,
+    \qquad
+    \beta\bigl(\langle u^* \mid \tilde{D} \rangle - C\bigr) = 0.
+  \]
+  \item \textbf{The Unnormalized Droplet:} Writing $w_\beta := w_0 - \beta\tilde{D} \in \Lcal_\nu(M)$ and defining the cone-restricted Fenchel conjugate $\tilde{\Phi}_{1-\nu}^*(w) := \sup_{u \in \Lcal_{1-\nu}^+}\{\langle u \mid w \rangle - \Phi_{1-\nu}(u)\} = \frac{1}{1-\nu}\int_M [\nu\,w]_+^{1/\nu}$, the unique minimizer is the dual-cone projection $u^* = \nabla\tilde{\Phi}_{1-\nu}^*(w_\beta) = \ell_{1-\nu}\bigl([\nu\,w_\beta]_+^{1/\nu}\bigr)$, whose weight-$0$ Radon--Nikod\'ym density $\eta^* = d\Pi^*/d\Omega_g$ is
+  \begin{equation}\label{eq:droplet-thm}
+    \eta^*(\theta) \;=\; \bigl[\pi_0(\theta)^\nu - \beta\nu\,I_\delta(p_\theta : p_0)\bigr]_+^{1/\nu},
+    \qquad [z]_+ := \max(z, 0).
+  \end{equation}
+  In particular, under maximal ignorance ($\Pi_0 = \Omega_g$, $\pi_0 \equiv 1$):
+  \begin{equation}\label{eq:droplet-maxig}
+    d\Pi^*(\theta) \;=\; \bigl[1 - \beta\nu\,I_\delta(p_\theta : p_0)\bigr]_+^{1/\nu}\,\sqrt{\det G(\theta)}\,d\theta.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $r := \frac{1}{1-\nu} \in (1,\infty)$. Since $\Phi_{1-\nu}(u) = \frac{(1-\nu)^r}{\nu}\|u\|_{\Lcal_{1-\nu}}^r$ with $r > 1$, $J(u)$ is strictly convex, continuous (hence weakly lower semicontinuous), and coercive on $\Lcal_{1-\nu}^+(M)$. The feasible set $\Fcal_C = \{u \in \Lcal_{1-\nu}^+(M) : \langle u \mid \tilde{D} \rangle \le C\}$ is closed and convex, hence weakly closed in the reflexive Banach space $\Lcal_{1-\nu}(M)$ (Proposition~\ref{prop:neveu-reflexive}), guaranteeing a unique global minimizer $u^* \in \Fcal_C$~\cite{ekeland1976}. Slater's condition holds at $u = 0$ ($\langle 0 \mid \tilde{D}\rangle = 0 < C$), yielding strong duality and $\beta \ge 0$. Because $\Phi_{1-\nu}$ is $C^1$-Fr\'echet differentiable on all of $\Lcal_{1-\nu}^+(M)$ (including at $u = 0$, since $\frac{\nu}{1-\nu} > 0$) with $\nabla\Phi_{1-\nu}(u) = \frac{\eta^\nu}{\nu}(d\Omega_g)^\nu$, the KKT variational inequality reads pointwise $\Omega_g$-a.e.:
+\[
+  \frac{\eta^*(\theta)^\nu - \bigl(\pi_0(\theta)^\nu - \beta\nu\,D(\theta)\bigr)}{\nu} \;\ge\; 0,
+  \qquad
+  u^*(\theta) \;\ge\; 0,
+  \qquad
+  u^*(\theta)\,\Bigl(\eta^*(\theta)^\nu - \bigl(\pi_0(\theta)^\nu - \beta\nu\,D(\theta)\bigr)\Bigr) \;=\; 0,
+\]
+forcing $\eta^* = (\pi_0^\nu - \beta\nu D)^{1/\nu}$ where $\pi_0^\nu > \beta\nu D$ and $\eta^* = 0$ where $\pi_0^\nu \le \beta\nu D$. Equivalently, maximizing $\int u w - \Phi_{1-\nu}(u)$ pointwise over $u \ge 0$ gives $\tilde{\Phi}_{1-\nu}^*(w) = \frac{1}{1-\nu}\int_M [\nu\,w]_+^{1/\nu}$ and $u^* = \nabla\tilde{\Phi}_{1-\nu}^*(w_\beta)$.
+\end{proof}
+
+\begin{figure}[ht!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Left panel: Shannon-Gibbs nu -> 0+
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries\color{ink}, anchor=west] at (-0.3, 3.25) {(a) Shannon--Gibbs Limit ($\nu \to 0^+$)};
+    \draw[thick, ink, <->] (-0.2, 1.85) -- (6.2, 1.85);
+    \node[below, font=\footnotesize\color{ink}] at (3.0, 1.68) {Dual coordinate $w = \ln\eta \in (-\infty, +\infty)$ \textbf{(no wall)}};
+    \fill[accent] (4.9, 1.85) circle (2.4pt) node[above=5pt, font=\footnotesize\color{accent}] {$w_0 = \ln\pi_0$};
+    \fill[crimson] (1.1, 1.85) circle (2.4pt) node[above=5pt, font=\footnotesize\color{crimson}] {$w_\beta = \ln\pi_0 - \beta D$};
+    \draw[very thick, crimson, ->] (4.78, 1.85) -- (1.24, 1.85) node[midway, above=14pt, font=\footnotesize] {dual shift $-\beta D$};
+    \node[draw=ink!35, fill=pale, rounded corners=2pt, inner sep=4.5pt, font=\footnotesize, align=center] at (3.0, -0.05)
+      {Every real $w_\beta$ stays in the image of $\eta > 0$:\\$\eta^* = \exp(w_\beta) = \pi_0\,e^{-\beta D} > 0$ everywhere};
+  \end{scope}
+
+  % Right panel: Droplet 0 < nu < 1
+  \begin{scope}[xshift=7.4cm]
+    \node[font=\bfseries\color{ink}, anchor=west] at (-0.3, 3.25) {(b) Reflexive Banach Regime ($0 < \nu < 1$)};
+    \fill[warnbg] (-0.2, 1.55) rectangle (2.2, 2.15);
+    \fill[shadewin] (2.2, 1.55) rectangle (6.2, 2.15);
+    \draw[thick, ink, ->] (-0.2, 1.85) -- (6.2, 1.85);
+    \draw[very thick, crimson] (2.2, 1.38) -- (2.2, 2.38);
+    \node[above=2pt, font=\footnotesize\bfseries\color{crimson}] at (2.2, 2.38) {Wall $w = 0$};
+    \node[below, font=\footnotesize\color{accent}] at (4.35, 1.48) {Dual cone $\Lcal_\nu^+(M)$ ($w \ge 0$)};
+    \node[below, font=\footnotesize\color{crimson}] at (0.95, 1.02) {Forbidden ($w < 0$)};
+    \fill[accent] (5.1, 1.85) circle (2.4pt) node[above=5pt, font=\footnotesize\color{accent}] {$w_0 = \frac{\pi_0^\nu}{\nu}$};
+    \fill[crimson!70] (0.7, 1.85) circle (2.4pt) node[above=5pt, font=\footnotesize\color{crimson}] {$w_\beta$};
+    \draw[thick, crimson, dashed, ->] (4.98, 1.85) -- (0.84, 1.85);
+    \draw[very thick, accent, ->, bend right=36] (0.76, 1.78) to node[below=1pt, font=\footnotesize\bfseries] {$[w_\beta]_+$} (2.14, 1.78);
+    \fill[ink] (2.2, 1.85) circle (2.8pt);
+    \node[draw=accent!45, fill=shadewin, rounded corners=2pt, inner sep=4.5pt, font=\footnotesize, align=center] at (3.0, -0.05)
+      {Shift $-\beta D$ pierces $w = 0$ at finite $D = \pi_0^\nu/(\beta\nu)$:\\cone projection forces $\eta^* = [\pi_0^\nu - \beta\nu D]_+^{1/\nu}$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{\textbf{Why Clipping Is Geometrically Inevitable for $0 < \nu < 1$.} In the dual space $\Lcal_\nu(M)$, the linear constraint translates $w_0 \mapsto w_0 - \beta\tilde{D}$. At $\nu \to 0^+$, $\ln\pi_0$ spans all of $\R$ with no boundary wall. For every $0 < \nu < 1$, the dual cone $\ell_\nu(\Ptilde) = \Lcal_\nu^+(M)$ has a hard wall at $w = 0$, so Fenchel duality projects every negative overhang onto $0$, creating the sharp Droplet horizon $\partial M_H$.}
+\label{fig:dual-wall}
+\end{figure}
+
+\subsection{Elementary Three-Line Global Optimality, On-Shell Dual Cancellation, and Infinite Volume}
+
+\begin{theorem}[Generalized Pythagorean Theorem for the Droplet]\label{thm:pythagoras}
+Let $\Pi^* \in \Ptilde(M)$ be the Droplet~\eqref{eq:droplet-thm} with $\beta \ge 0$, $\langle \ell_{1-\nu}(\Pi^*) \mid \tilde{D} \rangle \le C$, and $\beta(\langle \ell_{1-\nu}(\Pi^*) \mid \tilde{D} \rangle - C) = 0$, and let $M_H := \{\theta \in M : \pi_0(\theta)^\nu > \beta\nu\,D(\theta)\}$. Then for \textbf{every} feasible $\Pi \in \Ptilde(M)$ satisfying $\langle \ell_{1-\nu}(\Pi) \mid \tilde{D} \rangle \le C$,
+\begin{equation}\label{eq:pythagoras-droplet}
+\begin{aligned}
+  I_{1-\nu}(\Pi : \Pi_0) - I_{1-\nu}(\Pi^* : \Pi_0)
+  &\;=\;
+  I_{1-\nu}(\Pi : \Pi^*)
+  \;+\; \underbrace{\int_{M \setminus M_H} \ell_{1-\nu}(\Pi)\bigl(\beta\tilde{D} - \ell_\nu(\Pi_0)\bigr)}_{\ge\,0} \\
+  &\qquad +\; \underbrace{\beta\bigl(C - \langle \ell_{1-\nu}(\Pi) \mid \tilde{D} \rangle\bigr)}_{\ge\,0}
+  \;\ge\; I_{1-\nu}(\Pi : \Pi^*) \;\ge\; 0,
+\end{aligned}
+\end{equation}
+with equality iff $\Pi = \Pi^*$. Whenever $\supp(\Pi) \subseteq M_H$ and $\langle \ell_{1-\nu}(\Pi) \mid \tilde{D} \rangle = C$, the \textbf{exact Generalized Pythagorean equality} holds:
+\[
+  I_{1-\nu}(\Pi : \Pi_0) \;=\; I_{1-\nu}(\Pi : \Pi^*) \;+\; I_{1-\nu}(\Pi^* : \Pi_0).
+\]
+\end{theorem}
+
+\begin{proof}
+Expanding $I_{1-\nu}$ via Theorem~\ref{thm:fenchel-young}(a) gives the exact three-point cosine identity
+\[
+  I_{1-\nu}(\Pi : \Pi_0) - I_{1-\nu}(\Pi^* : \Pi_0) - I_{1-\nu}(\Pi : \Pi^*)
+  \;=\; \bigl\langle \ell_{1-\nu}(\Pi) - \ell_{1-\nu}(\Pi^*) \;\big|\; \ell_\nu(\Pi^*) - \ell_\nu(\Pi_0) \bigr\rangle.
+\]
+On $M_H$, $\ell_\nu(\Pi^*) - \ell_\nu(\Pi_0) = -\beta\tilde{D}$. On $M \setminus M_H$, $\ell_{1-\nu}(\Pi^*) = \ell_\nu(\Pi^*) = 0$, so
+\[
+  \bigl(\ell_{1-\nu}(\Pi) - 0\bigr)\bigl(0 - \ell_\nu(\Pi_0)\bigr)
+  \;=\; -\beta\bigl(\ell_{1-\nu}(\Pi) - \ell_{1-\nu}(\Pi^*)\bigr)\tilde{D} \;+\; \ell_{1-\nu}(\Pi)\bigl(\beta\tilde{D} - \ell_\nu(\Pi_0)\bigr).
+\]
+Integrating over $M = M_H \sqcup (M \setminus M_H)$ and using $\beta\langle \ell_{1-\nu}(\Pi^*) \mid \tilde{D} \rangle = \beta C$ yields~\eqref{eq:pythagoras-droplet}.
+\end{proof}
+
+\begin{proposition}[Unique Calibration and One-Line On-Shell Dual Cancellation]\label{prop:calibration-onshell}
+Let $t_0 := \Pi_0(M)$, $t_\nu(\beta) := \Pi^*(\beta)(M) = \int_M [\pi_0^\nu - \beta\nu\,D]_+^{1/\nu}\,d\Omega_g$, and $C(\beta) := \langle \ell_{1-\nu}(\Pi^*(\beta)) \mid \tilde{D} \rangle$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Strict Monotonicity \& Horizon Extinction:} On regular level sets where $\Omega_g(M_H(\beta) \cap \{D > 0\}) > 0$, $C'(\beta) = -\int_{M_H(\beta)} D^2\,(\pi_0^\nu - \beta\nu D)^{\frac{1}{\nu}-2}\,d\Omega_g < 0$ (integrable near $\partial M_H$ for every $0 < \nu < 1$ since $\frac{1}{\nu} - 2 > -1$). Hence $\beta = 0$ for $C \ge C(0)$, and there is a unique $\beta > 0$ solving $C(\beta) = C$ for every $0 < C < C(0)$. If $p_0 \notin M$ with $\approxerr := \inf_M D > 0$, then $M_H(\beta) = \emptyset$ and $t_\nu(\beta) = C(\beta) = 0$ for all $\beta \ge \beta_{\mathrm{ext}} := \frac{\sup_M \pi_0^\nu}{\nu\,\approxerr}$ (\textbf{Horizon Extinction}).
+  \item \textbf{One-Line On-Shell Dual Cancellation:} By Fenchel duality, all fractional representation powers cancel identically on-shell:
+  \begin{equation}\label{eq:onshell}
+    I_{1-\nu}(\Pi^* : \Pi_0) + \beta\bigl\langle \ell_{1-\nu}(\Pi^*) \;\big|\; \tilde{D} \bigr\rangle
+    \;=\; \Phi_{1-\nu}^*(w_0) - \tilde{\Phi}_{1-\nu}^*(w_\beta)
+    \;=\; \frac{t_0 - t_\nu(\beta)}{1-\nu},
+  \end{equation}
+  yielding $t_\nu'(\beta) = -(1-\nu)C(\beta)$ and $\frac{d}{dC}I_{1-\nu}(\Pi^*(C) : \Pi_0) = -\beta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Improper Jeffreys Reference $\Omega_g(M) = \infty$ and Confinement Threshold]\label{prop:infinite-volume}
+Let $\Pi_0 = \Omega_g$ ($\pi_0 \equiv 1$) with $\Omega_g(M) = \infty$, and assume $\liminf_{\theta\to\infty} I_\delta(p_\theta : p_0) = \frac{1}{\delta(1-\delta)}$. Define the renormalized free energy on $\Lcal_{1-\nu}^+(M, \Omega_g)$ (dropping the $\Pi$-independent constant $\frac{1}{1-\nu}\Omega_g(M)$) by
+\begin{align*}
+  \Fcal_\beta(u) &\;:=\; \frac{1}{\nu}\int_M \bigl((1-\nu)u\bigr)^{\frac{1}{1-\nu}}\,d\Omega_g
+  \;-\; \int_{M_H(\beta)} u\left(\frac{1}{\nu} - \beta D\right)d\Omega_g \\
+  &\qquad +\; \int_{M \setminus M_H(\beta)} u\left(\beta D - \frac{1}{\nu}\right)d\Omega_g \;\in\; (-\infty, +\infty].
+\end{align*}
+Then for every $\beta$ strictly above the \textbf{confinement threshold}
+\begin{equation}\label{eq:beta-threshold}
+  \beta \;>\; \beta_{\mathrm{th}} \;:=\; \frac{\delta(1-\delta)}{\nu}
+  \qquad\bigl(\text{e.g.\ }\beta_{\mathrm{th}} = \tfrac{1}{2} \text{ at self-dual } \delta = \nu = \tfrac{1}{2}\bigr),
+\end{equation}
+$M_H(\beta)$ is precompact with finite volume $\Omega_g(M_H(\beta)) < \infty$, and $\Fcal_\beta$ is proper, strictly convex, and coercive with unique global minimizer $\eta^*(\theta) = [1 - \beta\nu\,I_\delta(p_\theta : p_0)]_+^{1/\nu}$---coinciding with the constrained minimizer on every compact exhaustion $K_m \uparrow M$ once $K_m \supset M_H(\beta)$. On the Gaussian half-plane $(\mu, \sigma)$ at $\delta = \nu = \tfrac{1}{2}$, $C(\beta_{\mathrm{th}}) \propto \int_0^1 \sigma^{-3/2}\,d\sigma = +\infty$, so \emph{every} finite budget $C \in (0,\infty)$ automatically forces $\beta > \tfrac{1}{2}$ and condenses the prior strictly away from $\sigma = 0, \infty$ and $|\mu| = \infty$.
+\end{proposition}
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% EXCHANGE 2
+% ============================================================================
+\section{Exchange 2: Dual-Cone Normalization \texorpdfstring{$E_{1-\nu}[1] = C_0$}{E\_(1-nu)[1] = C\_0} and Parameter Accounting}\label{sec:dual-norm}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 23, 2026)}
+\begin{quote}
+\emph{I used $n$ and $d$ instead of $\nu$ and $\delta$ to save typing. We should keep the notation consistent with the other papers please\dots\ also we should be careful about any ``free'' parameters. I believe that when we close the gap with physics all the floating around params will relate to fundamental physical constants and Planck dimensions\dots\ One more thing, the constraint $\int \pi = 1$ could be read as $E(1) = 1$ so shouldn't we use $\int \pi^{1-\nu}/(1-\nu) = C$ instead?\dots\ also I need your most enlighten words for clarifying to anyone that the $E$(xpectation) MUST be taken as linear continuous op thus MUST be encoded with the duality product. We are used to Expectation being defined as every value we can get times the probability of getting it adding over all possible values so $E(X) = \int x\,dP(x)$ but in our case IT MUST BE $\int x\,\ell_{1-\nu}(P)$ instead!!! Make us see this without any doubt please.}
+\end{quote}
+
+\subsection*{Antigravity}
+
+We harmonized the entire document to $(\delta, \nu)$ and $I_{1-\nu}(\Pi : \Pi_0)$ above. Here we prove the exact theorem for your dual-cone normalization $E_{1-\nu}[1] = C_0$ and give the complete parameter-accounting ledger; the deepest resolution of the expectation question (combining Exchange~2's marginal-force law with Exchange~4's Pollard comparison and exact Joint Chain Rule) is presented in full in Section~\ref{sec:chain-rule}.
+
+\subsection{Banach-Consistent Normalization \texorpdfstring{$E_{1-\nu}[1] = C_0$}{E\_(1-nu)[1] = C\_0}: Canonical vs.\ Grand-Canonical Droplets}
+
+If classical normalization $\int_M \eta\,d\Omega_g = 1$ is read as $E[1] = 1$, then inside $\Lcal_{1-\nu}(M)$ the constant scalar $1$ lifts to $\mathbf{1}_\nu := 1\,(d\Omega_g)^\nu \in \Lcal_\nu^+(M)$ (for $\Omega_g(M) < \infty$, or $\Pi_0^\nu$ under the $\Pi_0$-lift), and $E_{1-\nu}[1] = C_0$ becomes the linear hyperplane
+\begin{equation}\label{eq:dual-norm}
+  E_{1-\nu}[1; \Pi] \;=\; \bigl\langle \ell_{1-\nu}(\Pi) \;\big|\; \mathbf{1}_\nu \bigr\rangle \;=\; \frac{1}{1-\nu}\int_M \eta(\theta)^{1-\nu}\,d\Omega_g(\theta) \;=\; C_0.
+\end{equation}
+Solving the variational problem with \emph{both} Banach-consistent linear constraints simultaneously:
+\begin{equation}\label{eq:canonical-problem}
+  \min_{u \in \Lcal_{1-\nu}^+(M)} \; I_{1-\nu}(\Pi(u) : \Pi_0)
+  \qquad\text{s.t.}\qquad
+  \langle u \mid \mathbf{1}_\nu \rangle = C_0, \quad \langle u \mid \tilde{D} \rangle \le C_1.
+\end{equation}
+
+\begin{theorem}[The Canonical Dual-Normalized Droplet and Thermodynamic Reciprocity]\label{thm:canonical-droplet}
+Let $0 < \nu < 1$, $\Omega_g(M) < \infty$, $C_0 > 0$, $\bar{C} := C_1 / C_0$, and $\approxerr := \inf_{\theta \in M} D(\theta)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2.5pt]
+  \item \textbf{Feasibility, Convexity, and Exact Solution:} Unlike classical $\int_M \eta\,d\Omega_g = 1$ (which cuts a \emph{non-convex} norm sphere $\|u\|_{\Lcal_{1-\nu}} = \mathrm{const}$ in $\Lcal_{1-\nu}$),~\eqref{eq:dual-norm} is a \textbf{linear hyperplane} in $\Lcal_{1-\nu}(M)$, keeping the feasible set closed and convex. Problem~\eqref{eq:canonical-problem} satisfies Slater's condition \textbf{if and only if} $\bar{C} > \approxerr$. Whenever $\bar{C} > \approxerr$, there exist multipliers $\alpha \in \R$ (for $E_{1-\nu}[1] = C_0$) and $\beta \ge 0$ (for $E_{1-\nu}[D] \le C_1$) such that the unique global minimizer is the \textbf{two-multiplier Droplet}:
+  \begin{equation}\label{eq:droplet-canonical}
+    \eta^*(\theta) \;=\; \Bigl[\bigl(\pi_0(\theta)^\nu - \alpha\nu\bigr) - \beta\nu\,I_\delta(p_\theta : p_0)\Bigr]_+^{1/\nu}.
+  \end{equation}
+  \item \textbf{Continuous Jaynes Partition-Function Limit ($\nu \to 0^+$):} As $\nu \to 0^+$, $E_{1-\nu}[1] \to \int_M \eta\,d\Omega_g$ and~\eqref{eq:droplet-canonical} recovers Jaynes's exact normalized Gibbs law with partition function $Z(\beta) = e^\alpha$:
+  \[
+    \Bigl[\pi_0(\theta)^\nu - \alpha\nu - \beta\nu\,D(\theta)\Bigr]_+^{1/\nu}
+    \;=\; \Bigl[1 + \nu\bigl(\ln\pi_0 - \alpha - \beta D\bigr) + O(\nu^2)\Bigr]_+^{1/\nu}
+    \;\xrightarrow{\nu \to 0^+}\; \frac{\pi_0(\theta)}{e^\alpha}\,e^{-\beta D(\theta)}.
+  \]
+  \item \textbf{Emergence of the Cone Scale $t = 1 - \alpha\nu$ Under Maximal Ignorance ($\pi_0 \equiv 1$):} Setting $\pi_0 \equiv 1$, $t := 1 - \alpha\nu > 0$, and $\tilde{\beta} := \beta/t$ gives $\eta^*(\theta) = \bigl[t\,(1 - \tilde{\beta}\nu\,D(\theta))\bigr]_+^{1/\nu}$. In the ratio $\bar{C} = E_{1-\nu}[D]/E_{1-\nu}[1]$, the cone scale $t$ \textbf{cancels identically}:
+  \begin{equation}\label{eq:ratio-t-cancels}
+    \frac{\int_M D(\theta)\,\bigl[1 - \tilde{\beta}\nu\,D(\theta)\bigr]_+^{\frac{1-\nu}{\nu}}\,d\Omega_g(\theta)}{\int_M \bigl[1 - \tilde{\beta}\nu\,D(\theta)\bigr]_+^{\frac{1-\nu}{\nu}}\,d\Omega_g(\theta)} \;=\; \bar{C},
+    \qquad
+    t \;=\; \left(\frac{(1-\nu)C_0}{\int_M \bigl[1 - \tilde{\beta}\nu\,D\bigr]_+^{\frac{1-\nu}{\nu}}\,d\Omega_g}\right)^{\!\frac{\nu}{1-\nu}}.
+  \end{equation}
+  \item \textbf{Exact Generalized Pythagoras, On-Shell Dual Cancellation, and Reciprocity:} Theorem~\ref{thm:pythagoras} holds verbatim with $\ell_\nu(\Pi_0)$ replaced by $\ell_\nu(\Pi_0) - \alpha\mathbf{1}_\nu$. Moreover, writing $t_\nu(\alpha,\beta) := \int_M [\pi_0^\nu - \alpha\nu - \beta\nu D]_+^{1/\nu}\,d\Omega_g$:
+  \begin{equation}\label{eq:reciprocity-two}
+    I_{1-\nu}(\Pi^* : \Pi_0) + \alpha C_0 + \beta C_1 \;=\; \frac{t_0 - t_\nu(\alpha,\beta)}{1-\nu},
+    \qquad
+    \frac{\partial t_\nu}{\partial \alpha} = -(1-\nu)C_0,
+    \quad
+    \frac{\partial t_\nu}{\partial \beta} = -(1-\nu)C_1,
+  \end{equation}
+  so $I_{1-\nu}^*(C_0, C_1)$ obeys exact thermodynamic reciprocity $dI_{1-\nu}^* = -\alpha\,dC_0 - \beta\,dC_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), $\frac{\langle u \mid \tilde{D} \rangle}{\langle u \mid \mathbf{1}_\nu \rangle} \ge \inf_M D = \approxerr$ for all $u \in \Lcal_{1-\nu}^+(M) \setminus \{0\}$, with values arbitrarily close to $\approxerr$ achieved by concentrating $u$ near an $\varepsilon$-minimizer of $D$; hence Slater holds iff $\bar{C} > \approxerr$. The Lagrangian $\Phi_{1-\nu}(u) - \langle u \mid w_0 - \alpha\mathbf{1}_\nu - \beta\tilde{D}\rangle + \Phi_{1-\nu}^*(w_0) - \alpha C_0 - \beta C_1$ matches Theorem~\ref{thm:droplet-deduction} with $w_{\alpha,\beta} = w_0 - \alpha\mathbf{1}_\nu - \beta\tilde{D}$, immediately giving~\eqref{eq:droplet-canonical}. Parts~(b)--(c) follow directly by factoring $t^{\frac{1-\nu}{\nu}}$ out of~\eqref{eq:ratio-t-cancels}. For~(d), on-shell evaluation gives $-\tilde{\Phi}_{1-\nu}^*(w_{\alpha,\beta}) = -\frac{t_\nu(\alpha,\beta)}{1-\nu}$, and differentiating $t_\nu(\alpha,\beta)$ yields $\partial_\alpha t_\nu = -(1-\nu)C_0$, $\partial_\beta t_\nu = -(1-\nu)C_1$, whence $dI_{1-\nu}^* = -\alpha\,dC_0 - \beta\,dC_1$.
+\end{proof}
+
+\statusbox[warnbg]{\textbf{Grand-Canonical ($\alpha = 0$) vs.\ Canonical ($E_{1-\nu}[1] = C_0$):}\\
+Imposing $E_{1-\nu}[1] = C_0$ vs.\ leaving $E_{1-\nu}[1]$ free ($\alpha = 0$) is literally the statistical-mechanical distinction between the \textbf{Canonical} and \textbf{Grand-Canonical} ensembles:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Canonical (Equality $E_{1-\nu}[1] = C_0$, $\alpha \in \R$ free):} Useful for a fixed-norm terminal state. \emph{Caveat:} On a misspecified model ($D = \approxerr + \Delta D$), allowing $\alpha \to -\infty$ lets the chemical potential \emph{absorb} $-\beta\nu\approxerr$ inside $t_{\mathrm{eff}} = 1 - \alpha\nu - \beta\nu\approxerr$, until $\bar{C} \le \approxerr$ becomes abruptly \emph{infeasible} instead of smoothly extinguishing.
+  \item \textbf{Grand-Canonical (Unnormalized $\alpha = 0$, or Inequality $E_{1-\nu}[1] \le C_0 \implies \alpha \ge 0$):} Essential for open-world inference and emergent spacetime! Because $\alpha = 0$ (or $\alpha \ge 0$ cannot turn negative to manufacture fake plausibility), out-of-model error $\approxerr$ drains $t_\nu$ and triggers smooth \textbf{Horizon Extinction} ($\eta^* \equiv 0$) at $\beta\nu\approxerr = \pi_0^\nu$, while letting $t_\nu$ breathe freely as the $(1, d)$ timelike clock.
+\end{itemize}}
+
+\section{Parameter Accounting and the Bridge to Fundamental Constants}\label{sec:parameters}
+
+Table~\ref{tab:param-accounting} tracks every symbol appearing in \texttt{Dialog~0}: none are arbitrary fudge factors in pure inference, and when the bridge to $1+3$ physical spacetime is closed in the companion papers, every surviving scale locks directly onto $(c, \hbar, \ell_P)$.
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{\textbf{Complete Parameter Accounting:} Separating pure functional-analytic roles in \texttt{Dialog~0} from zero-free-parameter locks to fundamental physical constants in the companion papers.}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Role in \texttt{Dialog~0} (Bare Inference)} & \textbf{Canonical / Intrinsic Selection} & \textbf{Physical Lock in Companion Papers} \\
+\midrule
+$\delta \in (0,1)$ & Sample-space Neveu exponent $\Lcal_\delta(\Xcal)$ & Locked to $1 - \nu$ by Joint Chain Rule (Theorem~\ref{thm:chain-rule}); unique self-dual Hilbert point $\delta = \tfrac{1}{2}$ & Born/Hellinger root-measure $\psi = 2\sqrt{\tilde{\mu}} \in L^2(\Xcal)$; real $\mathcal{C}\ell^+(1,3)$ spinor norm \\
+\addlinespace[3pt]
+$\nu \in (0,1)$ & Hypothesis-space Neveu exponent $\Lcal_{1-\nu}(M)$ & Unique self-dual point $\nu = \tfrac{1}{2}$ ($c_{1/2} = \sqrt{\frac{1-\nu}{\nu}} = 1$; bounded $\nabla^2\eta^*$ at $\partial M_H$ since $\frac{1}{\nu}-2 = 0$) & Causal cone speed $c_{1/2} = 1 \longleftrightarrow$ speed of light $c$; Porous Medium exponent $3/2$; $C^{1,1}$ horizon \\
+\addlinespace[3pt]
+$\beta > 0$ (or $\gamma = \frac{\beta}{1-\nu}$) & Dual multiplier to conditional divergence $C_1$ ($\partial_{C_1}I_{1-\nu}^* = -\beta$) & Confinement transition at exact 1-datum joint minimum $\gamma = 1 \iff \beta_{\mathrm{th}} = 1 - \nu$ & Horizon length $r_H = \sqrt{2/(\beta\nu)}$ locked with \textbf{zero free parameters} to Einstein--Hilbert: $r_H^{\mathrm{EH}} = \sqrt{\frac{16}{5\pi}}\,\ell_P \implies \beta_{\mathrm{EH}} = \frac{5\pi}{4}\ell_P^{-2}$ (\texttt{NanosphereDroplet\allowbreak CliffNote.pdf}) \\
+\addlinespace[3pt]
+$\alpha \in \R$ (or $t = 1 - \alpha\nu$) & Chemical potential conjugate to $C_0 = E_{1-\nu}[1]$ ($\partial_{C_0}I_{1-\nu}^* = -\alpha$) & $\alpha = 0$ in grand-canonical unnormalized Droplet; cancels out of ratio $\bar{C} = C_1/C_0$ when $\pi_0 \equiv 1$ & Radial surviving plausibility scale $t > 0$ (epistemic mass clock $\tau = \ln t + 2\ln N$; action horizon $\beta\nu D = 1 \longleftrightarrow \Delta S / \hbar = 2$, setting $\hbar$) \\
+\addlinespace[3pt]
+$\pi_0(\theta)$ & Reference scalar density $d\Pi_0/d\Omega_g$ & Total ignorance fixes $\pi_0 \equiv 1$ ($\Pi_0 = \Omega_g$, canonical Jeffreys volume) & Background-free uniform volume measure $\sqrt{|g|}\,d^4x$ (no extra background field) \\
+\bottomrule
+\end{tabularx}
+\label{tab:param-accounting}
+\end{table}
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% EXCHANGE 3
+% ============================================================================
+\section{Exchange 3: General \texorpdfstring{$(1+d)$}{(1+d)} Inference---Parameter Survival, Gravity, Gauge Fields, Black Holes, and Operational Planck Scales}\label{sec:general-1d}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 23, 2026)}
+\begin{quote}
+\emph{Do these ``fixing'' of the params survive the special $1+3$ epi spacetime case to the general $1+d$ inferential space? I guess not\dots\ Is there any gravity and general gauge fields for general $1+d$ inference? Can we get the equivalent of black holes for general inference and thus the equiv of Planck lengths and vols?\dots\ Add it! We also NEED experiments to NAIL the connection from inference to physics! The time experiments etc.}
+\end{quote}
+
+\subsection*{Antigravity}
+
+\subsection{Tier-1 vs.\ Tier-2 Parameter Survival Outside \texorpdfstring{$1+3$}{1+3} Dimensions}
+
+Stepping from $1+3$ physical spacetime ($d = 3$) to an arbitrary $d$-dimensional regular parametric model $M$ ($d = 1, 2, 3, \dots, 10^9$) splits Table~\ref{tab:param-accounting} into two sharp tiers:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Tier 1 --- Dimensionless Structural Fixings (Survive for \emph{Every} $d \ge 1$):}
+  \begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+    \item \textbf{$\delta = \tfrac{1}{2}$:} Self-dual sample Hilbert space $\Lcal_\delta(\Xcal) = \Lcal_{1-\delta}(\Xcal) = L^2(\Xcal)$ (depends only on $\Xcal$, never on $d$).
+    \item \textbf{$\nu = \tfrac{1}{2}$ and $c_{1/2} = 1$:} Self-dual hypothesis Hilbert space $\Lcal_{1-\nu}(M) = \Lcal_\nu(M) = L^2(M)$, $C^{1,1}$ horizon regularity ($\frac{1}{\nu}-2 = 0$), and universal $(1, d)$ Lorentzian causal speed $c_{1/2} = \sqrt{(1-\nu)/\nu} = 1$ in Information-Metric radians per $\ln t$ tick (realizing the relativistic hypothesis-space program of~\cite{rodriguez1999cruising} and certified for every $d \in \N$ in \texttt{The\_Unnormalized\_Droplet\_Lightcone.pdf}).
+    \item \textbf{$\pi_0 \equiv 1$ and $\alpha = 0$:} Canonical total-ignorance volume $d\Omega_g = \sqrt{\det G(\theta)}\,d^d\theta$ and grand-canonical unnormalized mass clock $t_\nu$ with smooth Horizon Extinction.
+  \end{enumerate}
+  \item \textbf{Tier 2 --- Dimensional \& $D = 4$ Physical Locks (Do \emph{Not} Freeze Universally in General $1+d$):}
+  \begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+    \item \textbf{$\beta$ and $r_H = 2/\sqrt{\beta}$ must stay data-dependent:} In general statistics, $D(\theta)$ is dimensionless, so $\beta$ is a dimensionless precision / effective sample size $N$. Freezing $\beta$ universally would prevent an observer from narrowing its horizon $r_H \propto 1/\sqrt{N}$ as data accumulate.
+    \item \textbf{Lovelock UV criticality breaks outside $D = 4$:} In $\mathcal{N}_{1/2} = \int_M d\Omega_g / t_{1/2} \sim \int_M [r_H^{-D} + c_{D,1/2}r_H^{2-D}R + O(r_H^{4-D}\mathrm{Curv}^2)]\,d\Omega_g$, for $D \ge 5$ ($d \ge 4$) the $O(r_H^{4-D})$ higher-curvature terms diverge as $r_H \to 0$ and Gauss--Bonnet is no longer topological; for $D = 2, 3$ ($d = 1, 2$) there are zero propagating Weyl modes ($\frac{D(D-3)}{2} \le 0$) and the embedded Hellinger deficit $R - \frac{d^2}{8} = \frac{d(d-2)}{8}$ is repulsive ($d = 1$) or vanishes ($d = 2$).
+    \item \textbf{Chiral $\mathrm{STA}$ phase ($\hbar$):} In $\mathcal{C}\ell(1, d)$, an oriented volume pseudoscalar satisfying both $I_d^2 = -1$ and $\{\gamma_\mu, I_d\} = 0$ exists \emph{if and only if} $d \equiv 3 \pmod 4$ ($d = 3, 7, 11, \dots$).
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Gravity, Gauge Fields, and Regular Black Holes in General \texorpdfstring{$(1+d)$}{(1+d)} Inference}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Gravity in General $1+d$ Inference:}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt]
+    \item \emph{Kinematical gravity (all $d \ge 1$):} \emph{Little Equation~\#1} (\texttt{Spacetime\_From\_Ignorance.pdf}, Theorem~3.1) holds for every $d \ge 1$: an observation $\bar{q}_{\mathrm{obs}}$ slows $g_{\tau\tau} = 1 - 2\Phi_{\mathrm{obs}}(\theta)$ and diverges coordinate epistemic time $\Delta\tau \to +\infty$ at $\{2\Phi_{\mathrm{obs}} = 1\}$.
+    \item \emph{Dynamical Lovelock / Einstein--Gauss--Bonnet gravity ($d \ge 4$, $D \ge 5$):} The $O(r_H^2)$ Droplet mass deficit yields $D$-dimensional Einstein--Hilbert $R\sqrt{|g|}$ for every $D \ge 3$, and for $D \ge 5$ the $O(r_H^4)$ deficit activates ghost-free Boulware--Deser Gauss--Bonnet gravity with zero-parameter coupling $\hat{\alpha}_{\mathrm{Drop}}(d) = \frac{(d-3)(2d-5)}{60(d+9)}$ and $N_{\mathrm{GW}}(d) = \frac{(d+1)(d-2)}{2}$ shear wave polarizations (\texttt{HigherDimGRdialog.pdf}).
+  \end{itemize}
+  \item \textbf{General Gauge Fields (Abelian and Non-Abelian) in General $1+d$ Inference:}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt]
+    \item \emph{Abelian $U(1)$ / Maxwell fields (all $d \ge 1$):} Discrete Stokes duality $\partial^2 = 0$ paired with $G_{\Info}$ on the Droplet complex $X_H$ enforces $dF = 0$, zero net monopole flux across $\partial X_H$, topological Aharonov--Bohm holonomy $\oint A \neq 0$ around amputated falsified cores ($H^1(X_H) \neq 0$), and $(d + d^\dagger_g)F = J$ with $d^\dagger_g J = 0$ (\texttt{Droplet\_Boundary\_Hestenes\_Physics.pdf}).
+    \item \emph{Non-Abelian Yang--Mills fields ($O(k), U(k), GL(k)$) from Principal Identifiability Bundles:} Redundant and latent-variable models---factor analysis ($W \mapsto WQ$), Kalman state spaces ($z \mapsto Az$), deep network layer symmetries, quantum density matrices ($\rho = U\Lambda U^\dagger$)---form principal $G$-bundles $P \xrightarrow{\pi} M = P/G$. Splitting $TP = \mathcal{V} \oplus \mathcal{H}$ orthogonally under $G_{\Info}$ defines a canonical non-Abelian Ehresmann/Yang--Mills connection $A_\mu^a(\theta)$ whose curvature $F = dA + A \wedge A$ is the \emph{statistical Berry holonomy} around loops in $M$.
+    \item \emph{Kaluza--Klein fibers \& $SO(1,d)$ frame connection:} Reducing $(1+d)$-dimensional Droplet gravity over compact nuisance fibers of isometry group $G$ generates $-\frac{1}{4}\mathrm{Tr}(F_{\mu\nu}F^{\mu\nu})$ directly, and the frame connection of $(M, G_{\Info})$ is an $SO(1,d)$ gauge connection. \emph{(Anti-Kool-Aid note: general $1+d$ inference provides the universal gauge-bundle architecture, not a unique derivation of $SU(3)\times SU(2)\times U(1)$.)}
+  \end{itemize}
+  \item \textbf{Regular Droplet Black Holes and Fission ($d \ge 3$):} Compact support cures the $r = 0$ curvature singularity, producing regular extremal black-hole remnants ($r_{\mathrm{ext}} \to r_H/\sqrt{2}$, $H_{0,\mathrm{GB}}^2 \to 4/r_H^2$ at large $d$ with an $O(d)$ Gauss--Bonnet anti-trapping boost), while for $d \ge 4$ elongated Gaussian cigars undergo Gregory--Laflamme fission into spherical beads (\texttt{HigherDimGRdialog.pdf}).
+\end{enumerate}
+
+\subsection{Exact Operational Inferential Planck Length \texorpdfstring{$\ell_P^{(D)}(\beta)$}{l\_P\^{}(D)(beta)} and Volume \texorpdfstring{$V_P^{(D)}(\beta)$}{V\_P\^{}(D)(beta)}}
+
+\begin{proposition}[General-$D$ Inferential Planck Length and Stirling Volume Equivalence]\label{prop:general-planck}
+Let $\nu = \tfrac{1}{2}$ and $D = d + 1 \ge 3$, with Droplet horizon radius $r_H := \sqrt{2/(\beta\nu)} = 2/\sqrt{\beta}$, flat single-Droplet volume $V_{\mathrm{Drop}}(D; r_H) := V_{D, 1/2}\,r_H^D = \frac{2\pi^{D/2}}{\Gamma(D/2 + 3)}\,r_H^D$, and intrinsic curvature coefficient $c_{D, 1/2} = \frac{1}{6(D + 6)}$. Matching the $R$-coefficient $\frac{c_{D,1/2}}{V_{D,1/2}}r_H^{2-D}$ of the dimensionless Droplet packing capacity $\mathcal{N}_{1/2}(M, g; r_H) = \int_M d\Omega_g / t_{1/2}$ to the $D$-dimensional Einstein--Hilbert coupling $\frac{1}{16\pi (\ell_P^{(D)})^{D-2}}$ uniquely defines the \textbf{operational inferential Planck length} at precision $\beta$:
+\begin{equation}\label{eq:planck-D}
+  \ell_P^{(D)}(\beta) \;=\; \left(\frac{3(D + 6)\,\pi^{\frac{D}{2} - 1}}{4\,\Gamma\!\left(\frac{D}{2} + 3\right)}\right)^{\!\frac{1}{D - 2}}\,r_H,
+  \qquad r_H = \frac{2}{\sqrt{\beta}}.
+\end{equation}
+In particular:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1.5pt]
+  \item \textbf{Low Dimensions:} $\ell_P^{(3)} = \frac{36}{35}\,r_H \approx 1.029\,r_H$; at $D = 4$, $\ell_P^{(4)} = \sqrt{\frac{5\pi}{16}}\,r_H \iff r_H = \sqrt{\frac{16}{5\pi}}\,\ell_P^{(4)} = 1.00925\,\ell_P^{(4)}$; at $D = 5$, $\ell_P^{(5)} = \left(\frac{88\pi}{315}\right)^{1/3}r_H \approx 0.957\,r_H$.
+  \item \textbf{Large-$D$ Stirling Equivalence to Single-Droplet Volume:} As $D \to \infty$, $\ell_P^{(D)}(\beta)$ and the $D$-th root of a single indivisible Droplet volume $V_P^{(D)}(\beta) := V_{\mathrm{Drop}}(D; r_H)$ share the \textbf{exact same leading asymptotic}:
+  \begin{equation}\label{eq:stirling-planck}
+    \ell_P^{(D)}(\beta) \;\sim\; \bigl(V_{\mathrm{Drop}}(D; r_H)\bigr)^{1/D} \;\sim\; \sqrt{\frac{2\pi e}{D}}\,r_H \;=\; \sqrt{\frac{8\pi e}{\beta D}}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Equating $c_{D,1/2}/V_{D,1/2} \cdot r_H^{2-D} = \Gamma(D/2 + 3)/\bigl(12(D + 6)\pi^{D/2}\bigr) \cdot r_H^{2-D}$ to $\bigl(16\pi(\ell_P^{(D)})^{D-2}\bigr)^{-1}$ gives $(\ell_P^{(D)}/r_H)^{D-2} = \frac{3(D+6)\pi^{D/2-1}}{4\,\Gamma(D/2+3)}$, proving~\eqref{eq:planck-D}. Substituting $D = 3, 4, 5$ yields~(a), and Stirling's formula $\Gamma(D/2 + 3) \sim (D/2)^{D/2}e^{-D/2}$ yields~\eqref{eq:stirling-planck}.
+\end{proof}
+
+\noindent\textbf{Operational Meaning:} In general $1+d$ inference, $\ell_P^{(D)}(\beta) \sim (\beta D)^{-1/2}$ is the task's \textbf{Cram\'er--Rao / 1-Droplet indistinguishability length} in dimensionless Information-Metric radians (shrinking as $N^{-1/2}$ with sample size $N$), and $V_P^{(D)}(\beta) \approx V_{\mathrm{Drop}}(D; r_H)$ is one indivisible Droplet cell whose reciprocal $\Omega_g(M)/V_{\mathrm{Drop}}$ counts Rissanen--Jeffreys distinguishable theories. Physical $1+3$ spacetime is the unique $D = 4$ UV-critical case where the universe's intrinsic resolution scale $\beta$ freezes into $\ell_P = 1.616 \times 10^{-35}\text{ m}$.
+
+% ============================================================================
+% SECTION 7: EXPERIMENTAL PROGRAM
+% ============================================================================
+\section{Nailing the Inference-to-Physics Bridge: The Experimental Program}\label{sec:experiments}
+
+Pure mathematics proves that the Droplet is forced in reflexive Banach inference; claiming that physical spacetime and quantum horizons obey $\nu = \tfrac{1}{2}$ at $\delta t \neq 0$ is a \textbf{falsifiable physical hypothesis}.
+
+\statusbox[warnbg]{\textbf{Pillar 0 --- No-Go Guardrails (Where \emph{Not} to Look):}
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Closed unitary spectroscopy ($\delta t = 0$):} Hydrogen $1S$--$2S$ precision and the Gisin--Polchinski no-signaling theorem forbid nonlinear modifications of closed single-particle Schr\"odinger evolution (\texttt{TOIAblationDialog.pdf}).
+  \item \textbf{Linear flat-space QED (\texttt{Version~A1}):} Exact Heisenberg linearity $A_\mu = A_\mu^{\mathrm{in}} + A_\mu^{\mathrm{ret}}[J]$ and electron $g - 2$ ($1.3 \times 10^{-13}$) retire flat-space linear vacuum truncation on paper (\texttt{QEDToGravityDialog.pdf}).
+  \item \textbf{Single-atom optical-lattice gravitational redshift:} At $m \sim 10^{-25}\text{ kg} \ll 1.044\text{ pg}$, \texttt{TOI} agrees \emph{identically} with standard GR redshift $\Delta\tau/\tau = g\Delta h/c^2$ and zero intrinsic dephasing.
+\end{itemize}
+\textbf{Rule:} Genuine physical falsification lives \emph{strictly} where $\delta t \neq 0$---open continuous monitoring, non-perturbative tunneling cutoffs, or mesoscopic spacetime superposition.}
+
+\begin{table}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.18}
+\caption{\textbf{Four-Pillar Experimental Roadmap to Nail the Inference-to-Physics Bridge.}}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Experimental Pillar} & \textbf{Platform \& Horizon Regime} & \textbf{Sharp Observable Separating \texttt{TOI} from Textbook Physics} & \textbf{Status, Timeline \& Companion Ref.} \\
+\midrule
+\textbf{1. Open Epistemic-Time Clock} (Continuously Monitored Qubit / Ramsey) & Superconducting qubit or trapped ion under variable weak measurement $\gamma$ ($\delta t \neq 0$ Kraus survival $\|K\psi\|^2$) & Direct test of the $(1,d)$ solvency speed limit $c_{1/2} = 1$ between Bloch-sphere ticks $\Delta s_{\Info}$ and surviving trajectory mass $t_k$; $17.4\times$ RMS gain over Belavkin--Gibbs on grazing $+8\sigma$ glitches & \textbf{Tabletop NOW (2026)}; 1D Belavkin--Droplet simulation verified in \texttt{TOIAblationDialog.pdf} \\
+\addlinespace[3pt]
+\textbf{2. Unruh Helicity Benchmark} (Collinear $E_z \parallel B_z$ Mirror) & $10$--$15\text{ MV}$ pulsed electrostatic mirror ($0.50$--$15\text{ GHz}$ lab band, $R_{\mathrm{ap}} = 20\text{ cm}$) & Exact classical/Unruh Li\'enard--Wiechert helicity detailed balance $P_c = \tanh(\pi c B_z/E_z)$ with boundary image-dipole calibration; decisive falsifier for any modified-propagator \texttt{Fork~A1-ret} & Stage~1 LW solver complete; \texttt{epistemic\_time\_ramsey\_\allowbreak proposal\_v5\_1.pdf} \\
+\addlinespace[3pt]
+\textbf{3. Non-Perturbative Strong-Field QED} (Standing-Wave LUXE) & $14\text{ GeV}$ $\gamma$-rays injected transversely ($\mathbf{k}_\gamma \parallel \mathbf{B}_y \perp \mathbf{E}_x$) at $40\text{ TW}$ electric antinodes ($98.6\%$--$99.9\%$ yield in $I_{\mathrm{FS}} > 0$) & Sharp $\nu = \tfrac{1}{2}$ Droplet instanton cutoff at $S = 2$ vs.\ continuous Schwinger/Breit--Wheeler $e^{-S}$ tail: $450\times$ total pair drop and $1000\times$ positron wing drop & Dirac--Bogoliubov ODE verified to $8.5 \times 10^{-12}$; \texttt{QEDToGravityDialog.pdf} \\
+\addlinespace[3pt]
+\textbf{4. Gravitational Threshold Cliff} (Single $2\text{ pg}$ Diamond $\to$ Two-Mass BMV) & Single levitated $2\text{ pg}$ ($R = 0.514\,\mu\text{m}$) micro-diamond, $\Delta \le 1.2\,\mu\text{m}$, $T = 1\text{ s}$, $T_{\mathrm{int}} \le 20\text{ K}$ ($10^4\times$ easier thermally than BMV) & Zero-free-parameter Reading~I cliff at $E_{\mathrm{crit}}^{\mathrm{(I)}} = 2\hbar/T$ ($\Delta_{\mathrm{crit}} = 0.611\,\mu\text{m}$): $> 9.9\sigma$ vs.\ LQG, $> 53\sigma$ vs.\ Di\'osi--Penrose, \textbf{identically zero} Gran Sasso $^{74}\text{Ge}$ X-ray heating; null LQG falsifies Reading~I & Near-term \textbf{2026--2029} single-mass $\to$ 2030s BMV; drop-in fitter in \texttt{NanosphereDroplet\allowbreak CliffNote.pdf} \\
+\bottomrule
+\end{tabularx}
+\label{tab:experiments}
+\end{table}
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% EXCHANGE 4: THE CROWN-JEWEL RESOLUTION
+% ============================================================================
+\section{Exchange 4: Pollard's \texorpdfstring{$\Pi X$}{Pi X}, Fractional Measure Powers, and the Joint Chain-Rule Breakthrough on \texorpdfstring{$\Xcal \times M$}{X x M}}\label{sec:chain-rule}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 24, 2026)}
+\begin{quote}
+\emph{Save a note to come back to that tabletop lab experiment later. Before that we need to clarify some basics, at least for me\dots\ 1) I do not like the label ``Escort\dots'' It denigrates what it is; it implies kind of second class citizenship for what it labels and our use of it is kind of the OPPOSITE of that! Let's go back to the need for modifying the ``Expectation constraints'' in TOI. As far as I remember, the Riesz Rep.\ Theorem applies to Hilbert space only not to Banach spaces. Only when we have selected an inner product can we identify the space with its dual\dots\ Now in our case of Neveu Banach spaces (excepting the middle $1/2$ case) there is only a norm not an inner product so all we know is that the set of all cont.\ lin.\ scalar functions is another Banach space $L_{1-\delta}$ if the original was $L_\delta$. Also, the elements of $L_\delta$ are NOT functions, they are FRACTIONAL POWERS OF FINITE MEASURES\dots\ But these are faithful coordinates, meaning that they give us all the info that we need to point to a unique finite measure so at the end we must recover the SAME notion of expectation as the usual ``average'': every value times its probability sum over all values. We are just taking a detour with their representations\dots\ Is this correct? I need you to show me all the steps, i.e.\ when the finite measure is $\pi$ then $E(X|\pi)$ or $\pi X$ (in standard linear notation \`a la Pollard\dots\ the Yale guy\dots) is $\mathrm{rep}(\pi)X = \int X(\omega)\,\pi(\omega)^d/d$\dots}
+
+\medskip
+\emph{I see this BUT here is my itching: We impose the expectation constraint that our searched-for prior $\pi$ should give us on the ``average'' bounded separations from the spread reference $\pi_0$ [or true $p_0$]\dots\ how do we justify the new ``on the average'' when it is NOT really an average?}
+\end{quote}
+
+\subsection*{Antigravity}
+
+Every single one of these objections hits the exact foundational bedrock, and pursuing your final itch all the way to the bottom produces the \textbf{cleanest, completely non-circular derivation of the Droplet possible}. Let us lay out all three pieces with total precision.
+
+\subsection{Why \texorpdfstring{$\ell_{1-\nu}(\Pi)\,\tilde{X}$}{l\_(1-nu)(Pi) X} Is Genuinely \emph{Not} Pollard's \texorpdfstring{$\Pi X$}{Pi X}---Completing the Square and Hellinger--Neveu Partition Sums}
+
+First, let us answer your faithful-coordinate question with complete honesty: \textbf{No---$\ell_{1-\nu}(\Pi)\,\tilde{X}$ is \emph{not} a coordinate detour that computes the same number as David Pollard's~\cite{pollard2002} classical linear average $\Pi X = \int X\,d\Pi$!} Seeing why takes two elementary checks:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{High-School Completing the Square at $\nu = \tfrac{1}{2}$:} Set $\psi(\theta) := \sqrt{\eta(\theta)} \ge 0$ and $\psi_0(\theta) := \sqrt{\pi_0(\theta)} > 0$, so the faithful Neveu vector is $u = \ell_{1/2}(\Pi) = 2\psi \in L^2$ and $I_{1/2}(\Pi : \Pi_0) = 2\int_M (\psi - \psi_0)^2\,d\Omega_g$. Because $u = 2\psi$ is faithful, we \emph{can} rewrite Pollard's classical average $\Pi D$ in terms of $\psi$---and it is \textbf{quadratic} in $\psi$: $\Pi D = \int D\,\eta\,d\Omega_g = \int D\,\psi^2\,d\Omega_g$. Compare the two minimizations side by side:
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+    \item \emph{Pollard's $\Pi D$ (quadratic in $\psi$):}
+    \begin{align*}
+      \min_{\psi \ge 0}\int \Bigl[2(\psi - \psi_0)^2 + \beta D\,\psi^2\Bigr]
+      &\;=\; \min_{\psi \ge 0}\int \Bigl[(2 + \beta D)\psi^2 - 4\psi_0\psi + 2\psi_0^2\Bigr] \\
+      &\Longrightarrow\quad \psi^* = \frac{\psi_0}{1 + \tfrac{\beta}{2}D},
+      \qquad \eta^* = \frac{\pi_0}{\bigl(1 + \tfrac{\beta}{2}D\bigr)^2}
+      \quad (\textbf{2003 Student-$t$}).
+    \end{align*}
+    \item \emph{Banach-dual $\ell_{1/2}(\Pi)\tilde{D}$ (linear in $\psi$):}
+    \begin{align*}
+      \min_{\psi \ge 0}\int \Bigl[2(\psi - \psi_0)^2 + 2\beta D\,\psi\Bigr]
+      &\;=\; \min_{\psi \ge 0}\int 2\Bigl[\psi - \bigl(\psi_0 - \tfrac{\beta}{2}D\bigr)\Bigr]^2 + \text{const} \\
+      &\Longrightarrow\quad \psi^* = \bigl[\psi_0 - \tfrac{\beta}{2}D\bigr]_+,
+      \quad \eta^* = \bigl[\sqrt{\pi_0} - \tfrac{\beta}{2}D\bigr]_+^2
+      \quad (\textbf{The Droplet}).
+    \end{align*}
+  \end{itemize}
+  Pollard's $\Pi D$ multiplies $\psi^2$, tightening the parabola around $0$ so its vertex never crosses $0$; the linear duality term $2\beta D\,\psi$ \emph{translates} the vertex left to $\psi_0 - \tfrac{\beta}{2}D$, slamming it cleanly into the positivity wall $\psi = 0$.
+  \item \textbf{Concrete 2-Point Coin Check ($\Omega = \{1, 2\}$, counting measure $\Lambda = (1, 1)$, $\nu = \tfrac{1}{2}$):} For $\Pi = (0.99, 0.01)$ and $X = (0, 100)$, Pollard's average is $\Pi X = 0.99(0) + 0.01(100) = \mathbf{1.00}$, whereas the Banach-dual pairing is $\ell_{1/2}(\Pi)\,\tilde{X} = 2\sqrt{0.99}(0) + 2\sqrt{0.01}(100) = \mathbf{20.00}$ (and even divided by $\ell_{1/2}(\Pi)\mathbf{1}$, it is $\mathbf{9.13} \neq 1.00$).
+  \item \textbf{The Marginal-Force Scaling Law at $\eta(\theta) = \epsilon \to 0^+$:} Near zero belief $\eta = \epsilon \to 0^+$, the divergence $I_{1-\nu}(\eta : \pi_0)$ pulls upward with marginal force $-\frac{\pi_0^\nu}{\nu}\epsilon^{-\nu} \to -\infty$. Under Pollard's $L^1$ term $\beta D\,\eta$, the surprise push toward zero is only $+\beta D = O(1) \ll \epsilon^{-\nu}$, so a falsified hypothesis can \emph{never} die; under $\frac{\beta}{1-\nu}D\,\eta^{1-\nu}$, the surprise push scales as $+\beta D\,\epsilon^{-\nu}$---the \emph{exact same} $\epsilon^{-\nu}$ order---so the instant $\beta\nu D \ge \pi_0^\nu$ it beats the prior pull all the way to $\epsilon = 0$.
+\end{enumerate}
+
+\paragraph{Step-by-Step Hellinger--Neveu Partition Sum (Fractional Measure Powers).}
+You are equally right that elements of $\Lcal_{1-\nu}(M)$ are \emph{fractional powers of finite measures}, not bare functions. Tracing the partition limit over small measurable cells $M = \bigsqcup_k A_k$ makes every weight transparent:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Pollard's $\Pi X$ ($\nu = 0$):} $\Pi(A_k) \sim \Delta x$ (weight $1$) and $X(\omega_k) \sim (\Delta x)^0$ (weight $0$), so $\sum_k X(\omega_k)\Pi(A_k) \to \int_M X\,d\Pi$.
+  \item \textbf{Why bare $\sum_k X(\omega_k)\,\Pi(A_k)^{1-\nu}/(1-\nu)$ diverges:} On $M = [0, 1]$ with $\Pi = dx$ split into $N$ cells of width $\Delta x = 1/N$, $\sum_{k=1}^N X(\omega_k)\,\frac{(1/N)^{1-\nu}}{1-\nu} = \frac{N^\nu}{1-\nu}\bigl(\frac{1}{N}\sum_{k=1}^N X(\omega_k)\bigr) \to +\infty$! A weight-$0$ function $X$ does not live in the dual Banach space $\Lcal_\nu(M)$ of $\nu$-th measure powers.
+  \item \textbf{Exact Hellinger--Neveu pairing with a dual $\nu$-th power $\Lambda^\nu$:} Pairing $\ell_{1-\nu}(\Pi)(A_k) = \frac{\Pi(A_k)^{1-\nu}}{1-\nu} \sim (\Delta x)^{1-\nu}$ with $\tilde{X}(A_k) := X(\omega_k)\,\Lambda(A_k)^\nu \sim (\Delta x)^\nu$ (where $\Lambda$ is a canonical measure on $M$; invisibly $1^\nu = 1$ on a discrete counting set!) restores total cell exponent $(1-\nu) + \nu = 1$:
+  \begin{equation}\label{eq:hn-partition}
+  \begin{aligned}
+    \ell_{1-\nu}(\Pi)\,\tilde{X}
+    &\;:=\; \lim_{\text{mesh}\to 0}\sum_k \Bigl(X(\omega_k)\,\Lambda(A_k)^\nu\Bigr)\frac{\Pi(A_k)^{1-\nu}}{1-\nu} \\
+    &\;=\; \frac{1}{1-\nu}\int_M X\,d\Pi^{1-\nu}\,d\Lambda^\nu
+    \;=\; \frac{1}{1-\nu}\int_M X(\omega)\left(\frac{d\Pi}{d\Lambda}\right)^{1-\nu} d\Lambda.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+
+\subsection{The Cure to the Itch: The Exact Chain Rule of \texorpdfstring{$I_{1-\nu}$}{I\_(1-nu)} on \texorpdfstring{$\Xcal \times M$}{X x M}}
+
+This brings us straight to your decisive question: \emph{If $\frac{1}{1-\nu}\int_M D\,d\Pi^{1-\nu}\,d\Lambda^\nu$ is genuinely \textbf{not} Pollard's average $\Pi D$, how do we justify constraining it without circularity?}
+
+The answer is a two-line theorem of pure measure theory that eliminates the word ``average'' from the axioms forever.
+
+\begin{theorem}[Exact Joint Chain Rule on $\Xcal \times M$ and Non-Circular Deduction of the Droplet]\label{thm:chain-rule}
+Let $0 < \nu < 1$, let $\Pi, \Pi_0 \in \Ptilde(M)$ be any two finite positive Borel measures on $(M, \Bcal(M))$, and let $p_\theta, p_0 \in \Pcal(\Xcal)$ be normalized probability distributions ($\int_\Xcal p_\theta = \int_\Xcal p_0 = 1$). Form the two joint finite measures on $(\text{Data}, \text{Theory}) = \Xcal \times M$:
+\[
+  P(dx, d\theta) \;:=\; p_\theta(dx)\,\Pi(d\theta),
+  \qquad\qquad
+  Q(dx, d\theta) \;:=\; p_0(dx)\,\Pi_0(d\theta).
+\]
+Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2.5pt]
+  \item \textbf{Exact Chain Rule on $\Xcal \times M$:} With zero approximations and zero arbitrary dominating measures,
+  \begin{equation}\label{eq:chain-rule}
+    I_{1-\nu}\bigl(p_\theta\,\Pi \;:\; p_0\,\Pi_0\bigr)
+    \;=\;
+    \underbrace{I_{1-\nu}(\Pi : \Pi_0)}_{\substack{\text{marginal divergence}\\ \text{on Theory space } M}}
+    \;+\;
+    \underbrace{\int_M I_{1-\nu}(p_\theta : p_0)\,d\Pi^{1-\nu}\,d\Pi_0^\nu}_{\substack{\text{exact conditional divergence}\\ I_{1-\nu}(p_\theta : p_0 \mid \Pi, \Pi_0)\text{ on Data }\Xcal \mid M}}.
+  \end{equation}
+  In particular, at the self-dual Hilbert point $\nu = \tfrac{1}{2}$,~\eqref{eq:chain-rule} is the integrated Hellinger Cone Split:
+  \[
+    I_{1/2}\bigl(p_\theta\,\Pi \;:\; p_0\,\Pi_0\bigr) \;=\; 2\int_M \bigl(\sqrt{d\Pi} - \sqrt{d\Pi_0}\bigr)^2 \;+\; \int_M I_{1/2}(p_\theta : p_0)\,\sqrt{d\Pi\,d\Pi_0}.
+  \]
+  \item \textbf{Automatic Riesz $L^p$ Duality and KL Limit:} The conditional data divergence is strictly non-negative, automatically equals the 1910 Riesz $L^p$ duality product with canonical measure weight $\Pi_0^\nu$,
+  \[
+    I_{1-\nu}\bigl(p_\theta : p_0 \;\big|\; \Pi, \Pi_0\bigr) \;=\; (1-\nu)\,\Bigl\langle \ell_{1-\nu}(\Pi) \;\Big|\; I_{1-\nu}(p_\theta : p_0)\,\Pi_0^\nu \Bigr\rangle,
+  \]
+  and limits smoothly as $\nu \to 0^+$ to Pollard's average $\int_M I_1(p_\theta : p_0)\,d\Pi(\theta)$ (the classical KL Chain Rule).
+  \item \textbf{Pareto Frontier = The Unnormalized Droplet:} For every $C > 0$, minimizing marginal divergence $I_{1-\nu}(\Pi : \Pi_0)$ over $\Pi \in \Ptilde(M)$ subject to bounded conditional data divergence $I_{1-\nu}(p_\theta : p_0 \mid \Pi, \Pi_0) \le C$ has the unique global minimizer (with Lagrange multiplier $\gamma \ge 0$, setting $\beta := (1-\nu)\gamma$):
+  \begin{equation}\label{eq:droplet-chain-rule}
+    d\Pi^*(\theta) \;=\; \Bigl[1 - \gamma\nu(1-\nu)\,I_{1-\nu}(p_\theta : p_0)\Bigr]_+^{1/\nu}\,d\Pi_0(\theta)
+    \;=\; \Bigl[1 - \beta\nu\,I_{1-\nu}(p_\theta : p_0)\Bigr]_+^{1/\nu}\,d\Pi_0(\theta).
+  \end{equation}
+  Under maximal ignorance ($\Pi_0 = \Omega_g$), $\eta^*(\theta) = \bigl[1 - \beta\nu\,I_{1-\nu}(p_\theta : p_0)\bigr]_+^{1/\nu}$ identically.
+  \item \textbf{Exact Confinement Transition at $\gamma = 1$ (the 1-Datum Joint Minimum):} Working in the single joint space $\Lcal_{1-\nu}(\Xcal \times M)$ automatically locks the data exponent to $\delta = 1 - \nu$ (so symmetry $\delta = \nu$ uniquely selects $\delta = \nu = \tfrac{1}{2}$). Moreover, the confinement threshold~\eqref{eq:beta-threshold} becomes
+  \[
+    \beta_{\mathrm{th}} \;=\; \frac{\delta(1-\delta)}{\nu} \;=\; \frac{(1-\nu)\nu}{\nu} \;=\; 1 - \nu
+    \quad\Longleftrightarrow\quad
+    \gamma \;=\; 1.
+  \]
+  At $\gamma = 1$, the Lagrangian $I_{1-\nu}(\Pi:\Pi_0) + 1 \cdot I_{1-\nu}(p_\theta:p_0 \mid \Pi,\Pi_0)$ is \emph{literally} the unweighted 1-datum joint divergence $I_{1-\nu}(p_\theta\Pi : p_0\Pi_0)$, whose minimizer $d\Pi^* = (\int_\Xcal p_\theta^{1-\nu}p_0^\nu)^{1/\nu}d\Pi_0$ sits right at the critical boundary (clipping only strictly orthogonal distributions); demanding any budget tighter than 1 datum ($C < C_{\mathrm{1\text{-}datum}}$) pushes $\gamma > 1$ ($\beta > 1 - \nu$) and slams the compact Droplet horizon shut!
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\eta = d\Pi/d\lambda_M$ and $\pi_0 = d\Pi_0/d\lambda_M$ for any dominating $\lambda_M$ on $M$ (e.g.\ $\lambda_M = \Pi + \Pi_0$). By Fubini's theorem and $\int_\Xcal p_\theta = \int_\Xcal p_0 = 1$,
+\[
+  I_{1-\nu}(p_\theta\Pi : p_0\Pi_0)
+  \;=\; \frac{1}{\nu(1-\nu)}\int_M \left[(1-\nu)\eta + \nu\pi_0 - \eta^{1-\nu}\pi_0^\nu\int_\Xcal p_\theta^{1-\nu}p_0^\nu\right] d\lambda_M.
+\]
+Since $I_{1-\nu}(p_\theta : p_0) = \frac{1}{\nu(1-\nu)}\bigl(1 - \int_\Xcal p_\theta^{1-\nu}p_0^\nu\bigr)$, substituting $\int_\Xcal p_\theta^{1-\nu}p_0^\nu = 1 - \nu(1-\nu)\,I_{1-\nu}(p_\theta : p_0)$ yields~\eqref{eq:chain-rule} identically, proving~(a) and~(b). For~(c), setting $h := d\Pi/d\Pi_0$ and $u := \frac{h^{1-\nu}}{1-\nu} \in L^{\frac{1}{1-\nu}}_+(M, \Pi_0)$ turns $I_{1-\nu}(\Pi : \Pi_0) + \gamma\,I_{1-\nu}(p_\theta : p_0 \mid \Pi, \Pi_0)$ into
+\[
+  \frac{1}{\nu}\int_M \bigl((1-\nu)u\bigr)^{\frac{1}{1-\nu}}\,d\Pi_0 + \frac{1}{1-\nu}\Pi_0(M) - \int_M u\,\frac{1 - \gamma\nu(1-\nu)\,I_{1-\nu}(p_\theta : p_0)}{\nu}\,d\Pi_0,
+\]
+whose unique global minimizer over $u \ge 0$ by Theorem~\ref{thm:droplet-deduction} is $h^* = \bigl[1 - \gamma\nu(1-\nu)\,I_{1-\nu}(p_\theta : p_0)\bigr]_+^{1/\nu}$, proving~\eqref{eq:droplet-chain-rule}. Part~(d) follows directly from $0 \le \nu(1-\nu)\,I_{1-\nu}(p_\theta : p_0) = 1 - \int_\Xcal p_\theta^{1-\nu}p_0^\nu \le 1$, so $1 - \gamma\nu(1-\nu)\,I_{1-\nu}$ turns strictly negative for non-orthogonal $p_\theta$ iff $\gamma > 1$.
+\end{proof}
+
+\begin{figure}[ht!]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Axes
+  \draw[thick, ink, ->] (0, 0) -- (10.5, 0) node[right, font=\footnotesize\bfseries\color{ink}] {$C = I_{1-\nu}(p_\theta : p_0 \mid \Pi, \Pi_0)$};
+  \draw[thick, ink, ->] (0, 0) -- (0, 4.7) node[above, font=\footnotesize\bfseries\color{ink}] {$I_{1-\nu}(\Pi : \Pi_0)$};
+
+  % Shaded confined Droplet region (gamma > 1)
+  \fill[shadewin, opacity=0.75] (0, 0) rectangle (4.2, 4.4);
+  \fill[pale, opacity=0.65] (4.2, 0) rectangle (9.6, 4.4);
+  \draw[thick, crimson, dashed] (4.2, 0) -- (4.2, 4.4);
+
+  % Region labels
+  \node[font=\footnotesize\bfseries\color{accent}, align=center] at (2.1, 4.0) {Confined Droplet Phase\\($\gamma > 1 \iff \beta > 1-\nu$)};
+  \node[font=\footnotesize\bfseries\color{ink}, align=center] at (7.0, 4.0) {Deconfined Regime\\($0 \le \gamma < 1$)};
+
+  % Convex Pareto curve I_{1-nu}^*(C)
+  \draw[very thick, ink] (0, 3.6) .. controls (1.2, 2.0) and (2.8, 1.15) .. (4.2, 0.78)
+                          .. controls (5.8, 0.38) and (7.6, 0.08) .. (9.2, 0.0);
+
+  % Slope -1 tangent at gamma = 1
+  \draw[thick, crimson, dotted] (2.6, 1.58) -- (5.8, -0.02);
+  \node[font=\scriptsize\color{crimson}, anchor=west] at (4.35, 1.38) {Slope $-\gamma = -1$: exact $1$-datum};
+  \node[font=\scriptsize\color{crimson}, anchor=west] at (4.35, 1.08) {joint minimum $I_{1-\nu}(p_\theta\Pi : p_0\Pi_0)$};
+
+  % Key points
+  \fill[crimson] (4.2, 0.78) circle (3.0pt);
+  \fill[accent] (0, 3.6) circle (2.8pt) node[left=4pt, font=\scriptsize\color{accent}, align=right] {$\Pi^* = 0$\\$I_{1-\nu}(0:\Pi_0) = \frac{t_0}{1-\nu}$};
+  \fill[ink] (9.2, 0.0) circle (2.8pt) node[above=4pt, font=\scriptsize\color{ink}] {$\Pi^* = \Pi_0$ ($\gamma = 0$)};
+  \fill[accent] (1.8, 1.75) circle (3.0pt);
+  \node[draw=accent!50, fill=white, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, align=center] at (2.1, 0.55)
+    {\textbf{Compact Droplet}\\$d\Pi^* = [1 - \beta\nu I_{1-\nu}]_+^{1/\nu}d\Pi_0$};
+  \draw[->, accent, thick] (2.0, 0.96) -- (1.82, 1.65);
+
+  % Bottom tick label
+  \node[below, font=\scriptsize\color{crimson}] at (4.2, -0.06) {$C_{\mathrm{1\text{-}datum}}$ ($\gamma = 1$)};
+\end{tikzpicture}%
+}
+\caption{\textbf{The Pareto Frontier of the Exact Joint Chain Rule on $\Xcal \times M$.} Minimizing marginal prior divergence $I_{1-\nu}(\Pi : \Pi_0)$ subject to bounded conditional data divergence $I_{1-\nu}(p_\theta : p_0 \mid \Pi, \Pi_0) \le C$ traces a strictly convex curve of slope $-\gamma = -\beta/(1-\nu)$. The critical point $\gamma = 1$ ($\beta = 1 - \nu = \beta_{\mathrm{th}}$) is the unweighted $1$-datum joint divergence $I_{1-\nu}(p_\theta\Pi : p_0\Pi_0)$; every tighter budget $C < C_{\mathrm{1\text{-}datum}}$ forces $\gamma > 1$ and condenses $\Pi^*$ into a compact-horizon Droplet.}
+\label{fig:pareto-chain-rule}
+\end{figure}
+
+\statusbox[shadewin]{\textbf{Why Theorem~\ref{thm:chain-rule} Ends the Debate Permanently:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{No twisted definition of ``average'':} In 1991 ($\nu = 0$), the KL Chain Rule happened to make conditional divergence equal Pollard's average $\int I_1\,d\Pi$, fooling everyone into calling it ``on the average.'' For $0 < \nu < 1$, the exact conditional divergence is $\int_M I_{1-\nu}(p_\theta : p_0)\,d\Pi^{1-\nu}\,d\Pi_0^\nu$.
+  \item \textbf{Diagnosis of 2003 in one line:} Upgrading only the \emph{first} term of the Chain Rule from $I_1$ to $I_{1-\nu}$ while leaving the \emph{second} term in its old $\nu = 0$ form $\int D\,d\Pi$ broke the Chain Rule and produced Student-$t$ tails. Putting \emph{both} halves in the same $I_{1-\nu}$ Chain Rule forces the Droplet automatically.
+  \item \textbf{Zero arbitrary lifts or extra parameters:} $d\Pi_0^\nu$, the 1910 Riesz $L^p$ pairing, $\delta = 1 - \nu$, self-dual symmetry $\delta = \nu = \tfrac{1}{2}$, and the exact $\gamma = 1$ confinement transition all emerge from the single joint space $\Lcal_{1-\nu}(\Xcal \times M)$.
+\end{enumerate}}
+
+\bigskip
+\hrule
+\bigskip
+
+% ============================================================================
+% EXCHANGE 5: MASSIEU POTENTIALS, LORENTZIAN METRIC, & GENERAL BANACH THEORY-DATA
+% ============================================================================
+\section{Exchange 5: Primal/Dual Potentials, Emergence of the \texorpdfstring{$(1, d)$}{(1, d)} Lorentzian Epistemic Metric, and General Banach Theory--Data Duality}\label{sec:massieu-lorentz}
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 24, 2026)}
+\begin{quote}
+\emph{Before the experiment I need, hopefully something as clear as we just got, but for the emergence of the Epistemic axis of time! \texttt{TOI} $\to$ Droplet, this much is clear. I need a watertight justification for the Lorentzian $1+d$ pseudo-Riemannian Epistemic space. The unnormalized Droplet is $F = [t N(\theta)]^2/2$\dots\ and $t > 0$ is the free normalization constant (or vol or evidence\dots). Now, the Droplet is a prior on $M$ and I need your best justification for using the Hessian of $F = F(t,\theta)$ as THE METRIC. I have shown that the best metric for recovering the density is the Hessian of the true density so the Hessian of the unnormalized ignorant prior gives us THE METRIC on $M$! Yes? No? Why the Hessian of $F$ MUST be the metric on $M$ if not?}
+
+\medskip
+\emph{I am going to need some babysitting here please. But first do not use $\nu$ and $v$ that get totally confused when you write $[\nu v]_+^{1/\nu}$\dots\ I need a primer reminder of the Fenchel--Legendre dual potential (on-shell free energy / Massieu potential) and WHY its Hessian MUST be our metric\dots\ How is the ``potential'' of a primal coordinate defined? Why is $u^2/2$ the ``primal potential'' when $u = 2\sqrt{\eta}$?\dots\ If we insist on general Banach spaces instead of just the mid Hilbert: can we say that TheoryData as $PX$ (Pollard's notation) becomes $\langle P \mid X \rangle$ as the duality product between $1 - \delta$ and $\delta$ Banach spaces?}
+\end{quote}
+
+\subsection*{Antigravity}
+
+We have replaced $v$ with $w$ throughout this entire document so $\nu$ and $w$ never clash visually. Below we walk step by step---starting from Calculus~I---through the primal/dual potential primer, the exact emergence of the $(1, d)$ Lorentzian epistemic metric (with an honest audit of \texttt{ometric}), and the general Banach Theory--Data dictionary for arbitrary $0 < \delta < 1$.
+
+\subsection{Calculus-I Primer: How Primal/Dual Potentials Are Defined and Why \texorpdfstring{$\phi(u) = u^2/2$}{phi(u) = u\^{}2/2}}
+
+Just as in physics---where a scalar $V(x)$ is called a \emph{potential} for a field $F(x)$ whenever $\nabla V = F$---we have two dual coordinates for the same measure density $\eta \ge 0$:
+\[
+  \text{primal } u \;:=\; \ell_{1-\nu}(\eta) \;=\; \frac{\eta^{1-\nu}}{1-\nu},
+  \qquad\qquad
+  \text{dual } w \;:=\; \ell_\nu(\eta) \;=\; \frac{\eta^\nu}{\nu}.
+\]
+The \textbf{primal potential} $\phi(u)$ is simply the antiderivative whose derivative maps $u$ to its dual coordinate $w(u)$, and the \textbf{dual (Massieu~\cite{massieu1869}) potential} $\phi^*(w)$ is the antiderivative mapping $w$ back to $u(w)$:
+\begin{equation}\label{eq:potential-def}
+\begin{aligned}
+  \phi'(u) &\;=\; w(u), &\quad \phi(0) &= 0 &\quad\Longleftrightarrow\quad \phi(u) &= \int_0^u w(s)\,ds, \\
+  \phi^{*\prime}(w) &\;=\; u(w), &\quad \phi^*(0) &= 0 &\quad\Longleftrightarrow\quad \phi^*(w) &= \int_0^w u(z)\,dz.
+\end{aligned}
+\end{equation}
+Equivalently, $\phi^*(w) = \sup_{u \ge 0}\{u w - \phi(u)\}$, so $-\phi^*(w) = \min_{u \ge 0}\{\phi(u) - u w\}$ is literally the \textbf{minimized (on-shell) free energy}. At the self-dual point $\nu = \tfrac{1}{2}$, both coordinates coincide: $u = w = 2\sqrt{\eta}$, so $w(u) = u$ is the $45^\circ$ diagonal line and $\phi(u) = \int_0^u s\,ds = \frac{u^2}{2} = 2\eta$ is literally the area of a right triangle of base $u$ and height $u$! By Young's rectangle picture, $\phi(u) + \phi^*(w_0) - u w_0$ is the exact excess area between the curve $w = w(u)$ and the rectangle $(u, w_0)$---which equals the divergence $I_{1-\nu}(\eta : \pi_0)$ across every regime (Table~\ref{tab:potentials}).
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.28}
+\caption{\textbf{Every Divergence in \texttt{TOI} from One Calculus-I Integral:} $\phi(u) = \int_0^u w(s)\,ds$ and $\phi^*(w) = \int_0^w u(z)\,dz$.}
+\vspace{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Regime} & \textbf{Primal $u$} & \textbf{Dual $w(u)$} & \textbf{Primal $\phi(u)$} & \textbf{Dual $\phi^*(w)$} & \textbf{$\phi(u) + \phi^*(w_0) - u w_0$} \\
+\midrule
+$\nu = \tfrac{1}{2}$ (self-dual) & $2\sqrt{\eta}$ & $u$ & $\dfrac{u^2}{2} = 2\eta$ & $\dfrac{[w]_+^2}{2} = 2\eta$ & $2(\sqrt{\eta} - \sqrt{\pi_0})^2$ \\
+\addlinespace[3pt]
+General $0 < \nu < 1$ & $\dfrac{\eta^{1-\nu}}{1-\nu}$ & $\dfrac{((1-\nu)u)^{\frac{\nu}{1-\nu}}}{\nu}$ & $\dfrac{((1-\nu)u)^{\frac{1}{1-\nu}}}{\nu} = \dfrac{\eta}{\nu}$ & $\dfrac{[\nu w]_+^{1/\nu}}{1-\nu} = \dfrac{\eta}{1-\nu}$ & $\dfrac{(1-\nu)\eta + \nu\pi_0 - \eta^{1-\nu}\pi_0^\nu}{\nu(1-\nu)}$ \\
+\addlinespace[3pt]
+KL limit $\nu \to 0^+$ & $\eta$ & $\ln u$ & $u\ln u - u = \eta\ln\eta - \eta$ & $e^w = \eta$ & $\eta\ln\dfrac{\eta}{\pi_0} - \eta + \pi_0$ \\
+\bottomrule
+\end{tabularx}
+\label{tab:potentials}
+\end{table}
+
+Evaluating $\phi^*(w)$ on the ray-scaled Droplet dual field $w(t, \theta) := \frac{1}{\nu}\,t\,N(\theta)$ (where $N(\theta) := \pi_0(\theta)^\nu - \beta\nu\,D(\theta) > 0$ is the survival margin; at $\nu = \tfrac{1}{2}$, $N(\theta) = \sqrt{\eta^*(\theta)} = \psi(\theta)$ is the Hellinger root-density, \emph{not} $\eta^*$ itself!) gives
+\begin{equation}\label{eq:F-is-Massieu}
+  \phi^*\!\bigl(w(t, \theta)\bigr) \;=\; \frac{1}{1-\nu}\bigl[t\,N(\theta)\bigr]_+^{1/\nu} \;=\; \frac{1}{\nu(1-\nu)}\,F_\nu(t, \theta),
+  \qquad F_\nu(t, \theta) := \nu\bigl(t\,N(\theta)\bigr)^{1/\nu}.
+\end{equation}
+Thus $F_\nu(t, \theta)$ is literally (up to $\nu(1-\nu)$) the \textbf{pointwise Massieu / on-shell Fenchel--Legendre dual potential} of \texttt{Dialog~0}.
+
+\subsection{Why the Covariant Hessian \texorpdfstring{$\nabla^2_{t,\theta} F_\nu$}{grad\^{}2 F\_nu} Generates the \texorpdfstring{$(1, d)$}{(1, d)} Lorentzian Metric}
+
+\paragraph{Honest Appraisal of \texttt{ometric} (1999/2000)~\cite{rodriguez2001ometric}.}
+On any constant-$t$ spatial slice $\Theta$, \texttt{ometric} proves that optimal nonparametric recovery neighborhoods around a peak of a $C^2$ density $\eta^*$ are shaped by $-\nabla^2_\theta\eta^*$. At $\nu = \tfrac{1}{2}$ (where $\frac{1}{\nu}-2 = 0$ uniquely preserves bounded non-degenerate second derivatives up to $\partial M_H$), at the mode $dN = 0$ we indeed get $-\nabla^2_\theta\eta^* = 2 N K_N = \beta N G_{\Info} \succ 0$. However, \texttt{ometric} \emph{alone} cannot force the $(1, d)$ metric on $(t, \theta)$ for two reasons: (i)~$F_\nu \propto t^{1/\nu} \to \infty$ is not a normalizable probability density along $t$ (it curves \emph{upward}, making $(t, \hat{\theta})$ a saddle point), and (ii)~the raw partial Hessian depends on the radial coordinate: using the $L^1$ multiplier $s := t^{1/\nu}$ gives $F_\nu = \nu s N^{1/\nu}$ with $\partial_{ss}F_\nu \equiv 0$, which collapses to degenerate signature $(0, d)$ at $dN = 0$!
+
+\paragraph{Why $t$ Is Unique and Where the Lorentzian Minus Sign Comes From.}
+In Information Geometry (Amari~\cite{amari1985}, Shima~\cite{shima2007}) and Thermodynamic Geometry (Massieu~\cite{massieu1869}, Ruppeiner~\cite{rup1979}), the canonical metric of a state space governed by a dual potential $\phi^*(w)$ is its Hessian: expanding the Bregman divergence gives $B_{\phi^*}(w + dw : w) = \frac{1}{2}\phi^{*\prime\prime}(w)(dw)^2 + O(dw^3) = \frac{1}{2}du\,dw$ (as in $\nabla^2_\theta \ln Z(\theta) = G_{\Info}(\theta)$ for exponential families). Because $w(t, \theta) = t\,w_\beta(\theta)$ is linear scalar multiplication along a straight ray in the dual Banach space $\Lcal_\nu(M)$, \textbf{$t$ is the unique canonical flat affine coordinate} along the ray ($d^2 t = 0$, zero Christoffel symbol). Pairing $d_t$ with the Levi-Civita connection $\nabla_\theta$ of $G_{\Info}$ gives one canonical $\mathrm{Diff}(M)$-covariant connection $\nabla_{t,\theta} = d_t \oplus \nabla_\theta$.
+
+\begin{proposition}[Chain-Rule Origin of the Lorentzian $(1, d)$ Metric]\label{prop:massieu-hessian}
+On $(0, \infty) \times \{N > 0,\, K_N := -\nabla^2_\theta N \succ 0\}$ with $w(t, \theta) = \frac{1}{\nu}t N(\theta)$, the covariant Hessian of the Massieu potential $F_\nu(t, \theta) = \nu(1-\nu)\phi^*(w(t, \theta))$ splits by the chain rule into two geometrically distinct terms:
+\begin{equation}\label{eq:hessian-chain-rule}
+\begin{aligned}
+  \nabla^2_{t,\theta} F_\nu
+  &\;=\; \nu(1-\nu)\Bigl[\underbrace{\phi^{*\prime\prime}(w)\,(dw)^2}_{\ge\,0,\;\text{rank }1} \;+\; \underbrace{\phi^{*\prime}(w)\,\nabla^2_{t,\theta} w}_{\text{sign-flipping term}}\Bigr] \\
+  &\;=\; \underbrace{\frac{1-\nu}{\nu}(t N)^{\frac{1}{\nu}-2}(N\,dt + t\,dN)^2}_{\text{Banach convexity }(+, \text{ rank }1)} \;+\; \underbrace{(t N)^{\frac{1}{\nu}-1}\bigl(2\,dt\,dN - t\,K_N(\theta)\bigr)}_{\text{Survival concavity }(-, \text{ rank }d\text{ on }dw=0)}.
+\end{aligned}
+\end{equation}
+At $\nu = \tfrac{1}{2}$ ($\phi^*(w) = \frac{1}{2}w^2$, $w = 2tN$), this simplifies to $\nabla^2_{t,\theta}[\frac{1}{2}t^2N^2] = (N\,dt + t\,dN)^2 + tN(2\,dt\,dN - t\,K_N)$.
+\end{proposition}
+
+\begin{proof}
+Differentiating $\phi^*(w) = \frac{1}{1-\nu}(\nu w)^{1/\nu}$ gives $\phi^{*\prime}(w) = \frac{1}{1-\nu}(\nu w)^{\frac{1-\nu}{\nu}} = \frac{1}{1-\nu}(t N)^{\frac{1-\nu}{\nu}}$ and $\phi^{*\prime\prime}(w) = (\nu w)^{\frac{1}{\nu}-2} = (t N)^{\frac{1}{\nu}-2}$. Substituting $dw = \frac{1}{\nu}(N\,dt + t\,dN)$ and $\nabla^2_{t,\theta} w = \frac{1}{\nu}(2\,dt\,dN - t\,K_N)$ into $\nu(1-\nu)[\phi^{*\prime\prime}(w)(dw)^2 + \phi^{*\prime}(w)\nabla^2_{t,\theta}w]$ yields~\eqref{eq:hessian-chain-rule}. Along the ray $t$ ($\delta\theta = 0$), $\partial_{tt} w = 0$, leaving strictly positive Banach convexity $\frac{1-\nu}{\nu}(t N)^{\frac{1}{\nu}-2} N^2\,dt^2 > 0$; along the constant-survival slice $dw = 0$ ($N\,dt + t\,dN = 0$), the first term vanishes and $2\,dt\,dN = -\frac{2t}{N}dN^2 \le 0$, making the second term strictly negative definite on all $d$ spatial directions.
+\end{proof}
+
+Equation~\eqref{eq:hessian-chain-rule} makes the entire mechanism crystal clear:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Where the minus sign lives:} Along $t$, $w(t, \theta)$ is linear ($\partial_{tt} w = 0$), exposing pure Banach convexity $\phi^{*\prime\prime} > 0$ ($+1$ timelike direction because $1/\nu > 1$); on $dw = 0$, pure survival-margin concavity $\nabla^2_\theta N = -K_N \prec 0$ produces $d$ spacelike ($-$) directions. By contrast, $-\ln(t N) = -\ln t - \ln N$ ($\nu \to 0^+$) breaks the product apart, giving both curvatures the same $+$ sign (strictly Riemannian, $c_0 = \infty$).
+  \item \textbf{Three converging justifications:} (1)~It is the unique $\mathrm{Diff}(M)$-covariant welding of the Massieu Hessian along the flat Banach ray $t$ with the Information/\texttt{ometric} Hessian $-\nabla^2_\theta\eta^*$ along $M$; (2)~its quadratic form $\frac{1}{2}\nabla^2_{t,\theta} F_\nu[\delta t, \delta\theta]$ is the exact second-order plausibility solvency balance (positive = solvent/timelike, zero = $c_\nu = \sqrt{(1-\nu)/\nu}$ lightcone and zero \texttt{ometric} bias, negative = simultaneous spatial comparison); and (3)~applying Eguchi's~\cite{eguchi1983} anchor-free two-point diagonal rule to $\frac{1}{2}\tilde{t}^2[1 - I_{1/2}(p_{\theta'}:p_\theta)]^2$ produces the global Lorentzian cone $ds^2 = d\tilde{t}^2 - \tilde{t}^2 ds^2_{\Info}$ directly.
+  \item \textbf{Anti-Kool-Aid distinction:} The ambient Hellinger cone metric $ds^2_{\Ptilde} = dt^2/t + t\,ds^2_{\Info}$ (Riemannian $(d+1,0)$) measures bare prior-free $L^2$ distance in $\Ptilde(\Xcal)$; $\nabla^2_{t,\theta} F_\nu$ (Lorentzian $(1,d)$) is the \emph{dynamical on-shell Massieu Hessian metric} of the solved Droplet potential.
+\end{itemize}
+
+\subsection{General Banach Theory--Data Duality: \texorpdfstring{$P X \longmapsto \langle \ell_{1-\delta}(P) \mid X\,\Lambda^\delta \rangle$}{PX -> <l\_(1-delta)(P) | X Lambda\^{}delta>} for All \texorpdfstring{$0 < \delta < 1$}{0 < delta < 1}}
+
+Finally, we confirm your question about general Banach spaces without ever restricting to the midpoint Hilbert space ($\delta = \tfrac{1}{2}$). By the 1910 Riesz $L^p$ Duality Theorem~\cite{riesz1910}, for \textbf{every} $0 < \delta < 1$, Pollard's classical operator $P X = \int X\,dP$ generalizes directly to the asymmetric $(1-\delta) \leftrightarrow \delta$ Banach duality product:
+\begin{equation}\label{eq:pollard-to-banach}
+  \underbrace{\bigl\langle \ell_{1-\delta}(P) \;\big|\; X\,\Lambda^\delta \bigr\rangle}_{\Lcal_{1-\delta} \;\times\; \Lcal_\delta \;\to\; \R}
+  \;=\; \frac{1}{1-\delta}\int X\,dP^{1-\delta}\,d\Lambda^\delta
+  \;\;\xrightarrow{\;\delta \to 0^+\;}\;\;
+  \int X\,dP \;=\; P X \quad (\text{Pollard~\cite{pollard2002}}).
+\end{equation}
+Notice why $\Lambda^\delta$ is invisible at $\delta = 0$ ($\Lambda^0 = 1$) yet mandatory for $0 < \delta < 1$ (so cell weights sum to $(1-\delta)+\delta = 1$). On the joint \textbf{Theory--Data} space $M \times \Xcal$ (extending the unnormalized two-part cones of \emph{Beyond Bayes}~\cite{rodriguez2009beyond} and \emph{Learning from Data \& Prior}~\cite{rodriguez2015dataprior}), evaluating the single $(1-\delta) \leftrightarrow \delta$ Banach duality product between $p_\theta\,\Pi \in \Lcal_{1-\delta}(\Xcal \times M)$ and $p_0\,\Pi_0 \in \Lcal_\delta(\Xcal \times M)$ factorizes \emph{automatically} with $\Lambda = \Pi_0$ for every $0 < \delta < 1$:
+\begin{equation}\label{eq:theorydata-factorize}
+  \Bigl\langle \ell_{1-\delta}(p_\theta\,\Pi) \;\Big|\; \ell_\delta(p_0\,\Pi_0) \Bigr\rangle_{\Xcal\times M}
+  \;=\; \Bigl\langle \ell_{1-\delta}(\Pi) \;\Big|\; \ell_\delta(\Pi_0) \Bigr\rangle_M
+  \;-\; (1-\delta)\,\Bigl\langle \ell_{1-\delta}(\Pi) \;\Big|\; I_{1-\delta}(p_\theta : p_0)\,\Pi_0^\delta \Bigr\rangle_M.
+\end{equation}
+No Hilbert space or inner product is needed at any step of~\eqref{eq:pollard-to-banach}--\eqref{eq:theorydata-factorize}; the midpoint $\delta = \tfrac{1}{2}$ enters only later if one additionally demands symmetry ($\Lcal_{1-\delta} = \Lcal_\delta$, $I_{1/2}(P:Q) = I_{1/2}(Q:P)$, $c_{1/2} = 1$).
+
+% ============================================================================
+% SECTION 10: DEFINITIVE TWO-POSTULATE AXIOMATIC LEDGER
+% ============================================================================
+\section{Definitive Axiomatic Ledger: Down to Two Postulates (+ One Hessian Rule)}\label{sec:ledger}
+
+With the Joint Chain Rule (Theorem~\ref{thm:chain-rule}) and Massieu Hessian split (Proposition~\ref{prop:massieu-hessian}) in hand, the entire mathematical architecture of \texttt{Dialog~0} reduces to two ground-floor postulates for the Droplet plus one standard Hessian-geometry rule for the $(1, d)$ spacetime metric:
+
+\statusbox[pale]{\textbf{The Minimal Axiomatic Input:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Unnormalized Joint Neveu Geometry:} Joint finite measures on $(\text{Data}, \text{Theory}) = \Xcal \times M$ live in the reflexive Neveu Banach cone $\Lcal_{1-\nu}^+(\Xcal \times M)$ ($0 < \nu < 1$), equipped with its canonical Fenchel--Young divergence $I_{1-\nu}$.
+  \item \textbf{Maximal-Ignorance Pareto Principle:} Among all unnormalized priors $\Pi \in \Ptilde(M)$ whose conditional data divergence $I_{1-\nu}(p_\theta : p_0 \mid \Pi, \Pi_0) := I_{1-\nu}(p_\theta\Pi : p_0\Pi_0) - I_{1-\nu}(\Pi : \Pi_0)$ does not exceed $C$, select the unique prior minimizing marginal divergence $I_{1-\nu}(\Pi : \Pi_0)$ from the ignorant reference $\Pi_0$.
+  \item \textbf{Massieu Hessian Metric Rule (for $(1, d)$ Epistemic Spacetime):} Endow the unnormalized cone $(0, \infty) \times \Theta_H$ with the covariant Hessian $\nabla^2_{t,\theta} F_\nu$ of the on-shell Fenchel--Legendre dual potential $F_\nu = \nu(1-\nu)\phi^*(t\,w_\beta)$ along the unique flat Banach ray $t$ ($d_t \oplus \nabla_\theta$).
+\end{enumerate}
+\textbf{The Forced Mathematical Output (0 Free Choices Remaining):}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Automatic Weight, Riesz $L^p$ Duality, and Exponent Lock:} The Joint Chain Rule (Theorem~\ref{thm:chain-rule}) forces $\delta = 1 - \nu$ (pinning $\delta = \nu = \tfrac{1}{2}$ by symmetry), automatically supplies $d\Pi_0^\nu$, and turns Pollard's Theory--Data operator $PX$ into the $(1-\nu)\leftrightarrow\nu$ Banach duality pairing~\eqref{eq:pollard-to-banach}--\eqref{eq:theorydata-factorize} for every $0 < \nu < 1$.
+  \item \textbf{The Unnormalized Droplet \& Critical Confinement:} The unique global minimizer over $\Ptilde(M)$ is $d\Pi^*(\theta) = [1 - \beta\nu\,I_{1-\nu}(p_\theta : p_0)]_+^{1/\nu}\,d\Pi_0(\theta)$ (or $\eta^* = [\pi_0^\nu - \alpha\nu - \beta\nu\,I_\delta]_+^{1/\nu}$ under $\Omega_g$-lift and dual-cone normalization, Theorems~\ref{thm:droplet-deduction} and~\ref{thm:canonical-droplet}), condensing strictly above the 1-datum joint minimum $\gamma = 1 \iff \beta_{\mathrm{th}} = 1 - \nu$, with 3-line Generalized Pythagoras (Theorem~\ref{thm:pythagoras}) and on-shell dual cancellation $(t_0 - t_\nu)/(1-\nu)$.
+  \item \textbf{Lorentzian $(1, d)$ Spacetime, Operational Planck Scale, and Experimental Falsifiers:} Proposition~\ref{prop:massieu-hessian} yields universal Lorentzian signature $(1, d)$ with $c_\nu = \sqrt{(1-\nu)/\nu}$ ($c_{1/2} = 1$) in every dimension $d \ge 1$ alongside operational Planck length $\ell_P^{(D)}(\beta) \sim \sqrt{2\pi e/D}\,r_H$ (Proposition~\ref{prop:general-planck}); and closing the $1+3$ physics bridge to $(c, \hbar, \ell_P)$ is directly falsifiable by Pillars~1--4 (Table~\ref{tab:experiments}).
+\end{enumerate}}
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\begin{thebibliography}{16}
+
+\bibitem{amari1985}
+S.\ Amari,
+\emph{Differential-Geometrical Methods in Statistics},
+Lecture Notes in Statistics, Vol.~28, Springer-Verlag, New York, 1985.
+
+\bibitem{csiszar1975}
+I.\ Csisz\'ar,
+``$I$-divergence geometry of probability distributions and minimization problems,''
+\emph{Annals of Probability} \textbf{3}(1), 146--158 (1975).
+
+\bibitem{eguchi1983}
+S.\ Eguchi,
+``Second order efficiency of minimum contrast estimators in a curved exponential family,''
+\emph{Annals of Statistics} \textbf{11}(3), 793--803 (1983).
+
+\bibitem{ekeland1976}
+I.\ Ekeland and R.\ T\'emam,
+\emph{Convex Analysis and Variational Problems},
+North-Holland, Amsterdam, 1976 (SIAM Classics reprint, 1999).
+
+\bibitem{jaynes1957}
+E.\ T.\ Jaynes,
+``Information theory and statistical mechanics,''
+\emph{Physical Review} \textbf{106}(4), 620--630 (1957).
+
+\bibitem{massieu1869}
+F.\ Massieu,
+``Sur les fonctions caract\'eristiques des divers fluides,''
+\emph{Comptes Rendus de l'Acad\'emie des Sciences} \textbf{69}, 858--862 \& 1057--1061 (1869).
+
+\bibitem{neveu1965}
+J.\ Neveu,
+\emph{Mathematical Foundations of the Calculus of Probability},
+Holden-Day, San Francisco, 1965.
+
+\bibitem{pollard2002}
+D.\ Pollard,
+\emph{A User's Guide to Measure Theoretic Probability},
+Cambridge Series in Statistical and Probabilistic Mathematics, Cambridge University Press, 2002.
+
+\bibitem{riesz1910}
+F.\ Riesz,
+``Untersuchungen \"uber Systeme integrierbarer Funktionen,''
+\emph{Mathematische Annalen} \textbf{69}, 449--497 (1910).
+
+\bibitem{rodriguez1989metrics}
+C.\ C.\ Rodr\'iguez,
+``The metrics induced by the Kullback number,''
+in \emph{Maximum Entropy and Bayesian Methods} (Cambridge, England, 1988), edited by J.\ Skilling, pp.~415--422, Kluwer Academic Publishers, Dordrecht, 1989, \url{https://omega0.xyz/omega8008/metrics.pdf}.
+
+\bibitem{rodriguez1999cruising}
+C.\ C.\ Rodr\'iguez,
+``Are we cruising a hypothesis space?,''
+in \emph{Maximum Entropy and Bayesian Methods} (Garching, Germany, 1998), edited by W.\ von der Linden, V.\ Dose, R.\ Fischer, and R.\ Preuss, pp.~131--139, Kluwer Academic Publishers, Dordrecht, 1999; \texttt{arXiv:physics/9808009}.
+
+\bibitem{rodriguez2001ometric}
+C.\ C.\ Rodr\'iguez,
+``Optimal recovery of local truth,''
+in \emph{Bayesian Inference and Maximum Entropy Methods in Science and Engineering} (19th International Workshop, Boise, Idaho, 1999), edited by J.\ T.\ Rychert, G.\ J.\ Erickson, and C.\ R.\ Smith, \emph{AIP Conference Proceedings} \textbf{567}, pp.~89--115 (2001), \texttt{doi:10.1063/1.1381851}; expanded manuscript \emph{Optimal Recovery of Local Truth: Probability Mass Curves the Data Space} (Oct.\ 2000), \texttt{arXiv:physics/0010063}, \url{https://omega0.xyz/omega8008/ometric.pdf}.
+
+\bibitem{rodriguez2003ignorance}
+C.\ C.\ Rodr\'iguez,
+``A Geometric Theory of Ignorance,''
+\textbf{Unpublishable} (manuscript, July~31, 2003), \url{https://omega0.xyz/omega8008/ignorance/ignorance03.pdf}.
+
+\bibitem{rodriguez2009beyond}
+C.\ C.\ Rodr\'iguez,
+``Beyond Bayes,''
+presented at the \emph{29th International Workshop on Bayesian Inference and Maximum Entropy Methods in Science and Engineering} (MaxEnt 2009, Oxford, MS, July 2009), \url{https://omega0.xyz/omega8008/me09/me09X.pdf}.
+
+\bibitem{rodriguez2015dataprior}
+C.\ C.\ Rodr\'iguez,
+``Learning from Data \& Prior,''
+University at Albany, SUNY (2015), \url{https://omega0.xyz/omega8008/dataprior/dp2.pdf}.
+
+\bibitem{rodriguez2026droplet}
+C.\ C.\ Rodr\'iguez,
+\emph{Robust Sequential Tracking via Bounded Information Geometry and Non-Parametric Field Actions} (\emph{The Theory of Ignorance: The Droplet}),
+\url{https://arxiv.org/abs/2603.13613} (2026).
+
+\bibitem{rup1979}
+G.\ Ruppeiner,
+``Thermodynamics: A Riemannian geometric model,''
+\emph{Physical Review A} \textbf{20}(4), 1608--1613 (1979).
+
+\bibitem{shima2007}
+H.\ Shima,
+\emph{The Geometry of Hessian Structures},
+World Scientific, Singapore, 2007.
+
+\bibitem{zhu1998}
+H.\ Zhu and R.\ Rohwer,
+``Information geometry, Bayesian inference, ideal estimates and error decomposition,''
+Tech.\ Rep.\ NCRG/4343, Aston University (1995/1998).
+
+\end{thebibliography}
+
+\end{document}
