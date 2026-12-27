@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{pale}{HTML}{F0F5F7}
+\definecolor{warnbg}{HTML}{FDF4F2}
+\definecolor{shadewin}{HTML}{E6F3F0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\emergencystretch=2.2em
+
+\newcommand{\statusbox}[2][pale]{\par\begingroup\setlength{\fboxsep}{7.5pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright #2}}\endgroup\par}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\braket}[2]{\langle #1 \,|\, #2 \rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\NCHK}{72}
+\newcommand{\NSIM}{40}
+\newcommand{\NLEAN}{39}
+\newcommand{\MDLA}{1{,}826}
+\newcommand{\MDLB}{627}
+\newcommand{\NTASK}{15}
+
+\title{\vspace{-1.9cm}\textbf{Dialog C5: The Hessian Metric on a Curved Fisher Background}\\[6pt]
+\large Gaussian Location--Scale; a General Formula for the Curvature at the Centre;\\
+the Gamma Family; with Simmy Simplifications and a Lean Certificate}
+
+\author{Carlos C.\ Rodr\'iguez\thanks{Department of Mathematics and Statistics, University at Albany, SUNY (\texttt{crod569@gmail.com}, \href{https://omega0.xyz}{omega0.xyz}).}
+\and Claude\thanks{Anthropic. Continuation of \texttt{Dialog~C4}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Two exchanges that continue \texttt{Dialog~C4}~\cite{dialogC4}. That dialog worked out the Hessian metric of \texttt{Dialog~0} in $1+d$ for models whose Fisher metric is flat, and left the curved case open.
+
+The first exchange treats the Gaussian location--scale family $N(\mu,\sigma^2I_n)$, whose Fisher metric is hyperbolic. The cone structure and the horizon limit of \texttt{Dialog~C4} carry over unchanged. The results at the centre do not: the slice curvature there is $4\nu-(8+(1-2\nu)^2)/(2n\gamma)$ instead of $4\nu$, the relation $d=1+4\nu$ for a vanishing scalar curvature is replaced by $n=4\nu+(8+(1-2\nu)^2)/(2\gamma)$, and in $1+3$ at $\nu=\frac12$ the scalar curvature at the centre is $6/(\gamma F)$, never zero. The signature now depends on $\nu$ as well as on $\gamma$: at $\gamma=1$ it is lost whenever $\nu<1/(2n+1)$.
+
+The second exchange proves the general statement behind the first. For any regular model, at the anchor,
+\[
+K_h=4\nu+\frac{8\,K_F+\frac14(1-2\nu)^2\,Q}{\gamma},
+\]
+where $K_F$ is the Fisher sectional curvature and $Q$ is a quadratic invariant of the Amari--Chentsov skewness tensor, equal to $4K_F$ for exponential families. The gamma family is worked out as a second example. The calculus was done in SymPy, the raw expressions were simplified by Simmy, and the algebra is certified in bare-kernel Lean~4.36.
+
+Section~\ref{sec:status} separates what is proved, what is certified, what is only scanned, and what is not claimed.
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\bigskip
+\hrule
+\medskip
+{\small\raggedright\emph{Status in one paragraph.} Theorem~\ref{thm:centre} is proved by hand in Section~\ref{sec:proof}. Its two computational steps were redone symbolically for generic Taylor coefficients in dimensions two and three, and its algebra is certified in Lean. The Lean file takes as input the Taylor coefficients of the slice metric that SymPy computes; it does not formalise the calculus that produces them. For the Gaussian and gamma families the centre curvature was also obtained by brute force with all parameters symbolic, without using the theorem. Three files accompany this one: \texttt{dialogC5\_checks.py} (\NCHK{} numeric checks), \texttt{dialogC5\_simmy.py} (\NSIM{} symbolic items, \NTASK{} of them simplified by Simmy) and \texttt{DialogC5.lean} (\NLEAN{} theorems). All pass. The signature results for $\gamma>1$, and for $\gamma=1$ with $\nu\ne\frac12$ above the threshold, rest on grid scans. Cited theorems and references are from memory.\par}
+\medskip
+\hrule
+
+% ============================================================================
+\section{Exchange 1: The Gaussian Location--Scale Case}\label{sec:ex1}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 26, 2026)}
+\begin{quote}
+\emph{work out the Gaussian location-scale case}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} The Fisher curvature of the location--scale family changes the centre results of \texttt{Dialog~C4}. The relation $d=1+4\nu$ does not survive, and in $1+3$ the scalar curvature at the centre is never zero. The cone structure and the horizon limit carry over unchanged. The signature acquires a threshold in $\nu$.}
+
+\subsection{Setup}\label{sec:setup}
+
+The model is $N(\mu,\sigma^2I_n)$ with $\theta=(\mu,\sigma)\in\R^n\times(0,\infty)$, so the parameter space has dimension $d=n+1$. The case $n=1$ is the usual half-plane and gives a $1+2$ metric; $n=2$ gives $1+3$. The Fisher metric is
+\[
+g_F=\frac{|d\mu|^2+2n\,d\sigma^2}{\sigma^2},
+\]
+hyperbolic space of curvature $K_F=-1/(2n)$ in every plane. As in \texttt{Dialog~0} the Hessian is covariant, built on the Levi-Civita connection $\nabla$ of $g_F$. With the anchor at $\theta_0=(0,1)$ and the orientation of \texttt{Dialog~0}, $I_{1-\nu}(p_\theta:p_0)\propto1-H$ with $H=\int p_\theta^{1-\nu}p_0^{\nu}$,
+\[
+H(\mu,\sigma)=\Bigl(\frac{\sigma^{\nu}}{\sqrt{D}}\Bigr)^{\!n}\exp\Bigl(-\frac{\nu(1-\nu)\,|\mu|^2}{2D}\Bigr),\qquad D=1-\nu+\nu\sigma^2,\qquad N=1-\gamma\,(1-H).
+\]
+The notation of \texttt{Dialog~C4} is kept: $\Phi=N^{-1/(1-\nu)}$, slice metric $h=\nabla^2\Phi/(4\nu\Phi)$, $F_\nu=\nu(tN)^{1/\nu}$, and $\nabla^2F_\nu=\frac{1-\nu}{\nu}\Phi\,(dS^2-S^2h)$ with $S=2\nu(t/\Phi)^{1/(2\nu)}$. That identity holds for any torsion-free connection, so it holds here; \texttt{Dialog~C4} checked it on this half-plane. The metric is Lorentzian exactly where $h$ is positive definite.
+
+Unlike a location model, this family is not symmetric under $\nu\leftrightarrow1-\nu$. The orientation of the divergence matters from here on.
+
+\subsection{The centre}\label{sec:centre}
+
+\begin{proposition}[Slice curvature at the centre]\label{prop:gausscentre}
+At $\theta_0$ the slice metric is $h=\frac{\gamma}{4}\,g_F$, and its sectional curvature is the same in every plane:
+\[
+K_h(\theta_0)=4\nu-\frac{8+(1-2\nu)^2}{2n\gamma}.
+\]
+\end{proposition}
+
+\begin{proof}
+This is Theorem~\ref{thm:centre} of the second exchange with $K_F=-1/(2n)$ and $Q=4K_F$. For $Q$: in the orthonormal frame $e_i=\sigma\partial_{\mu_i}$, $e_\sigma=(\sigma/\sqrt{2n})\,\partial_\sigma$ the nonzero components of the skewness tensor are $T(e_i,e_j,e_\sigma)=2\delta_{ij}/\sqrt{2n}$ and $T(e_\sigma,e_\sigma,e_\sigma)=8n/(2n)^{3/2}$, from the moments of a standard normal vector. Then $Q(e_1,e_\sigma)=\frac{4}{2n}-\frac{2}{\sqrt{2n}}\cdot\frac{8n}{(2n)^{3/2}}=-\frac2n$ and $Q(e_1,e_2)=-\frac{4}{2n}=-\frac2n$.
+\end{proof}
+
+The proposition was also obtained without the theorem: the curvature of $h$ at $\theta_0$ was computed by brute force with $n$, $\nu$, $\gamma$ symbolic, in the plane $(\mu_1,\sigma)$ and, in three dimensions, in the plane $(\mu_1,\mu_2)$ (Appendix~\ref{app:checks}, items S5b, S5d).
+
+The curvature at the centre is negative for small $n\gamma$ and tends to the flat-model value $4\nu$ of \texttt{Dialog~C4} as $n\gamma\to\infty$. The correction is of order $1/\gamma$ because a large $\gamma$ shrinks the Droplet towards the anchor, where a curved Fisher metric looks flat.
+
+\begin{proposition}[The $1+d$ metric at an isotropic centre]\label{prop:einstein}
+Let $\theta_0$ be the anchor of any model for which the slice has the same sectional curvature $K$ in all planes at $\theta_0$. Write $u=4(1-\nu)F_\nu$. In an orthonormal frame the Einstein tensor at $\theta_0$ is diagonal with isotropic pressure, and
+\begin{gather*}
+R\,u=d\bigl(4\nu d-(d-1)(K+1)\bigr),\\
+\rho\,u=\tfrac12d(d-1)(K+1-4\nu),\qquad
+p\,u=(d-1)\bigl(\tfrac12(K+1)(2-d)+2\nu(d-1)\bigr).
+\end{gather*}
+The Ricci tensor is pure trace at $\theta_0$ exactly when $K=2\nu-1$, and then the Riemann tensor at $\theta_0$ is that of a space of constant curvature.
+\end{proposition}
+
+\begin{proof}
+This is the computation of \texttt{Dialog~C4}, Proposition~1.3, with the slice curvature $4\nu$ replaced by $K$. At $\theta_0$, $d\Phi=0$ and $\nabla^2\Phi=4\nu\Phi h$, so with $\omega=\frac12\ln\Phi$ one has $d\omega=0$ and $\hat\nabla d\omega=2\nu h$ on the slice. The cone $dS^2-S^2h$ has $\widehat{\operatorname{Ric}}_{ij}=(d-1)(K+1)h_{ij}$, so its Schouten tensor has components $(K+1)/(2S^2)$ and $\frac12(K+1)h_{ij}$; the conformal change subtracts $2\nu h_{ij}$ from the second. Then $\operatorname{Ric}=(d-1)P+(\operatorname{tr}P)g$. The formula for $R$ also follows from the general formula for $R$ in \texttt{Dialog~C4} with $\Delta_h\omega=2\nu d$ and $R_h=d(d-1)K$. The identity $\rho+p=(d-1)(K+1-2\nu)/u$ gives the last claim, since the Weyl tensor vanishes at an isotropic centre.
+\end{proof}
+
+The three formulas were confirmed by brute force on the full metric for seven choices of $(n,\nu,\gamma)$, including the isotropy of the pressure and the vanishing of the Weyl tensor at the centre (Appendix~\ref{app:checks}).
+
+Inserting Proposition~\ref{prop:gausscentre}, for the Gaussian location--scale family:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $R\,u=(n+1)\Bigl(4\nu-n+\dfrac{8+(1-2\nu)^2}{2\gamma}\Bigr)$, so $R=0$ at the centre exactly when $n=4\nu+\dfrac{8+(1-2\nu)^2}{2\gamma}$. At $\nu=\frac12$ this is $d=3+4/\gamma$: $d=7$ at $\gamma=1$, $d=5$ at $\gamma=2$, $d=4$ at $\gamma=4$, and $d=3$ only in the limit $\gamma\to\infty$.
+  \item The energy density at the centre has the sign of $2n\gamma-8-(1-2\nu)^2$. It is negative for small $n\gamma$.
+  \item The centre has constant curvature exactly when $2n\gamma(2\nu+1)=8+(1-2\nu)^2$, and then $R\,u=2\nu d(d+1)$.
+\end{enumerate}
+
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$1+3$ at $\nu=\frac12$, centre & $K_h$ & $R\,u$ & $\rho\,u$ & $p\,u$ \\
+\midrule
+Gaussian location in $\R^3$ (\texttt{Dialog~C4}) & $2$ & $0$ & $3$ & $1$ \\
+Gaussian location--scale, $n=2$ & $2-2/\gamma$ & $12/\gamma$ & $3(1-2/\gamma)$ & $1+2/\gamma$ \\
+\quad at $\gamma=1$ & $0$ & $12$ & $-3$ & $3$ \\
+\quad at $\gamma=2$ & $1$ & $6$ & $0$ & $2$ \\
+\quad as $\gamma\to\infty$ & $2$ & $0$ & $3$ & $1$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+In $1+3$ at $\nu=\frac12$ the scalar curvature at the centre is $R=12/(\gamma u)=6/(\gamma F_\nu)$, positive for every $\gamma$. At $\gamma=1$ the Riemann tensor at the centre is exactly that of anti-de Sitter space of radius $t$: constant curvature, negative energy density, and $u=2F_\nu=t^2$ at the centre. This holds at one point. Away from it the Weyl tensor is not zero (Section~\ref{sec:away}).
+
+\subsection{Signature}\label{sec:signature}
+
+\begin{proposition}[Signature of the location--scale metric]\label{prop:signature}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item At $\gamma=1$, if $\nu<1/(2n+1)$ the metric is not Lorentzian on the whole half-space: $h$ has a negative direction near the boundary $\sigma\to0$.
+  \item At $\gamma=1$, if $\nu>1/(2n+1)$ the determinant of $h$ stays positive in that corner, and it stays positive in the corner $\sigma\to\infty$ for every $\nu$.
+  \item At $\gamma=1$ and $\nu=\frac12$ the metric is Lorentzian on the whole half-space, for every $n\ge1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At $\gamma=1$, $\psi=\ln\Phi=\frac{n}{1-\nu}\bigl(\frac12\ln D-\nu\ln\sigma\bigr)+\frac{\nu|\mu|^2}{2D}$ is elementary and $4\nu h=\nabla^2\psi+d\psi\,d\psi$ is a rational function of $(\mu,\sigma)$. By rotation it is enough to take $\mu=(\mu_1,0,\dots,0)$. There $h$ splits into the block of $(\mu_1,\sigma)$ and a multiple of the identity on the transverse directions, with entry $\frac{\nu(\sigma^2+1)}{2\sigma^2D}+\frac{\nu^2\mu_1^2}{2nD^2}>0$.
+
+(a), (b). Put $\mu_1=m/\sigma$ and let $\sigma\to0$. With $k=n\nu/(1-\nu)$, $q=\nu^2m^2/(1-\nu)^2$, the block of $\sigma^2\cdot4\nu h$ tends to
+\[
+\begin{pmatrix}\frac{k+q}{2n}+q & \sqrt q\,(1-k-q)\\[2pt] \sqrt q\,(1-k-q) & (k+q)^2-2q\end{pmatrix},\qquad
+\det=q\,(2k-1)+\frac{(k+q)\bigl((k+q)^2-2q\bigr)}{2n}.
+\]
+Since $(k+q)^2-2q=(q+k-1)^2+(2k-1)$, the determinant is positive for all $q\ge0$ when $2k>1$. When $2k<1$ it equals $(2k-1)\bigl(1-k+\frac1{2n}\bigr)<0$ at $q=1-k$. The condition $2k>1$ is $\nu>1/(2n+1)$. For $\sigma\to\infty$ with $\mu_1=m\sigma$, $w=m^2$, the limit determinant is $\frac12(n-w)^2+2nw+\frac{w}{2n}\bigl(2w+(n-w)^2\bigr)>0$.
+
+(c). At $\nu=\frac12$ the determinant of the block is $P/\bigl(n\sigma^4(\sigma^2+1)^6\bigr)$ up to a positive constant, where with $M=\mu_1^2$, $S=\sigma^2$,
+\[
+P=MS^3\bigl(M^2-(n-2)SM+3n^2S^2\bigr)+n^2(S+1)^4\bigl(n(S-1)^2+4S\bigr)+\mathrm{Rem},
+\]
+\[
+\mathrm{Rem}=MS\bigl(2nMS^2+(3n-2)MS+4n(n+2)S^3+6n(n+2)S^2+12n^2S+n(7n-4)\bigr).
+\]
+The quadratic in $M$ has discriminant $\bigl((n-2)^2-12n^2\bigr)S^2<0$, the second group is positive, and $\mathrm{Rem}\ge0$ for $n\ge1$. So $\det>0$ everywhere. The $(\mu_1,\mu_1)$ entry has positive coefficients. Since $h$ is positive definite at the centre and its determinant does not vanish, it is positive definite on the half-space.
+\end{proof}
+
+What is not proved is stated here once. For $\gamma=1$ and $\nu\ne\frac12$ above the threshold, the two corners are controlled by (b) but the interior is not; grid scans for $n=1,2,3$ and $\nu=0.5,0.7,0.9,0.95,0.99$ find no failure, and find failure $0.01$ below the threshold and none $0.01$ above it. For $\gamma<1$ the signature is lost, as in \texttt{Dialog~C4}. For $\gamma>1$ the support is compact and the corner $\sigma\to0$ lies outside it, so smaller $\nu$ is allowed; the scans locate the smallest admissible $\nu$ between the two values in each cell:
+
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\gamma$ & $1.01$ & $1.1$ & $1.5$ & $2$ & $4$ \\
+\midrule
+$n=1$: lost at / kept at & $0.25$ / $0.29$ & $0.18$ / $0.22$ & $0.10$ / $0.125$ & $0.065$ / $0.085$ & $0.028$ / $0.038$ \\
+$n=2$: lost at / kept at & $0.14$ / $0.17$ & $0.10$ / $0.12$ & $0.052$ / $0.066$ & $0.034$ / $0.044$ & $0.014$ / $0.019$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+When the signature fails for $\gamma>1$ it fails in the interior of the support, at small $\sigma$ and moderate $N$, and not at the horizon. For $\nu=0.5,0.7,0.9$ and $\gamma=1,1.5,4$ ($n=1,2$) the scans find no failure.
+
+The threshold has no counterpart in the location models of \texttt{Dialog~C4}; it reflects the asymmetry of this family under $\nu\leftrightarrow1-\nu$. The opposite orientation of the divergence, $\int p_\theta^{\nu}p_0^{1-\nu}$, was not worked out.
+
+\subsection{Away from the centre, and the horizon}\label{sec:away}
+
+\textbf{The slice is not a space of constant curvature.} For $n=1$, $\nu=\frac12$, $\gamma=1$ the curvature of the slice is a rational function on the half-plane. Simmy reduces the raw expression (1{,}677 characters) to
+\[
+K_h(\mu,\sigma)=-\,\frac{2\,(1+\sigma^2)^4\,A(\mu,\sigma)}{P(\mu,\sigma)^2},
+\]
+where, with $M=\mu^2$ and $S=\sigma^2$,
+\begin{align*}
+P&=(S+1)^6+3MS(S+1)^4+M^2S^2(S+1)^2+M^3S^3,\\
+A&=(S+1)^8+MS\,(6+24S+42S^2+48S^3+42S^4+24S^5+6S^6)\\
+&\quad+M^2S^2\,(3-4S-6S^2+12S^3+11S^4)+4M^3S^3.
+\end{align*}
+$P$ is the polynomial of Proposition~\ref{prop:signature}(c) at $n=1$ (item S9a). On the scale axis $\mu=0$ it reduces to $K_h=-2$ exactly, the value at the centre. Off the axis it is not constant: $-0.6286$ at $(1.5,1)$, $-0.0826$ at $(3,1)$.
+
+\textbf{The $1+3$ metric is not conformally flat.} For $n=2$, $\nu=\frac12$, $\gamma=1$ the Weyl tensor vanishes at the centre and is nonzero elsewhere; $R\,u$ falls from $12$ at the centre to $8.57$, $7.52$, $4.38$ at three other points.
+
+\textbf{The horizon is the one of \texttt{Dialog~C4}.} For $\gamma>1$ the slice curvature tends to $-\nu(1-\nu)^2/(2-\nu)$ and $R\,F_\nu\to-d(d-1)(1-\nu)/4$ at the horizon. At $\gamma=2$, $\nu=\frac12$, at relative distance $10^{-4}$ from the horizon on the location axis and on the scale axis, the slice curvature is $-0.083333$ in all four cases ($n=1,2$) against $-\frac1{12}$, and $R\,F_\nu=-0.2499$ and $-0.7498$ against $-\frac14$ and $-\frac34$. The paraboloid margin of \texttt{Dialog~C4} therefore describes a horizon on a curved Fisher background as well, at the four points tested.
+
+\textbf{Symmetry.} The Fisher isometries that fix the anchor form a rotation group in the hyperbolic space, but $H$ is not a function of the Fisher distance alone, so only the rotations of $\mu$ survive (a reflection when $n=1$), together with the dilation $t\to\lambda t$, which is a homothety. That is fewer symmetries than the location model in $\R^3$. I did not prove that there are no others.
+
+\subsection{What this says about \texorpdfstring{$1+3$}{1+3}}\label{sec:says}
+
+\texttt{Dialog~C4} found that for a flat Fisher metric and a symmetric margin the scalar curvature at the centre vanishes exactly when $d=1+4\nu$, which is $d=3$ at $\nu=\frac12$, and it warned that this was one scalar at one point. The location--scale family shows that the relation is not a property of the Hessian metric in general. Here the dimension at which $R$ vanishes at the centre depends on $\gamma$ and equals $3$ only in the limit $\gamma\to\infty$, where the Droplet has shrunk to a point and every model looks like a flat one. In $1+3$ with a scale parameter, $R$ at the centre is never zero.
+
+% ============================================================================
+\section{Exchange 2: The General Centre Formula, with Simmy and Lean; the Gamma Family}\label{sec:ex2}
+% ============================================================================
+
+\subsection*{Carlos C.\ Rodr\'iguez \normalfont\small(December 27, 2026)}
+\begin{quote}
+\emph{write C5 please, commit and push it}\\
+\emph{try finishing up the general centre fourmula, use Simmy for simplification and Lean for certification. Also check the derivations for the gamma family please also with Simmy and Lean}
+\end{quote}
+
+\subsection*{Claude \normalfont\small(Anthropic)}
+
+\statusbox[warnbg]{\textbf{Result.} The centre formula is now a theorem with a proof. Its coefficient $\frac14$ on the skewness term, which the terminal answer had fitted on the Gaussian family, is derived. For the gamma family the formula was confirmed by brute force with every parameter symbolic. Lean certifies the algebra from the Taylor coefficients onward; it does not certify the calculus.}
+
+\subsection{The theorem}\label{sec:theorem}
+
+Let $\{p_\theta\}$ be a regular statistical model with Fisher metric $g_F$, Levi-Civita connection $\nabla$, and Amari--Chentsov tensor $T_{ijk}=E[\partial_i\ell\,\partial_j\ell\,\partial_k\ell]$, $\ell=\ln p_\theta$~\cite{amari2000}. Fix an anchor $\theta_0$, and let $H(\theta)=\int p_\theta^{1-\nu}p_{\theta_0}^{\nu}$, $N=1-\gamma(1-H)$, $\Phi=N^{-1/(1-\nu)}$, $h=\nabla^2\Phi/(4\nu\Phi)$, with $0<\nu<1$ and $\gamma>0$. For a pair $e_1,e_2$ of $g_F$-orthonormal vectors at $\theta_0$, completed to an orthonormal basis $(e_m)$, put
+\[
+Q(e_1,e_2)=\sum_m\Bigl(T(e_1,e_2,e_m)^2-T(e_1,e_1,e_m)\,T(e_2,e_2,e_m)\Bigr).
+\]
+
+\begin{theorem}[Curvature of the slice at the anchor]\label{thm:centre}
+At $\theta_0$, $h=\frac{\gamma}{4}\,g_F$, and the sectional curvature of $h$ in the plane of $e_1,e_2$ is
+\[
+K_h(e_1,e_2)=4\nu+\frac{8\,K_F(e_1,e_2)+\frac14(1-2\nu)^2\,Q(e_1,e_2)}{\gamma},
+\]
+where $K_F$ is the sectional curvature of the Fisher metric.
+\end{theorem}
+
+\begin{proposition}[Special cases]\label{prop:special}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item At $\nu=\frac12$, for every model, $K_h=2+8K_F/\gamma$.
+  \item For an exponential family, $Q=4K_F$ and $K_h=4\nu+\bigl(8+(1-2\nu)^2\bigr)K_F/\gamma$.
+  \item If $g_F$ is flat and $T(\theta_0)=0$, $K_h=4\nu$: this is \texttt{Dialog~C4}, Proposition~1.3(a).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) and (c) are read off. (b) In natural parameters an exponential family has $g_F=\nabla^2\psi$ (ordinary Hessian of the log-normaliser) and $\partial_i\partial_j\partial_k\psi=T_{ijk}$. For a surface with metric $\partial\partial\psi$ the Gaussian curvature is $K=\frac14\,g^{mn}(T_{12m}T_{12n}-T_{11m}T_{22n})/\det g$; the fourth derivatives of $\psi$ cancel (items S3 and \texttt{hessian\_metric\_curvature}). The right side is $\frac14Q$ written in a general frame. In higher dimension the same holds plane by plane by the formula for the curvature of a Hessian metric~\cite{shima2007}.
+\end{proof}
+
+The three terms of the theorem have different origins. The term $4\nu$ comes from the conformal factor $1/\Phi$ and is there for every model. The term $8K_F/\gamma$ comes from the connection: the covariant Hessian of a function with a nondegenerate critical point sees twice the curvature of the connection. The term in $Q$ comes from the third derivatives of the divergence at the anchor, which vanish when $\nu=\frac12$ because the Hellinger affinity is symmetric in its two arguments.
+
+\subsection{Proof}\label{sec:proof}
+
+\textbf{Step 0: values at the anchor.} $H(\theta_0)=1$, $dH(\theta_0)=0$ and $\nabla^2H(\theta_0)=-\nu(1-\nu)\,g_F$. Hence $N=1$, $dN=0$, $\nabla^2N=-\gamma\nu(1-\nu)g_F$, and $\Phi=1$, $d\Phi=0$, $\nabla^2\Phi=\gamma\nu\,g_F$. So $h(\theta_0)=\frac{\gamma}{4}g_F$.
+
+\textbf{Step 1: third derivatives.} Write $a_{ij,k}=E[\partial_i\partial_j\ell\,\partial_k\ell]$ and $S_{ijk}=a_{ij,k}+a_{ik,j}+a_{jk,i}$. Differentiating $\int p_\theta=1$ three times gives $E[\partial_i\partial_j\partial_k\ell]=-(S_{ijk}+T_{ijk})$. Differentiating $H$ three times and evaluating at $\theta_0$,
+\[
+\partial_i\partial_j\partial_kH=(1-\nu)\bigl((1-\nu)^2T_{ijk}+(1-\nu)S_{ijk}-S_{ijk}-T_{ijk}\bigr).
+\]
+Take Riemann normal coordinates $x$ of $g_F$ at $\theta_0$. There $\partial_kg_{ij}=a_{ik,j}+a_{jk,i}+T_{ijk}=0$, and summing the three arrangements gives $2S=-3T$. Therefore, in normal coordinates,
+\begin{equation}\label{eq:third}
+\partial_i\partial_j\partial_kH(\theta_0)=-\tfrac12\,\nu(1-\nu)(1-2\nu)\,T_{ijk}.
+\end{equation}
+Since $N=1$ and $dN=0$ at $\theta_0$, the third derivatives of $\Phi=N^{-1/(1-\nu)}$ there are $-\frac{\gamma}{1-\nu}\,\partial^3H$, so
+\begin{equation}\label{eq:phi3}
+\Phi_{ijk}:=\partial_i\partial_j\partial_k\Phi(\theta_0)=\tfrac12\,\gamma\nu(1-2\nu)\,T_{ijk}.
+\end{equation}
+
+\textbf{Step 2: the second-order Taylor polynomial of $h$.} In normal coordinates $g_{ij}=\delta_{ij}-\frac13R_{ikjl}x^kx^l+O(|x|^3)$, with the convention $K_F(e_1,e_2)=R_{1212}$. Write $a=\gamma\nu$ and $\Phi=1+\frac a2|x|^2+C_3+C_4+O(|x|^5)$, with $C_3$, $C_4$ homogeneous of degree three and four. From the expansion of $g$, $x_k\Gamma^k_{ij}=\frac23R_{ikjl}x^kx^l+O(|x|^3)$, so $\Gamma^k_{ij}\partial_k\Phi=\frac{2a}{3}R_{ikjl}x^kx^l+O(|x|^3)$ and
+\begin{equation}\label{eq:jet}
+4\nu\,h_{ij}=\frac{\partial_i\partial_j\Phi-\Gamma^k_{ij}\partial_k\Phi}{\Phi}
+=a\Bigl(\delta_{ij}+\partial_i\partial_jf-\tfrac23R_{ikjl}x^kx^l-\tfrac a2|x|^2\delta_{ij}\Bigr)+O(|x|^3),\qquad f=\frac{C_3+C_4}{a}.
+\end{equation}
+
+\textbf{Step 3: the curvature at the origin.} At a point where a metric is $\delta_{ij}$, its Riemann tensor is linear in the second-order part of the metric plus a quadratic expression in its first-order part. In \eqref{eq:jet} the first-order part comes only from $\partial_i\partial_jC_3$, so the three pieces contribute separately.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item $\delta+\partial\partial f$ is a Hessian metric. Its curvature at the origin is $\frac14\sum_m(f_{12m}^2-f_{11m}f_{22m})$, with $f_{ijm}=\Phi_{ijm}/a$; the quartic part $C_4$ drops out.
+  \item $-\frac23R_{ikjl}x^kx^l$ is twice the second-order term of a metric of curvature $R$ in normal coordinates. It contributes $2K_F$.
+  \item $-\frac a2|x|^2\delta_{ij}$ is a conformal factor $e^{2w}$ with $w=-\frac a4|x|^2$, $dw(0)=0$. It contributes $-(w_{11}+w_{22})=a$.
+\end{enumerate}
+The metric $4\nu h$ is $a$ times this one, and $h$ is $4\nu h$ divided by $4\nu$, so
+\[
+K_h=\frac{4\nu}{a}\Bigl(a+2K_F+\frac{1}{4a^2}\sum_m\bigl(\Phi_{12m}^2-\Phi_{11m}\Phi_{22m}\bigr)\Bigr).
+\]
+With $a=\gamma\nu$ and \eqref{eq:phi3}, $\frac{1}{4a^2}\sum_m(\dots)=\frac{(1-2\nu)^2}{16}Q$, and the theorem follows. \qed
+
+The same computation gives every component of the curvature tensor of $h$ at the anchor, in normal coordinates:
+\begin{equation}\label{eq:tensor}
+4\nu\,R^h_{ijkl}=a^2(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk})+2a\,R^F_{ijkl}+\frac{1}{4a}\sum_m\bigl(\Phi_{ilm}\Phi_{jkm}-\Phi_{ikm}\Phi_{jlm}\bigr).
+\end{equation}
+
+\textbf{How each step was checked by machine.} Step 1: equation~\eqref{eq:third}, in its coordinate-free form $\operatorname{Sym}\nabla^3H=-\frac12\nu(1-\nu)(1-2\nu)T$, was verified symbolically for a generic three-outcome model in generic coordinates, all four components (item S4). Steps 2 and 3: for a generic quartic $\Phi$ on a surface of curvature $\kappa$ in normal coordinates, with arbitrary higher-order terms added to both $\Phi$ and the metric, SymPy computes the covariant Hessian, the twelve Taylor coefficients of $h$ that the Brioschi formula needs, and the curvature; Simmy returns
+\[
+K_h=4\nu+\frac{4\nu}{a^3}\bigl(c_{12}^2+c_{21}^2+2\kappa a^2-3c_{21}c_{03}-3c_{12}c_{30}\bigr),
+\]
+which is the display above with $\Phi_{111}=6c_{30}$, $\Phi_{112}=2c_{21}$, $\Phi_{122}=2c_{12}$, $\Phi_{222}=6c_{03}$ (item S2). Equation~\eqref{eq:tensor} was verified in dimension three for a generic curvature tensor, generic cubic and generic quartic, all components (item S2d). The theorem as a whole was tested numerically on models it was not derived from: the trinomial family, and a curved surface in the four-outcome simplex that is not an exponential family and has $Q\ne4K_F$ (seven cases, agreement to twelve digits).
+
+\subsection{Simmy}\label{sec:simmy}
+
+Simmy is the Two-Part MDL simplifier of the repository that holds this file~\cite{simmy}. For each task the script builds a raw expression by brute force, passes the string to Simmy, and checks with SymPy that Simmy's output equals the raw expression and that the raw expression equals the closed form claimed. Both residuals are exactly zero in all \NTASK{} tasks.
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.27\textwidth}r@{\;$\to$\;}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Item} & \textbf{Raw expression} & \multicolumn{2}{c}{\textbf{MDL}} & \textbf{Simmy output} \\
+\midrule
+S2 & generic centre curvature, $d=2$ (104 chars) & 59 & 34 & $4\nu+4\nu a^{-3}(c_{12}^2+c_{21}^2+2\kappa a^2-3c_{21}c_{03}-3c_{12}c_{30})$ \\
+S3 & curvature of a Hessian metric (122) & 52 & 42 & $\frac14(g_{11}g_{22}-g_{12}^2)^{-2}\bigl(t_{222}g_{12}t_{111}+t_{112}(t_{112}g_{22}-g_{11}t_{222}-t_{122}g_{12})+t_{122}(g_{11}t_{122}-t_{111}g_{22})\bigr)$ \\
+S4c & $\nabla^3H$, component $(1,1,2)$, generic model (504) & 251 & 51 & $\frac12\nu(1-3\nu+2\nu^2)$ times a cubic in the model's coefficients; equal to $-\frac12\nu(1-\nu)(1-2\nu)T_{112}$ \\
+S5a & Gaussian $K_F$ (8) & 4 & 4 & $-\frac12/n$ \\
+S5b & Gaussian $K_h$ at the centre (92) & 43 & 19 & $4\nu-\frac12(9+4\nu^2-4\nu)/(\gamma n)$ \\
+S6c & gamma $K_F$ (68) & 34 & 17 & $\frac14(\alpha\psi_2+\psi_1)(\alpha\psi_1-1)^{-2}$ \\
+S6d & gamma $Q$ (92) & 42 & 16 & $(\alpha\psi_2+\psi_1)(\alpha\psi_1-1)^{-2}$ \\
+S6f & gamma $K_h$ at the centre (311) & 134 & 33 & $4\nu+\frac14(\alpha_0\psi_1-1)^{-2}(9+4\nu^2-4\nu)(\psi_1+\alpha_0\psi_2)/\gamma$ \\
+S7a & limit determinant, $\sigma\to0$ (316) & 201 & 98 & $-\frac12\nu^2(\nu-1)^{-6}$ times a cubic in $m^2$; equal to the display in Proposition~\ref{prop:signature} \\
+S7b & limit determinant, $\sigma\to\infty$ (145) & 87 & 25 & $\frac12n(n+3w)-\frac12w^2(n-2-w)/n$ \\
+S8b & Gaussian $R\,u$ (71) & 42 & 29 & $-\frac12(1+n)\bigl(2n\gamma-9-4\nu(\nu-1+2\gamma)\bigr)/\gamma$ \\
+S8c--e & $1+3$ values at $\nu=\frac12$ (8, 11, 11) & 15 & 15 & $12/\gamma$,\; $3-6/\gamma$,\; $1+2/\gamma$ \\
+S9a & $K_h(\mu,\sigma)$ on the half-plane (1{,}677) & 862 & 244 & $-2(1+\sigma^2)^4A/P^2$ with $A$ and $P$ in nested (Horner) form \\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+Total description length \MDLA{} $\to$ \MDLB{}. The expressions at the centre are small, because evaluating Taylor coefficients at a point collapses most of the algebra before Simmy sees it; Simmy returns each closed form in under half a second. The one larger job is S9a, the slice curvature on the whole half-plane, where the raw expression has 1{,}677 characters.
+
+\subsection{The Lean certificate}\label{sec:lean}
+
+\texttt{DialogC5.lean} is checked by the Lean~4.36.0 binary shipped with the repository, with no imports beyond \texttt{Init}: no Mathlib, no \texttt{sorry}, no warnings, \NLEAN{} theorems. The proofs use the \texttt{grind} tactic and therefore the three standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+
+\texttt{Init} has no real numbers. Identities without division are stated over an arbitrary commutative ring, so they hold over $\R$. Statements with division or order are stated over $\mathbb{Q}$; they are identities of rational functions with rational coefficients, so their truth for all rational arguments is their truth as formal identities.
+
+\emph{What is input and what is certified.} The Brioschi formula is taken as the definition of the Gaussian curvature of a surface metric from its second-order Taylor coefficients; it was checked against a brute-force Riemann tensor in SymPy (item S1) and on two known cases in Lean. The Taylor coefficients of $h$ are computed by SymPy and transcribed; the script asserts that the transcription matches (items S2c, S5e, S6h, S7f). Given those, Lean certifies:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+  \item the centre theorem in two dimensions, from the coefficients of $h$ (\texttt{centre\_ring}, \texttt{centre\_theorem});
+  \item the curvature of a Hessian metric, $K=Q/4$ (\texttt{hessian\_metric\_curvature});
+  \item the two algebraic steps of \eqref{eq:third} (\texttt{normal\_coords\_S}, \texttt{affinity\_third\_derivative});
+  \item the assembled formula and its special cases (\texttt{centre\_formula}, \texttt{centre\_formula\_exponential}, \texttt{centre\_formula\_half});
+  \item for the Gaussian and gamma families: the Fisher curvature, $Q=4K_F$, the centre curvature from the theorem, and the centre curvature from the brute-force coefficients (\texttt{gauss\_centre\_direct}, \texttt{gamma\_centre\_direct});
+  \item the consequences of Section~\ref{sec:centre}, including the equivalences for $R=0$ and for constant curvature;
+  \item Proposition~\ref{prop:signature}: the limit determinant, its positivity for $2k>1$, its negativity at $q=1-k$ for $2k<1$, the decomposition of $P$, and the positivity of its first two groups.
+\end{itemize}
+Lean does not certify the differentiation, the normal-coordinate expansion, the limits $\sigma\to0,\infty$, or that a polynomial with non-negative coefficients is non-negative.
+
+\subsection{The gamma family}\label{sec:gamma}
+
+The gamma family with shape $\alpha$ and rate $\beta$ has density $\beta^\alpha x^{\alpha-1}e^{-\beta x}/\Gamma(\alpha)$. Write $\psi_j=\psi_j(\alpha)$ for the polygamma functions.
+
+\begin{proposition}[Gamma family]\label{prop:gamma}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item In the coordinates $(\alpha,\beta)$ the Fisher metric is $\begin{pmatrix}\psi_1&-1/\beta\\-1/\beta&\alpha/\beta^2\end{pmatrix}$ and the skewness tensor is $T_{\alpha\alpha\alpha}=\psi_2$, $T_{\alpha\alpha\beta}=0$, $T_{\alpha\beta\beta}=1/\beta^2$, $T_{\beta\beta\beta}=-2\alpha/\beta^3$.
+  \item $K_F=\dfrac{\psi_1+\alpha\psi_2}{4(\alpha\psi_1-1)^2}$, which does not depend on $\beta$ and lies between $-\frac12$ (as $\alpha\to\infty$) and $-\frac14$ (as $\alpha\to0$); and $Q=4K_F$.
+  \item With anchor $(\alpha_0,\beta_0)$ the affinity is
+  $H=\dfrac{\Gamma(\bar\alpha)}{\Gamma(\alpha)^{1-\nu}\Gamma(\alpha_0)^{\nu}}\cdot\dfrac{\beta^{\alpha(1-\nu)}\beta_0^{\alpha_0\nu}}{\bar\beta^{\,\bar\alpha}}$, $\;\bar\alpha=(1-\nu)\alpha+\nu\alpha_0$, $\;\bar\beta=(1-\nu)\beta+\nu\beta_0$.
+  \item At the anchor, $h=\frac\gamma4g_F$ and
+  \[
+  K_h=4\nu+\frac{\bigl(8+(1-2\nu)^2\bigr)\bigl(\psi_1+\alpha_0\psi_2\bigr)}{4\gamma\,(\alpha_0\psi_1-1)^2},
+  \]
+  with the polygammas evaluated at $\alpha_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The Fisher metric is minus the Hessian of the log-likelihood, which here does not depend on $x$. The family is exponential with natural parameters $(\alpha,-\beta)$ and log-normaliser $\ln\Gamma(\alpha)-\alpha\ln\beta$, whose third derivatives give $T$. (b) is the Brioschi formula applied to (a), and the invariant $Q$ computed from (a); both were reduced by Simmy (items S6c, S6d) and certified (\texttt{gamma\_fisher\_curvature}, \texttt{gamma\_Q}). (c) is a gamma integral. (d) follows from Theorem~\ref{thm:centre} and (b).
+\end{proof}
+
+Part (d) was also derived without the theorem. With $\nu$, $\gamma$, $\alpha_0$, $\beta_0$ symbolic and the polygamma functions of $\alpha_0$ treated as indeterminates, SymPy computes the covariant Hessian of $\Phi$ and the Taylor coefficients of $h$ at the anchor. The digammas, the log-gammas, $\psi_3$ and $\beta_0$ cancel, and Simmy returns
+\[
+K_h=4\nu+\tfrac14\,(\alpha_0\psi_1-1)^{-2}\,(9+4\nu^2-4\nu)\,(\psi_1+\alpha_0\psi_2)/\gamma,
+\]
+which is (d) since $9-4\nu+4\nu^2=8+(1-2\nu)^2$ (item S6f; Lean theorem \texttt{gamma\_centre\_direct}, stated without division). Numerically, with the true polygamma functions at $\alpha_0=\frac52$, $\beta_0=\frac32$: $K_F=-0.490671$, the affinity and the skewness tensor agree with quadrature, and the curvature of $h$ agrees with (d) for three choices of $(\nu,\gamma)$.
+
+Since $K_F<0$ for every $\alpha_0$, the gamma family behaves like the Gaussian location--scale family with $n=1$: at $\nu=\frac12$ the slice curvature at the anchor is $2+8K_F/\gamma$, between $2-4/\gamma$ and $2-2/\gamma$, and by Proposition~\ref{prop:einstein} with $d=2$ the scalar curvature there is $R\,u=2(1-8K_F/\gamma)>0$. As $\alpha_0\to\infty$ the values tend to those of the Gaussian half-plane, as they should. The signature of the gamma metric away from the anchor was not examined.
+
+% ============================================================================
+\section{Status of the Claims}\label{sec:status}
+% ============================================================================
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Status} & \textbf{Items} \\
+\midrule
+Proved here; computational steps redone symbolically; algebra certified in Lean & Theorem~\ref{thm:centre}; Proposition~\ref{prop:special}; Proposition~\ref{prop:gausscentre}; Proposition~\ref{prop:gamma}; Proposition~\ref{prop:signature}(a)--(c); the corollaries (a)--(c) of Section~\ref{sec:centre} \\
+Obtained independently by brute force with symbolic parameters & The centre curvature for the Gaussian family (two planes) and for the gamma family; equation~\eqref{eq:tensor} in dimension three; $K_h=-2$ on the scale axis \\
+Derived as in \texttt{Dialog~C4} and confirmed numerically & Proposition~\ref{prop:einstein} (seven cases; three $R=0$ cases; three constant-curvature cases) \\
+Grid scans only & Signature at $\gamma=1$ for $\nu\ne\frac12$ above the threshold, away from the two corners; the table for $\gamma>1$; absence of failure at $\nu=0.5,0.7,0.9$ for $\gamma=1.5,4$ \\
+Numerical at a few points & Weyl tensor nonzero away from the centre; the horizon limits \\
+Cited from memory & The normal-coordinate expansion; the curvature of a Hessian metric; the Brioschi formula; the conformal-change formulas; the score-moment identities; all references \\
+Not claimed & That the Lean file certifies the calculus; that the metric has no symmetries beyond those listed; anything about the gamma metric away from the anchor; any physical reading of the anti-de Sitter value at the centre \\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+\textbf{Corrections and changes to earlier statements.}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \texttt{Dialog~C4} presented $d=1+4\nu$ as exact and new, with the caveat that it was one scalar at one point. It is exact for a flat Fisher metric and a margin with vanishing third derivatives. It is not a general property: Section~\ref{sec:says}.
+  \item The terminal answer to the first exchange gave the centre formula with the coefficient of $Q$ fitted on the Gaussian family and the derivation described as a sketch. The coefficient is now derived (Step~1).
+  \item The terminal answer said the signature at $\gamma=1$ holds ``only if $\nu\ge1/(2n+1)$''. Proposition~\ref{prop:signature} states exactly what is proved: failure below the threshold, positivity in both corners above it, and the full statement at $\nu=\frac12$.
+  \item The terminal answer reported two loose ends. The gamma-family check that had not finished is done, symbolically and numerically. The scan at $\nu=0.99$ that had overflowed is done with the exact rational form of $h$ at $\gamma=1$, and finds no failure.
+  \item The terminal answer called the value $K_h=-2$ along the scale axis an observation at four points. It is exact (item S9b).
+  \item The first proof of positivity at $\nu=\frac12$ used that the numerator of the determinant has positive coefficients. That holds only for $n\le2$. The decomposition in Proposition~\ref{prop:signature}(c) works for every $n\ge1$.
+\end{itemize}
+
+% ============================================================================
+\appendix
+\section{What Was and Was Not Checked}\label{app:checks}
+% ============================================================================
+
+Three files sit next to this one.
+
+\textbf{\texttt{dialogC5\_checks.py}} (NumPy, SymPy, mpmath; about three minutes; \NCHK{} checks, all passing). Curvatures are computed by brute force from the metric and its first two derivatives at a point, without the propositions.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item The affinity against quadrature for $n=1,2$; $K_F=-1/(2n)$ in every plane tested for $n=1,2,3$.
+  \item Proposition~\ref{prop:gausscentre}: $h=\frac\gamma4g_F$ and $K_h$ in one plane ($n=1$) or three planes ($n=2,3$), ten choices of $(n,\nu,\gamma)$.
+  \item Theorem~\ref{thm:centre} on other models: the trinomial family ($K_F=\frac14$, $Q=1$), three cases; a curved surface in the four-outcome simplex with $K_F=0.326729$, $Q=0.675194$, four cases; the gamma family with the true polygammas, three cases, with the affinity, $K_F$ and the skewness tensor against quadrature.
+  \item Proposition~\ref{prop:einstein}: signature $(1,d)$, $R\,u$, $\rho\,u$, $p\,u$, isotropy of the pressure and Weyl$\,=0$ at the centre for seven cases; $R=0$ for $(n,\nu,\gamma)=(2,\frac14,\frac{33}{8}),(4,\frac12,2),(3,\frac12,4)$; constant curvature for $(2,\frac12,1),(1,\frac12,2),(2,\frac{3}{10},\frac{51}{40})$; $\rho=0$ for $(2,\frac12,2)$.
+  \item Section~\ref{sec:away}: Weyl squared times $F^2$ equal to $5.2\times10^{-3}$, $2.5\times10^{-3}$, $1.5\times10^{-2}$ at three points; the slice curvature on and off the scale axis; the four horizon limits.
+  \item Proposition~\ref{prop:signature} and the table: loss of signature at $\gamma=0.8$; the thresholds at $\gamma=1$ for $n=1,2,3$ on a grid of 48{,}441 points per case, using the exact rational form of $h$; the table for $\gamma>1$ and the scans at $\nu=0.5,0.7,0.9$, $\gamma=1,1.5,4$; the limit determinant against the metric at $\sigma=10^{-4}$ on both sides of the threshold for $n=1,2,3$; positivity at 24{,}000 random points for $\nu=\frac12$ and $n$ up to $20$.
+\end{enumerate}
+
+\textbf{\texttt{dialogC5\_simmy.py}} (SymPy and Simmy; about four minutes; \NSIM{} items, all passing). Items S1--S9 are described in Sections~\ref{sec:proof}--\ref{sec:gamma}; the last two items compile the Lean file and check its axioms. It writes \texttt{dialogC5\_simmy\_report.json}.
+
+\textbf{\texttt{DialogC5.lean}} (Lean 4.36.0, \texttt{Init} only; about three seconds; \NLEAN{} theorems).
+
+\textbf{Not checked.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt]
+  \item The calculus is not formalised in Lean. A formal proof of Theorem~\ref{thm:centre} would need Riemannian curvature in a proof assistant's library.
+  \item Theorem~\ref{thm:centre} in dimension four and higher was not tested by machine beyond the Gaussian family with $n=3$; the proof does not depend on the dimension.
+  \item The interior of the half-space at $\gamma=1$ for $\nu\ne\frac12$, and the whole support for $\gamma>1$: scans only.
+  \item Killing vectors of the location--scale metric beyond the rotations.
+  \item The gamma metric away from the anchor; the full Gaussian family with a general covariance matrix.
+  \item Every reference is from memory.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{amari2000}
+S.\ Amari and H.\ Nagaoka,
+\emph{Methods of Information Geometry},
+American Mathematical Society and Oxford University Press, 2000.
+
+\bibitem{dialogC4}
+C.\ C.\ Rodr\'iguez and Claude,
+\emph{Dialog~C4: The Hessian Metric in $1+d$},
+December 26, 2026; with \emph{Dialog~C1}--\emph{C3} (same authors) and \emph{Dialog~0}, \emph{Dialog~01} (C.\ C.\ Rodr\'iguez and Antigravity, December 22--25, 2026).
+
+\bibitem{simmy}
+C.\ C.\ Rodr\'iguez,
+\emph{Simmy and Meta-Simmy: Universal Rissanen MDL and the Theory of Ignorance},
+repository \texttt{zeugirdoR/simplification}, 2026.
+
+\bibitem{shima2007}
+H.\ Shima,
+\emph{The Geometry of Hessian Structures},
+World Scientific, 2007.
+
+\bibitem{struik1961}
+D.\ J.\ Struik,
+\emph{Lectures on Classical Differential Geometry}, 2nd ed.,
+Addison-Wesley, 1961. (Brioschi formula.)
+
+\end{thebibliography}
+
+\end{document}
